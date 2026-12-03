@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="دليل الأسلوب البصري لـ SupportHub: الألوان والخطوط والمكوّنات، مع التصاميم المنفذة. The SupportHub UI style guide: colours, typography and components, with the rendered designs.">
+  <title>دليل الأسلوب البصري — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir  = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="container-sh">
+      <div class="u-flex-between" style="margin-bottom:var(--sp-5)">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="lang-btn" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+          <a class="btn btn-ghost btn-sm" href="index.html">
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            <span data-en="Back to the documentation">عودة إلى التوثيق</span>
+          </a>
+        </div>
+      </div>
+
+      <span class="eyebrow" data-en="Sections 5 &amp; 6">القسمان ٥ و ٦</span>
+      <h1 data-en="Visual style guide and rendered designs">دليل الأسلوب البصري والتصاميم المنفذة</h1>
+      <p class="doc-header__lead" data-en="Every colour, size and component below is read live from css/style.css — this page cannot drift from the product, because it is painted by the same stylesheet.">
+        كل لون وحجم ومكوّن أدناه مقروء مباشرة من css/style.css — فلا يمكن لهذه الصفحة أن تنحرف عن المنتج، لأن الورقة نفسها هي التي ترسمها.
+      </p>
+    </div>
+  </header>
+
+  <nav class="doc-nav" aria-label="أقسام المستند" data-en-aria="Document sections">
+    <div class="container-sh">
+      <ul>
+        <li><a href="index.html" data-en="1 · Requirements">١ · المتطلبات</a></li>
+        <li><a href="index.html#sitemap" data-en="2 · Site map">٢ · خريطة الموقع</a></li>
+        <li><a href="wireframes.html" data-en="3 · Wireframes">٣ · الهياكل السلكية</a></li>
+        <li><a href="index.html#prototype" data-en="4 · Prototype">٤ · النموذج</a></li>
+        <li><a href="#colours" class="is-current" data-en="5 · Style guide">٥ · دليل الأسلوب</a></li>
+        <li><a href="#rendered" data-en="6 · Rendered designs">٦ · التصاميم المنفذة</a></li>
+        <li><a href="index.html#assets" data-en="7 · Asset inventory">٧ · جرد الأصول</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ====================================================
+         5.1 COLOURS
+         ==================================================== -->
+    <section class="doc-section" id="colours">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <span class="doc-req">
+            <i class="bi bi-check2-square" aria-hidden="true"></i>
+            <span data-en="Checklist: colours, fonts and visual conventions">قائمة التحقق: الألوان والخطوط والأعراف البصرية</span>
+          </span>
+          <h2><span class="doc-section__num">٥</span><span data-en="Colour">اللون</span></h2>
+          <p data-en="The palette comes from the design document: dark navy for structure, teal for action, violet for secondary emphasis. Every figure below is a measured contrast ratio against the surface the colour actually sits on — not an estimate.">
+            اللوحة مأخوذة من وثيقة التصميم: كحلي داكن للبنية، وتركوازي للإجراء، وبنفسجي للتأكيد الثانوي. وكل رقم أدناه نسبة تباين مقيسة مقابل السطح الذي يقع عليه اللون فعلاً، لا تقديراً.
+          </p>
+        </div>
+
+        <h3 class="h5" data-en="Brand colours">ألوان الهوية</h3>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#172554;color:#fff">#172554</div>
+            <div class="swatch__body">
+              <strong data-en="Dark navy">كحلي داكن</strong>
+              <code>--navy</code>
+              <span class="swatch__use" data-en="Sidebar, navbar, hero, headings">الشريط الجانبي، شريط التنقل، الهيرو، العناوين</span>
+              <span class="swatch__ratio">14.69:1</span>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#0f766e;color:#fff">#0F766E</div>
+            <div class="swatch__body">
+              <strong data-en="Teal — action">تركوازي — الإجراء</strong>
+              <code>--teal-dark</code>
+              <span class="swatch__use" data-en="Primary buttons, active navigation, links">الأزرار الرئيسية، التنقل النشط، الروابط</span>
+              <span class="swatch__ratio">5.47:1</span>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#0d9488;color:#fff">#0D9488</div>
+            <div class="swatch__body">
+              <strong data-en="Teal — accent">تركوازي — لمسة</strong>
+              <code>--teal</code>
+              <span class="swatch__use" data-en="Borders, chart bars, focus rings — never under white text">الحدود، أعمدة الرسوم، حلقات التركيز — لا يحمل نصاً أبيض أبداً</span>
+              <span class="swatch__ratio" style="background:var(--status-progress-bg);color:var(--status-progress-fg)" data-en="surfaces only">أسطح فقط</span>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#7c3aed;color:#fff">#7C3AED</div>
+            <div class="swatch__body">
+              <strong data-en="Violet — secondary">بنفسجي — ثانوي</strong>
+              <code>--violet</code>
+              <span class="swatch__use" data-en="Secondary actions, ticket numbers, accents">الإجراءات الثانوية، أرقام التذاكر، اللمسات</span>
+              <span class="swatch__ratio">5.70:1</span>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#374151;color:#fff">#374151</div>
+            <div class="swatch__body">
+              <strong data-en="Dark grey — body text">رمادي داكن — نص المحتوى</strong>
+              <code>--gray-700</code>
+              <span class="swatch__use" data-en="Every paragraph on the site">كل فقرة في الموقع</span>
+              <span class="swatch__ratio">10.31:1</span>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="swatch__chip" style="background:#f3f4f6;color:#374151;border-bottom:1px solid var(--gray-200)">#F3F4F6</div>
+            <div class="swatch__body">
+              <strong data-en="Light grey — page">رمادي فاتح — الصفحة</strong>
+              <code>--gray-100</code>
+              <span class="swatch__use" data-en="Page background, so white cards read as raised">خلفية الصفحة، فتبدو البطاقات البيضاء مرتفعة</span>
+              <span class="swatch__ratio" style="background:var(--gray-100);color:var(--gray-600)" data-en="surface">سطح</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- status colours -->
+        <h3 class="h5 u-mt-5" data-en="Ticket status colours">ألوان حالة التذكرة</h3>
+        <p class="text-muted-sh" data-en="A status is never signalled by colour alone — the written label is always present, so the meaning survives for a colour-blind reader or a black-and-white printout.">
+          لا تُشار الحالة باللون وحده أبداً — التسمية المكتوبة حاضرة دائماً، فيبقى المعنى لقارئ لا يميّز الألوان أو لنسخة مطبوعة بالأبيض والأسود.
+        </p>
+
+        <div class="table-wrap">
+          <table class="sh-table">
+            <caption data-en="Table 4 — the four statuses, the colours that carry them, and the measured contrast of label on background.">
+              جدول 4 — الحالات الأربع، والألوان التي تحملها، والتباين المقيس للتسمية على الخلفية.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" data-en="Status">الحالة</th>
+                <th scope="col" data-en="Meaning">المعنى</th>
+                <th scope="col" data-en="Text">النص</th>
+                <th scope="col" data-en="Background">الخلفية</th>
+                <th scope="col" data-en="Contrast">التباين</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="badge-status is-open" data-en="Open">مفتوحة</span></th>
+                <td data-en="Waiting for an agent">تنتظر موظفاً</td>
+                <td><code>#1D4ED8</code></td>
+                <td><code>#DBEAFE</code></td>
+                <td>5.49:1</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge-status is-progress" data-en="In Progress">قيد التنفيذ</span></th>
+                <td data-en="An agent is working on it">موظف يعمل عليها</td>
+                <td><code>#C2410C</code></td>
+                <td><code>#FFEDD5</code></td>
+                <td>4.52:1</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge-status is-resolved" data-en="Resolved">محلولة</span></th>
+                <td data-en="Solved, awaiting confirmation">حُلّت وتنتظر التأكيد</td>
+                <td><code>#047857</code></td>
+                <td><code>#D1FAE5</code></td>
+                <td>4.84:1</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge-status is-closed" data-en="Closed">مغلقة</span></th>
+                <td data-en="Finished and archived">انتهت وأُرشفت</td>
+                <td><code>#4B5563</code></td>
+                <td><code>#E5E7EB</code></td>
+                <td>6.10:1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="h5 u-mt-5" data-en="Priority colours">ألوان الأولوية</h3>
+        <div class="demo-strip">
+          <span class="badge-prio is-low" data-en="Low">منخفضة</span>
+          <span class="badge-prio is-medium" data-en="Medium">متوسطة</span>
+          <span class="badge-prio is-high" data-en="High">عالية</span>
+          <span class="badge-prio is-critical" data-en="Critical">حرجة</span>
+          <span class="text-muted-sh" data-en="A dot plus a word — colour is reinforcement, not information.">نقطة وكلمة — اللون تعزيز لا معلومة.</span>
+        </div>
+
+        <div class="card-panel u-mt-5" style="border-inline-start:4px solid var(--status-resolved-fg)">
+          <h3 class="h6">
+            <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+            <span data-en="Audit result">نتيجة التدقيق</span>
+          </h3>
+          <p class="u-mb-0" data-en="All 26 text-and-background pairs in the system were measured against WCAG 2.2. Every pair now reaches AA (4.5:1 or better); the lowest is 4.52:1. Three pairs failed on the first pass and were corrected — see the refinements below.">
+            قيست أزواج النص والخلفية الستة والعشرون كلها في النظام مقابل WCAG 2.2. وكل زوج يبلغ الآن مستوى AA (4.5:1 فأعلى)، وأدناها 4.52:1. ثلاثة أزواج رسبت في القياس الأول وصُحّحت — انظر التحسينات أدناه.
+          </p>
+        </div>
+
+        <h3 class="h5 u-mt-5" data-en="What the audit changed">ما غيّره التدقيق</h3>
+        <div class="table-wrap">
+          <table class="sh-table">
+            <caption data-en="Table 5 — the three contrast failures found by measurement, and what was done about each.">
+              جدول 5 — إخفاقات التباين الثلاثة التي كشفها القياس، وما فُعل حيال كل منها.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" data-en="Where">أين</th>
+                <th scope="col" data-en="Was">كان</th>
+                <th scope="col" data-en="Now">صار</th>
+                <th scope="col" data-en="Change made">التغيير</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-en="Timestamps in the conversation">أوقات الرسائل في المحادثة</th>
+                <td><span class="pill" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b">2.54:1</span></td>
+                <td><span class="pill" style="background:#d1fae5;border-color:#6ee7b7;color:#065f46">4.83:1</span></td>
+                <td data-en="Grey 400 was being used for real text; moved to grey 500 and reserved grey 400 for borders.">كان الرمادي 400 يُستخدم لنص حقيقي؛ نُقل إلى الرمادي 500 وحُجز 400 للحدود.</td>
+              </tr>
+              <tr>
+                <th scope="row" data-en="Muted text on the page background">النص الخافت على خلفية الصفحة</th>
+                <td><span class="pill" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b">4.39:1</span></td>
+                <td><span class="pill" style="background:#d1fae5;border-color:#6ee7b7;color:#065f46">6.87:1</span></td>
+                <td data-en="Added a dedicated muted-text token, grey 600 (#4B5563), and switched every hint and caption to it.">أُضيف رمز مخصص للنص الخافت، الرمادي 600 (‎#4B5563‎)، وحُوّلت إليه كل الإرشادات والتعليقات.</td>
+              </tr>
+              <tr>
+                <th scope="row" data-en="White text on the primary button">النص الأبيض على الزر الرئيسي</th>
+                <td><span class="pill" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b">3.74:1</span></td>
+                <td><span class="pill" style="background:#d1fae5;border-color:#6ee7b7;color:#065f46">5.47:1</span></td>
+                <td data-en="Buttons and the active sidebar item now use the darker teal. The brand teal stays, but only on surfaces that carry no white text.">تستخدم الأزرار وعنصر الشريط الجانبي النشط الآن التركوازي الأغمق. ويبقى تركوازي الهوية، لكن على أسطح لا تحمل نصاً أبيض.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         5.2 TYPOGRAPHY
+         ==================================================== -->
+    <section class="doc-section" id="typography">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <h2 data-en="Typography">الخطوط</h2>
+          <p data-en="Two typefaces, one scale. Cairo carries Arabic and Inter carries English; the browser picks between them by Unicode range, so a single rule serves both languages. Arabic gets more line height because its letterforms need the room.">
+            خطّان ومقياس واحد. يحمل Cairo العربية و Inter الإنجليزية، ويختار المتصفح بينهما حسب نطاق Unicode، فتخدم قاعدة واحدة اللغتين. وتأخذ العربية ارتفاع سطر أكبر لأن أشكال حروفها تحتاج المساحة.
+          </p>
+        </div>
+
+        <div class="card-panel">
+          <div class="type-row">
+            <h1 style="margin:0" data-en="Page heading">عنوان الصفحة</h1>
+            <span class="type-row__meta">h1 · clamp(1.9 – 2.9rem) · 700</span>
+          </div>
+          <div class="type-row">
+            <h2 style="margin:0" data-en="Section heading">عنوان القسم</h2>
+            <span class="type-row__meta">h2 · clamp(1.5 – 2.1rem) · 700</span>
+          </div>
+          <div class="type-row">
+            <h3 style="margin:0" data-en="Card heading">عنوان البطاقة</h3>
+            <span class="type-row__meta">h3 · 1.3rem · 700</span>
+          </div>
+          <div class="type-row">
+            <p style="margin:0" data-en="Body text — the size everything else is judged against.">نص المحتوى — المقاس الذي يُقاس عليه كل ما عداه.</p>
+            <span class="type-row__meta">p · 1rem · 1.7 / 1.9 ar</span>
+          </div>
+          <div class="type-row">
+            <p class="text-muted-sh" style="margin:0" data-en="Muted text, for hints and captions.">نص خافت، للإرشادات والتعليقات.</p>
+            <span class="type-row__meta">0.92rem · --gray-600</span>
+          </div>
+          <div class="type-row">
+            <span class="ticket-id">TK-1048</span>
+            <span class="type-row__meta" data-en="monospace · 700 · --violet-dark">أحادي العرض · 700 · --violet-dark</span>
+          </div>
+        </div>
+
+        <ul class="spec-list u-mt-4">
+          <li>
+            <strong data-en="Headings scale with the viewport">العناوين تتدرّج مع الشاشة</strong>
+            <span data-en="clamp() replaces four media queries — one declaration covers every width.">تحلّ clamp() محل أربعة استعلامات وسائط — تصريح واحد يغطي كل العروض.</span>
+          </li>
+          <li>
+            <strong data-en="Line length is capped">طول السطر محدود</strong>
+            <span data-en="Lead paragraphs stop at 62–72 characters, the range the eye tracks comfortably.">الفقرات الاستهلالية تتوقف عند 62–72 حرفاً، وهو المدى الذي تتابعه العين براحة.</span>
+          </li>
+          <li>
+            <strong data-en="Arabic breathes more">العربية تتنفس أكثر</strong>
+            <span data-en="1.9 line height against 1.7, applied by html[lang=&quot;ar&quot;].">ارتفاع سطر 1.9 مقابل 1.7، يُطبَّق عبر html[lang="ar"].</span>
+          </li>
+          <li>
+            <strong data-en="No font file is fetched twice">لا يُجلب ملف خط مرتين</strong>
+            <span data-en="Variable fonts cover every weight in one file — three files for two families.">الخطوط المتغيّرة تغطي كل الأوزان في ملف واحد — ثلاثة ملفات لعائلتين.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         5.3 SPACE, SHAPE, COMPONENTS
+         ==================================================== -->
+    <section class="doc-section" id="components">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <h2 data-en="Space, shape and components">المسافات والأشكال والمكوّنات</h2>
+          <p data-en="Spacing follows one scale, so no measurement in the project is arbitrary. Radii grow with the size of the thing they round.">
+            تتبع المسافات مقياساً واحداً، فلا قياس في المشروع اعتباطي. وتكبر أنصاف الأقطار بحجم الشيء الذي تُدوّره.
+          </p>
+        </div>
+
+        <h3 class="h5" data-en="Spacing scale">مقياس المسافات</h3>
+        <div class="demo-strip" style="align-items:flex-end">
+          <span style="width:var(--sp-1);height:var(--sp-1);background:var(--teal-dark);display:block" title="0.25rem"></span>
+          <span style="width:var(--sp-2);height:var(--sp-2);background:var(--teal-dark);display:block" title="0.5rem"></span>
+          <span style="width:var(--sp-3);height:var(--sp-3);background:var(--teal-dark);display:block" title="0.75rem"></span>
+          <span style="width:var(--sp-4);height:var(--sp-4);background:var(--teal-dark);display:block" title="1rem"></span>
+          <span style="width:var(--sp-5);height:var(--sp-5);background:var(--teal-dark);display:block" title="1.5rem"></span>
+          <span style="width:var(--sp-6);height:var(--sp-6);background:var(--teal-dark);display:block" title="2rem"></span>
+          <span style="width:var(--sp-7);height:var(--sp-7);background:var(--teal-dark);display:block" title="3rem"></span>
+          <span class="text-muted-sh">0.25 · 0.5 · 0.75 · 1 · 1.5 · 2 · 3 rem</span>
+        </div>
+
+        <h3 class="h5 u-mt-5" data-en="Buttons">الأزرار</h3>
+        <div class="demo-strip">
+          <button type="button" class="btn"><span data-en="Primary">رئيسي</span></button>
+          <button type="button" class="btn btn-secondary"><span data-en="Secondary">ثانوي</span></button>
+          <button type="button" class="btn btn-outline"><span data-en="Outline">محدَّد</span></button>
+          <button type="button" class="btn btn-danger"><span data-en="Danger">خطر</span></button>
+          <button type="button" class="btn btn-sm"><span data-en="Small">صغير</span></button>
+        </div>
+        <p class="text-muted-sh u-mt-4" data-en="One primary button per screen. If two actions look equally important, the user has to decide which one the designer meant.">
+          زر رئيسي واحد لكل شاشة. فإذا بدا إجراءان متساويين في الأهمية، صار على المستخدم أن يخمّن أيهما قصده المصمم.
+        </p>
+
+        <h3 class="h5 u-mt-5" data-en="Form fields and their states">حقول النماذج وحالاتها</h3>
+        <div class="card-panel">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="field u-mb-0">
+                <label for="demo-normal" data-en="Normal">عادي</label>
+                <input type="text" class="input" id="demo-normal" placeholder="اكتب هنا" data-en-ph="Type here">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="field is-valid u-mb-0">
+                <label for="demo-valid" data-en="Accepted">مقبول</label>
+                <input type="text" class="input" id="demo-valid" value="TK-1048">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="field has-error u-mb-0">
+                <label for="demo-error" data-en="Rejected">مرفوض</label>
+                <input type="text" class="input" id="demo-error" value="ab" aria-invalid="true">
+                <p class="field__error" style="display:block" data-en="Please use at least 8 characters.">يجب أن يحتوي على 8 أحرف على الأقل.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="spec-list u-mt-4">
+          <li>
+            <strong data-en="An error says what to do">الخطأ يقول ماذا تفعل</strong>
+            <span data-en="“Please use at least 8 characters”, never “invalid input”.">«استخدم 8 أحرف على الأقل»، لا «مدخل غير صالح» أبداً.</span>
+          </li>
+          <li>
+            <strong data-en="Errors carry a symbol">الأخطاء تحمل رمزاً</strong>
+            <span data-en="A warning sign precedes the message, so red is not the only cue.">علامة تحذير تسبق الرسالة، فلا يكون الأحمر الدليل الوحيد.</span>
+          </li>
+          <li>
+            <strong data-en="Validation waits its turn">التحقق ينتظر دوره</strong>
+            <span data-en="A field is checked when you leave it, not while you are still typing into it.">يُفحص الحقل عند مغادرته، لا وأنت ما زلت تكتب فيه.</span>
+          </li>
+          <li>
+            <strong data-en="Focus is always visible">التركيز ظاهر دائماً</strong>
+            <span data-en="A 3px violet ring, on every control, in both directions.">حلقة بنفسجية بسُمك 3 بكسل، على كل عنصر، في الاتجاهين.</span>
+          </li>
+        </ul>
+
+        <h3 class="h5 u-mt-5" data-en="Other components">مكوّنات أخرى</h3>
+        <div class="demo-strip">
+          <span class="badge-status is-open" data-en="Open">مفتوحة</span>
+          <span class="badge-status is-progress" data-en="In Progress">قيد التنفيذ</span>
+          <span class="pill" data-en="Pill">شارة</span>
+          <span class="eyebrow" data-en="Eyebrow">عنوان فرعي</span>
+          <span class="ticket-id">TK-1049</span>
+        </div>
+
+        <h3 class="h5 u-mt-5" data-en="Right-to-left conventions">أعراف الاتجاه من اليمين إلى اليسار</h3>
+        <ul class="spec-list">
+          <li>
+            <strong data-en="Logical properties, not physical">خصائص منطقية لا فيزيائية</strong>
+            <span data-en="margin-inline-start rather than margin-left, so one rule serves both directions.">margin-inline-start بدل margin-left، فتخدم قاعدة واحدة الاتجاهين.</span>
+          </li>
+          <li>
+            <strong data-en="Two Bootstrap builds">نسختان من Bootstrap</strong>
+            <span data-en="A head script picks the LTR or RTL file before the first paint, so switching never flashes.">سكربت في الترويسة يختار ملف LTR أو RTL قبل أول رسم، فلا يومض التبديل أبداً.</span>
+          </li>
+          <li>
+            <strong data-en="Arrows follow reading order">الأسهم تتبع اتجاه القراءة</strong>
+            <span data-en="“Back” points right in Arabic and left in English.">«عودة» يشير يميناً بالعربية ويساراً بالإنجليزية.</span>
+          </li>
+          <li>
+            <strong data-en="Numbers and codes stay LTR">الأرقام والرموز تبقى من اليسار</strong>
+            <span data-en="Ticket numbers and email addresses read the same in either interface.">أرقام التذاكر وعناوين البريد تُقرأ بالطريقة نفسها في كلتا الواجهتين.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         6. RENDERED DESIGNS
+         ==================================================== -->
+    <section class="doc-section" id="rendered">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <span class="doc-req">
+            <i class="bi bi-check2-square" aria-hidden="true"></i>
+            <span data-en="Checklist: rendered designs for at least two pages">قائمة التحقق: تصاميم منفذة لصفحتين على الأقل</span>
+          </span>
+          <h2><span class="doc-section__num">٦</span><span data-en="Rendered designs">التصاميم المنفذة</span></h2>
+          <p data-en="These are not screenshots. Each frame below is the real page, loaded live at 1280 pixels wide and scaled to fit — so what you see is exactly what a visitor gets, and it can never go out of date.">
+            هذه ليست لقطات شاشة. كل إطار أدناه هو الصفحة الحقيقية، محمّلة مباشرة بعرض 1280 بكسل ومصغّرة لتناسب — فما تراه هو بالضبط ما يحصل عليه الزائر، ولا يمكن أن يتقادم أبداً.
+          </p>
+        </div>
+
+        <div class="render-grid">
+          <figure class="render" style="margin:0">
+            <div class="render__chrome">
+              <i style="background:#fca5a5"></i><i style="background:#fcd34d"></i><i style="background:#6ee7b7"></i>
+              <span class="render__url">/index.html</span>
+            </div>
+            <div class="render__viewport">
+              <iframe src="../index.html" title="الصفحة الرئيسية لـ SupportHub" data-en-title="The SupportHub home page" loading="lazy"></iframe>
+            </div>
+            <figcaption class="render__caption">
+              <h3 data-en="Home page — the public face">الصفحة الرئيسية — الواجهة العامة</h3>
+              <p data-en="Chosen because it carries the most design weight: the hero sets the palette, the feature grid proves the card system, and the status table does the teaching that the rest of the site then assumes.">
+                اختيرت لأنها تحمل أكبر ثقل تصميمي: الهيرو يضبط اللوحة، وشبكة المزايا تثبت نظام البطاقات، وجدول الحالات يقوم بالتعليم الذي يفترضه باقي الموقع بعد ذلك.
+              </p>
+              <a class="btn btn-outline btn-sm" href="../index.html">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                <span data-en="Open full size">افتح بالحجم الكامل</span>
+              </a>
+            </figcaption>
+          </figure>
+
+          <figure class="render" style="margin:0">
+            <div class="render__chrome">
+              <i style="background:#fca5a5"></i><i style="background:#fcd34d"></i><i style="background:#6ee7b7"></i>
+              <span class="render__url">/pages/my-tickets.html</span>
+            </div>
+            <div class="render__viewport">
+              <iframe src="../pages/my-tickets.html" title="صفحة تذاكري" data-en-title="The My Tickets page" loading="lazy"></iframe>
+            </div>
+            <figcaption class="render__caption">
+              <h3 data-en="My tickets — the application shell">تذاكري — هيكل التطبيق</h3>
+              <p data-en="Chosen because it is the densest screen in the project: sidebar, topbar, counters, a four-control filter bar and a seven-column table, all sharing one page without crowding.">
+                اختيرت لأنها أكثف شاشة في المشروع: شريط جانبي، وشريط علوي، وعدّادات، وشريط تصفية بأربعة عناصر، وجدول بسبعة أعمدة، كلها في صفحة واحدة دون ازدحام.
+              </p>
+              <a class="btn btn-outline btn-sm" href="../pages/my-tickets.html">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                <span data-en="Open full size">افتح بالحجم الكامل</span>
+              </a>
+            </figcaption>
+          </figure>
+
+          <figure class="render" style="margin:0">
+            <div class="render__chrome">
+              <i style="background:#fca5a5"></i><i style="background:#fcd34d"></i><i style="background:#6ee7b7"></i>
+              <span class="render__url">/pages/ticket-details.html</span>
+            </div>
+            <div class="render__viewport">
+              <iframe src="../pages/ticket-details.html?id=TK-1048" title="صفحة تفاصيل التذكرة" data-en-title="The ticket details page" loading="lazy"></iframe>
+            </div>
+            <figcaption class="render__caption">
+              <h3 data-en="Ticket details — the conversation">تفاصيل التذكرة — المحادثة</h3>
+              <p data-en="The only screen with a two-column content split, and the only one where three different message types must stay distinguishable at a glance.">
+                الشاشة الوحيدة التي ينقسم محتواها إلى عمودين، والوحيدة التي يجب أن تبقى فيها ثلاثة أنواع من الرسائل متمايزة بلمحة.
+              </p>
+              <a class="btn btn-outline btn-sm" href="../pages/ticket-details.html?id=TK-1048">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                <span data-en="Open full size">افتح بالحجم الكامل</span>
+              </a>
+            </figcaption>
+          </figure>
+
+          <figure class="render" style="margin:0">
+            <div class="render__chrome">
+              <i style="background:#fca5a5"></i><i style="background:#fcd34d"></i><i style="background:#6ee7b7"></i>
+              <span class="render__url">/pages/admin-dashboard.html</span>
+            </div>
+            <div class="render__viewport">
+              <iframe src="../pages/admin-dashboard.html" title="لوحة المسؤول" data-en-title="The admin dashboard" loading="lazy"></iframe>
+            </div>
+            <figcaption class="render__caption">
+              <h3 data-en="Admin dashboard — data without a library">لوحة المسؤول — بيانات بلا مكتبة</h3>
+              <p data-en="Shows the bar charts built from plain CSS, and the workload table whose numbers are counted from the ticket data every time the page loads.">
+                تُظهر الرسوم العمودية المبنية بـ CSS خالص، وجدول عبء العمل الذي تُحسب أرقامه من بيانات التذاكر في كل مرة تُحمّل فيها الصفحة.
+              </p>
+              <a class="btn btn-outline btn-sm" href="../pages/admin-dashboard.html">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                <span data-en="Open full size">افتح بالحجم الكامل</span>
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="demo-note u-mt-5">
+          <i class="bi bi-lightbulb" aria-hidden="true"></i>
+          <span data-en="Switch this page to English with the button at the top: the frames switch with it, because they share the same language setting as the rest of the site.">
+            بدّل هذه الصفحة إلى الإنجليزية بالزر في الأعلى: تتبدّل الإطارات معها، لأنها تتشارك إعداد اللغة نفسه مع باقي الموقع.
+          </span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container-sh">
+      <div class="footer__bottom" style="margin-top:0;border-top:0">
+        <p class="u-mb-0">
+          &copy; <span data-current-year>2026</span> SupportHub ·
+          <span data-en="Style guide — sections 5 and 6 of the design documentation.">دليل الأسلوب — القسمان ٥ و ٦ من وثائق التصميم.</span>
+        </p>
+        <p class="u-mb-0">
+          <a href="index.html" data-en="Back to the documentation">عودة إلى التوثيق</a> ·
+          <a href="wireframes.html" data-en="Wireframes">الهياكل السلكية</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

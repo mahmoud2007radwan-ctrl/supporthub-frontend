@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="الهياكل السلكية لصفحات SupportHub العشر. Wireframes for all ten SupportHub pages.">
+  <title>الهياكل السلكية — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir  = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <header class="doc-header">
+    <div class="container-sh">
+      <div class="u-flex-between" style="margin-bottom:var(--sp-5)">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="lang-btn" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+          <a class="btn btn-ghost btn-sm" href="index.html">
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            <span data-en="Back to the documentation">عودة إلى التوثيق</span>
+          </a>
+        </div>
+      </div>
+
+      <span class="eyebrow" data-en="Section 3">القسم ٣</span>
+      <h1 data-en="Wireframes for all ten pages">الهياكل السلكية للصفحات العشر</h1>
+      <p class="doc-header__lead" data-en="Structure before decoration. Each wireframe shows where content sits and what the page is really for — no colour, no copy, no imagery. Under every frame is the one decision that shaped it.">
+        البنية قبل الزخرفة. كل هيكل يُظهر أين يقع المحتوى وما غرض الصفحة الحقيقي — بلا لون ولا نصوص ولا صور. وتحت كل إطار القرار الواحد الذي شكّله.
+      </p>
+    </div>
+  </header>
+
+  <nav class="doc-nav" aria-label="أقسام المستند" data-en-aria="Document sections">
+    <div class="container-sh">
+      <ul>
+        <li><a href="index.html" data-en="1 · Requirements">١ · المتطلبات</a></li>
+        <li><a href="index.html#sitemap" data-en="2 · Site map">٢ · خريطة الموقع</a></li>
+        <li><a href="wireframes.html" class="is-current" data-en="3 · Wireframes">٣ · الهياكل السلكية</a></li>
+        <li><a href="index.html#prototype" data-en="4 · Prototype">٤ · النموذج</a></li>
+        <li><a href="style-guide.html" data-en="5 · Style guide">٥ · دليل الأسلوب</a></li>
+        <li><a href="style-guide.html#rendered" data-en="6 · Rendered designs">٦ · التصاميم المنفذة</a></li>
+        <li><a href="index.html#assets" data-en="7 · Asset inventory">٧ · جرد الأصول</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============ PUBLIC PAGES ============ -->
+    <section class="doc-section">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <span class="doc-req">
+            <i class="bi bi-check2-square" aria-hidden="true"></i>
+            <span data-en="Checklist: simple wireframes for all pages">قائمة التحقق: هياكل سلكية بسيطة لكل الصفحات</span>
+          </span>
+          <h2><span class="doc-section__num">٣</span><span data-en="Public pages">الصفحات العامة</span></h2>
+          <p data-en="Three pages a visitor can reach without an account. They have a top navigation bar rather than a sidebar, because there is no workspace to move around in yet.">
+            ثلاث صفحات يصلها الزائر بلا حساب. لها شريط تنقل علوي لا شريط جانبي، لأنه لا توجد بعد مساحة عمل يتنقل فيها.
+          </p>
+        </div>
+
+        <div class="wf-grid">
+
+          <!-- 1. HOME -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>1 · index.html — <span data-en="Home">الرئيسية</span></h3>
+              <p data-en="Convince a visitor the process is worth following, then send them to sign in.">
+                إقناع الزائر بأن الإجراء يستحق الاتباع، ثم إرساله لتسجيل الدخول.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__top">
+                <span class="wf-dot"></span>
+                <span data-en="Logo">شعار</span>
+                <span class="wf-line" style="flex:1;background:rgba(255,255,255,.25)"></span>
+                <span class="wf-btn" style="background:rgba(255,255,255,.3)" data-en="Sign in">دخول</span>
+              </div>
+
+              <div class="wf__row" style="flex:1.4">
+                <div class="wf__col" style="justify-content:center">
+                  <span class="wf-line wf-line--title" style="width:88%"></span>
+                  <span class="wf-line wf-line--title" style="width:62%"></span>
+                  <span class="wf-line" style="width:92%"></span>
+                  <span class="wf-line" style="width:78%"></span>
+                  <div class="wf__row" style="margin-top:4px">
+                    <span class="wf-btn" data-en="New ticket">تذكرة جديدة</span>
+                    <span class="wf-btn wf-btn--ghost" data-en="Dashboard">لوحة التحكم</span>
+                  </div>
+                </div>
+                <div class="wf-box" style="flex:0 0 40%" data-en="Hero illustration">رسم توضيحي</div>
+              </div>
+
+              <div class="wf-cards" style="--n:4">
+                <div class="wf-card-mini"><span class="wf-line" style="width:60%"></span><span class="wf-line" style="width:90%"></span></div>
+                <div class="wf-card-mini"><span class="wf-line" style="width:60%"></span><span class="wf-line" style="width:90%"></span></div>
+                <div class="wf-card-mini"><span class="wf-line" style="width:60%"></span><span class="wf-line" style="width:90%"></span></div>
+                <div class="wf-card-mini"><span class="wf-line" style="width:60%"></span><span class="wf-line" style="width:90%"></span></div>
+              </div>
+              <span class="wf-note" data-en="Features · steps · status table · FAQ · contact form">المزايا · الخطوات · جدول الحالات · الأسئلة · نموذج الاتصال</span>
+              <div class="wf-box wf-box--solid" style="min-height:26px" data-en="Footer — site links + 4 external links">تذييل — روابط الموقع + 4 روابط خارجية</div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: the status table sits on the public page, so a user learns what “In Progress” means before they ever file a ticket.">
+              القرار: جدول الحالات في الصفحة العامة، فيتعلّم المستخدم معنى «قيد التنفيذ» قبل أن يقدّم أي تذكرة.
+            </div>
+          </article>
+
+          <!-- 2. LOGIN -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>2 · login.html — <span data-en="Sign in">تسجيل الدخول</span></h3>
+              <p data-en="Get a returning user to their dashboard in as few fields as possible.">
+                إيصال المستخدم العائد إلى لوحته بأقل عدد ممكن من الحقول.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__col" style="flex:0 0 42%;background:var(--navy);border-radius:5px;padding:10px;gap:6px;justify-content:space-between">
+                  <span class="wf-line" style="width:55%;background:rgba(255,255,255,.55)"></span>
+                  <div class="wf__col" style="gap:5px;flex:0">
+                    <span class="wf-line" style="width:80%;background:rgba(255,255,255,.4)"></span>
+                    <span class="wf-line" style="width:95%;background:rgba(255,255,255,.2)"></span>
+                    <span class="wf-line" style="width:70%;background:rgba(255,255,255,.2)"></span>
+                  </div>
+                  <span class="wf-line" style="width:45%;background:rgba(255,255,255,.2)"></span>
+                </div>
+
+                <div class="wf__col" style="justify-content:center;padding:4px">
+                  <span class="wf-line wf-line--title" style="width:50%"></span>
+                  <div class="wf-box wf-box--solid" style="min-height:22px;border-style:dashed" data-en="Demo credentials">بيانات تجريبية</div>
+                  <span class="wf-line" style="width:30%"></span>
+                  <span class="wf-field" data-en="Email">البريد الإلكتروني</span>
+                  <span class="wf-line" style="width:30%"></span>
+                  <span class="wf-field" data-en="Password">كلمة المرور</span>
+                  <div class="wf__row">
+                    <span class="wf-box" style="min-height:24px;font-size:.6rem" data-en="User">مستخدم</span>
+                    <span class="wf-box" style="min-height:24px;font-size:.6rem" data-en="Agent">موظف</span>
+                    <span class="wf-box" style="min-height:24px;font-size:.6rem" data-en="Admin">مسؤول</span>
+                  </div>
+                  <span class="wf-btn" data-en="Sign in">تسجيل الدخول</span>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: the role picker lives on the sign-in form, so one prototype can demonstrate all three dashboards without a real permission system.">
+              القرار: اختيار الدور داخل نموذج الدخول، فيعرض نموذج واحد اللوحات الثلاث دون نظام صلاحيات حقيقي.
+            </div>
+          </article>
+
+          <!-- 3. REGISTER -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>3 · register.html — <span data-en="Register">إنشاء حساب</span></h3>
+              <p data-en="Collect what support will actually need later, and nothing more.">
+                جمع ما سيحتاجه الدعم فعلاً لاحقاً، لا أكثر.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__col" style="flex:0 0 36%;background:var(--navy);border-radius:5px;padding:10px;gap:6px">
+                  <span class="wf-line" style="width:60%;background:rgba(255,255,255,.55)"></span>
+                  <span class="wf-line" style="width:90%;background:rgba(255,255,255,.2)"></span>
+                  <span class="wf-line" style="width:75%;background:rgba(255,255,255,.2)"></span>
+                </div>
+
+                <div class="wf__col" style="padding:4px;gap:5px">
+                  <span class="wf-line wf-line--title" style="width:45%"></span>
+                  <div class="wf__row">
+                    <span class="wf-field" style="flex:1" data-en="First name">الاسم الأول</span>
+                    <span class="wf-field" style="flex:1" data-en="Family name">اسم العائلة</span>
+                  </div>
+                  <span class="wf-field" data-en="Email">البريد الإلكتروني</span>
+                  <div class="wf__row">
+                    <span class="wf-field" style="flex:1" data-en="Phone">الهاتف</span>
+                    <span class="wf-field" style="flex:1" data-en="Department ▾">القسم ▾</span>
+                  </div>
+                  <div class="wf__row">
+                    <span class="wf-box" style="min-height:22px;font-size:.6rem" data-en="User">مستخدم</span>
+                    <span class="wf-box" style="min-height:22px;font-size:.6rem" data-en="Agent">موظف</span>
+                  </div>
+                  <span class="wf-field" data-en="Password">كلمة المرور</span>
+                  <div class="wf__row" style="align-items:center;gap:5px">
+                    <span class="wf-line wf-line--teal" style="flex:1;height:5px"></span>
+                    <span style="font-size:.6rem" data-en="strength">القوة</span>
+                  </div>
+                  <span class="wf-field" data-en="Confirm password">تأكيد كلمة المرور</span>
+                  <span class="wf-btn" data-en="Create account">أنشئ حسابي</span>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: a live strength meter instead of a rules list — it tells you how you are doing while you type, rather than scolding you after.">
+              القرار: مقياس قوة حيّ بدل قائمة شروط — يخبرك بحالك أثناء الكتابة بدل أن يوبّخك بعدها.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ USER PAGES ============ -->
+    <section class="doc-section">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <h2 data-en="User pages">صفحات المستخدم</h2>
+          <p data-en="From here on every page shares one shell: a fixed sidebar for navigation, a topbar for the page title and its main action, and the content below. The sidebar collapses into a drawer under 992 pixels.">
+            من هنا فصاعداً تتشارك كل صفحة هيكلاً واحداً: شريط جانبي ثابت للتنقل، وشريط علوي لعنوان الصفحة وإجرائها الرئيسي، والمحتوى تحتهما. ويتحوّل الشريط الجانبي إلى درج تحت 992 بكسل.
+          </p>
+        </div>
+
+        <div class="wf-grid">
+
+          <!-- 4. DASHBOARD -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>4 · dashboard.html — <span data-en="User dashboard">لوحة المستخدم</span></h3>
+              <p data-en="Answer “is anything waiting on me?” before anything else.">
+                الإجابة عن «هل ينتظرني شيء؟» قبل أي شيء آخر.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__side">
+                  <span class="wf-line" style="width:70%;background:rgba(255,255,255,.55)"></span>
+                  <span class="wf-line is-active" style="width:100%"></span>
+                  <span class="wf-line" style="width:85%"></span>
+                  <span class="wf-line" style="width:90%"></span>
+                  <span class="wf-line" style="width:75%"></span>
+                  <span style="flex:1"></span>
+                  <span class="wf-line" style="width:100%;background:rgba(255,255,255,.18)"></span>
+                </div>
+
+                <div class="wf__col">
+                  <div class="wf__top wf__top--light">
+                    <span class="wf-line wf-line--dark" style="width:34%"></span>
+                    <span style="flex:1"></span>
+                    <span class="wf-btn" data-en="New ticket">تذكرة جديدة</span>
+                  </div>
+                  <div class="wf-box wf-box--accent" style="min-height:30px" data-en="Greeting + “View all tickets”">ترحيب + «عرض كل التذاكر»</div>
+                  <div class="wf-cards" style="--n:4">
+                    <div class="wf-card-mini"><span class="wf-line" style="width:70%"></span><span class="wf-num">3</span></div>
+                    <div class="wf-card-mini"><span class="wf-line" style="width:70%"></span><span class="wf-num">3</span></div>
+                    <div class="wf-card-mini"><span class="wf-line" style="width:70%"></span><span class="wf-num">3</span></div>
+                    <div class="wf-card-mini"><span class="wf-line" style="width:70%"></span><span class="wf-num">3</span></div>
+                  </div>
+                  <div class="wf__row" style="flex:1">
+                    <div class="wf-table" style="flex:2">
+                      <div class="wf-table__head"><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span></div>
+                      <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span></div>
+                      <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span></div>
+                      <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span></div>
+                    </div>
+                    <div class="wf__col" style="flex:1">
+                      <div class="wf-box" style="font-size:.6rem" data-en="Quick actions">إجراءات سريعة</div>
+                      <div class="wf-box" style="font-size:.6rem" data-en="Activity">النشاط</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: four counters, not a chart. A user with three tickets needs a number they can read instantly, not a graph to interpret.">
+              القرار: أربعة عدّادات لا رسم بياني. من لديه ثلاث تذاكر يحتاج رقماً يقرأه فوراً، لا رسماً يفسّره.
+            </div>
+          </article>
+
+          <!-- 5. CREATE TICKET -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>5 · create-ticket.html — <span data-en="Create ticket">إنشاء تذكرة</span></h3>
+              <p data-en="Get a complete, useful description on the first attempt.">
+                الحصول على وصف كامل ومفيد من المحاولة الأولى.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__side">
+                  <span class="wf-line" style="width:70%;background:rgba(255,255,255,.55)"></span>
+                  <span class="wf-line" style="width:85%"></span>
+                  <span class="wf-line is-active" style="width:100%"></span>
+                  <span class="wf-line" style="width:90%"></span>
+                  <span class="wf-line" style="width:75%"></span>
+                </div>
+
+                <div class="wf__col">
+                  <div class="wf__top wf__top--light">
+                    <span class="wf-line wf-line--dark" style="width:40%"></span>
+                  </div>
+                  <div class="wf__row" style="flex:1">
+                    <div class="wf__col" style="flex:2;gap:5px">
+                      <span class="wf-line" style="width:30%"></span>
+                      <span class="wf-field" data-en="Title">العنوان</span>
+                      <div class="wf__row">
+                        <span class="wf-field" style="flex:1" data-en="Category ▾">التصنيف ▾</span>
+                        <span class="wf-field" style="flex:1" data-en="Location ▾">الموقع ▾</span>
+                      </div>
+                      <div class="wf__row">
+                        <span class="wf-box" style="min-height:20px;font-size:.58rem" data-en="Low">منخفضة</span>
+                        <span class="wf-box" style="min-height:20px;font-size:.58rem" data-en="Med">متوسطة</span>
+                        <span class="wf-box" style="min-height:20px;font-size:.58rem" data-en="High">عالية</span>
+                        <span class="wf-box" style="min-height:20px;font-size:.58rem" data-en="Crit">حرجة</span>
+                      </div>
+                      <span class="wf-field" style="flex:1;min-height:40px" data-en="Description (textarea)">الوصف (منطقة نص)</span>
+                      <div class="wf__row" style="align-items:center;gap:5px">
+                        <span class="wf-line" style="width:10px;height:10px;border-radius:2px"></span>
+                        <span class="wf-line" style="flex:1"></span>
+                      </div>
+                      <span class="wf-btn" data-en="Submit the ticket">أرسل التذكرة</span>
+                    </div>
+
+                    <div class="wf__col" style="flex:1">
+                      <div class="wf-box" style="font-size:.58rem" data-en="How to write a good ticket">كيف تكتب تذكرة جيدة</div>
+                      <div class="wf-box" style="font-size:.58rem" data-en="Priority guide">دليل الأولوية</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: the writing guidance sits beside the form, not behind a help link — advice is only read when it is already on screen.">
+              القرار: إرشادات الكتابة بجانب النموذج لا خلف رابط مساعدة — النصيحة لا تُقرأ إلا إذا كانت أمام العين.
+            </div>
+          </article>
+
+          <!-- 6. MY TICKETS -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>6 · my-tickets.html — <span data-en="My tickets">تذاكري</span></h3>
+              <p data-en="Find one ticket among many, four different ways.">
+                إيجاد تذكرة واحدة بين كثير، بأربع طرق مختلفة.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__side">
+                  <span class="wf-line" style="width:70%;background:rgba(255,255,255,.55)"></span>
+                  <span class="wf-line" style="width:85%"></span>
+                  <span class="wf-line" style="width:90%"></span>
+                  <span class="wf-line is-active" style="width:100%"></span>
+                  <span class="wf-line" style="width:75%"></span>
+                </div>
+
+                <div class="wf__col">
+                  <div class="wf__top wf__top--light">
+                    <span class="wf-line wf-line--dark" style="width:30%"></span>
+                    <span style="flex:1"></span>
+                    <span class="wf-btn" data-en="New">جديدة</span>
+                  </div>
+                  <div class="wf-cards" style="--n:4">
+                    <div class="wf-card-mini" style="min-height:34px"><span class="wf-num">12</span></div>
+                    <div class="wf-card-mini" style="min-height:34px"><span class="wf-num">3</span></div>
+                    <div class="wf-card-mini" style="min-height:34px"><span class="wf-num">3</span></div>
+                    <div class="wf-card-mini" style="min-height:34px"><span class="wf-num">3</span></div>
+                  </div>
+                  <div class="wf__row">
+                    <span class="wf-field" style="flex:2" data-en="Search…">بحث…</span>
+                    <span class="wf-field" style="flex:1" data-en="Status ▾">الحالة ▾</span>
+                    <span class="wf-field" style="flex:1" data-en="Priority ▾">الأولوية ▾</span>
+                    <span class="wf-field" style="flex:1" data-en="Category ▾">التصنيف ▾</span>
+                  </div>
+                  <span class="wf-note" data-en="Showing 12 of 12 tickets">يتم عرض 12 من 12 تذكرة</span>
+                  <div class="wf-table" style="flex:1">
+                    <div class="wf-table__head"><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span></div>
+                    <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line wf-line--teal"></span><span class="wf-line"></span></div>
+                    <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line wf-line--teal"></span><span class="wf-line"></span></div>
+                    <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line wf-line--teal"></span><span class="wf-line"></span></div>
+                    <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line wf-line--teal"></span><span class="wf-line"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: the four counters are buttons, not decoration. Clicking “Open” filters the table — the quickest route to the only tickets that still need anything.">
+              القرار: العدّادات الأربعة أزرار لا زينة. النقر على «مفتوحة» يصفّي الجدول — أسرع طريق إلى التذاكر التي ما زالت تحتاج شيئاً.
+            </div>
+          </article>
+
+          <!-- 7. TICKET DETAILS -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>7 · ticket-details.html — <span data-en="Ticket details">تفاصيل التذكرة</span></h3>
+              <p data-en="Hold the whole history of one request in one place.">
+                احتواء تاريخ طلب واحد كاملاً في مكان واحد.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__side">
+                  <span class="wf-line" style="width:70%;background:rgba(255,255,255,.55)"></span>
+                  <span class="wf-line" style="width:85%"></span>
+                  <span class="wf-line" style="width:90%"></span>
+                  <span class="wf-line is-active" style="width:100%"></span>
+                </div>
+
+                <div class="wf__col">
+                  <div class="wf__top wf__top--light">
+                    <span class="wf-line wf-line--dark" style="width:36%"></span>
+                    <span style="flex:1"></span>
+                    <span class="wf-btn wf-btn--ghost" data-en="Back">عودة</span>
+                  </div>
+
+                  <div class="wf__row" style="flex:1">
+                    <div class="wf__col" style="flex:2">
+                      <div class="wf__row" style="align-items:center;gap:5px">
+                        <span class="wf-line wf-line--dark" style="width:18%"></span>
+                        <span class="wf-line wf-line--teal" style="width:14%"></span>
+                      </div>
+                      <span class="wf-line wf-line--title" style="width:80%"></span>
+                      <span class="wf-line" style="width:95%"></span>
+                      <span class="wf-line" style="width:70%"></span>
+
+                      <span class="wf-note" style="text-align:start" data-en="Conversation">المحادثة</span>
+                      <div class="wf__row" style="gap:5px">
+                        <span class="wf-line" style="width:16px;height:16px;border-radius:50%"></span>
+                        <div class="wf-box wf-box--solid" style="min-height:24px"></div>
+                      </div>
+                      <div class="wf__row" style="gap:5px">
+                        <span class="wf-line" style="width:16px;height:16px;border-radius:50%"></span>
+                        <div class="wf-box wf-box--accent" style="min-height:24px"></div>
+                      </div>
+                      <span class="wf-field" style="min-height:26px" data-en="Write a reply…">اكتب رداً…</span>
+                    </div>
+
+                    <div class="wf__col" style="flex:1">
+                      <div class="wf-box" style="font-size:.58rem" data-en="Status · Priority · Category · Agent · Dates">الحالة · الأولوية · التصنيف · الموظف · التواريخ</div>
+                      <div class="wf__col" style="gap:4px;flex:0">
+                        <span class="wf-field" data-en="Change status ▾">تغيير الحالة ▾</span>
+                        <span class="wf-btn" style="background:var(--violet)" data-en="Apply">طبّق</span>
+                      </div>
+                      <div class="wf-box" style="font-size:.58rem" data-en="Activity timeline">الخط الزمني</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: the reply box is part of the thread, not a separate page. Answering is the most common action here, so it must never cost a navigation.">
+              القرار: مربع الرد جزء من المحادثة لا صفحة منفصلة. الرد هو الإجراء الأكثر تكراراً هنا، فيجب ألا يكلّف انتقالاً.
+            </div>
+          </article>
+
+          <!-- 8. PROFILE -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>8 · profile.html — <span data-en="Profile">الملف الشخصي</span></h3>
+              <p data-en="Keep the details support will need, and let the user choose how the system speaks to them.">
+                حفظ البيانات التي سيحتاجها الدعم، وترك المستخدم يختار كيف يخاطبه النظام.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__side">
+                  <span class="wf-line" style="width:70%;background:rgba(255,255,255,.55)"></span>
+                  <span class="wf-line" style="width:85%"></span>
+                  <span class="wf-line" style="width:90%"></span>
+                  <span class="wf-line is-active" style="width:100%"></span>
+                </div>
+
+                <div class="wf__col">
+                  <div class="wf__top wf__top--light">
+                    <span class="wf-line wf-line--dark" style="width:30%"></span>
+                  </div>
+                  <div class="wf__row" style="align-items:center;gap:7px;border:1.5px solid var(--wf-fill);border-radius:5px;padding:7px;background:#fff">
+                    <span class="wf-line" style="width:26px;height:26px;border-radius:50%"></span>
+                    <div class="wf__col" style="gap:4px">
+                      <span class="wf-line wf-line--dark" style="width:45%"></span>
+                      <span class="wf-line" style="width:65%"></span>
+                    </div>
+                    <span class="wf-btn" data-en="New ticket">تذكرة جديدة</span>
+                  </div>
+
+                  <div class="wf__row" style="flex:1">
+                    <div class="wf__col" style="flex:2;gap:5px">
+                      <div class="wf__row">
+                        <span class="wf-field" style="flex:1" data-en="First name">الاسم الأول</span>
+                        <span class="wf-field" style="flex:1" data-en="Family name">اسم العائلة</span>
+                      </div>
+                      <div class="wf__row">
+                        <span class="wf-field" style="flex:1" data-en="Email">البريد</span>
+                        <span class="wf-field" style="flex:1" data-en="Phone">الهاتف</span>
+                      </div>
+                      <span class="wf-field" style="min-height:28px" data-en="Note for the support team">ملاحظة لفريق الدعم</span>
+                      <div class="wf__row">
+                        <span class="wf-box" style="min-height:20px;font-size:.58rem">العربية</span>
+                        <span class="wf-box" style="min-height:20px;font-size:.58rem">English</span>
+                      </div>
+                      <span class="wf-btn" data-en="Save changes">احفظ التغييرات</span>
+                    </div>
+                    <div class="wf__col" style="flex:1">
+                      <div class="wf-box" style="font-size:.58rem" data-en="Account summary">ملخص الحساب</div>
+                      <div class="wf-box" style="font-size:.58rem" data-en="Password / session">كلمة المرور / الجلسة</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: the language radio is a real control, not a stored preference — choosing it switches the whole site at once, which is the only honest way to preview a language.">
+              القرار: اختيار اللغة عنصر تحكّم حقيقي لا تفضيل مخزّن — اختياره يبدّل الموقع كله فوراً، وهذه الطريقة الوحيدة الصادقة لمعاينة لغة.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAFF PAGES ============ -->
+    <section class="doc-section">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <h2 data-en="Staff pages">صفحات الفريق</h2>
+          <p data-en="Two pages for the people who run the service. They are denser than the user pages on purpose: an agent reads this screen dozens of times a day and values information over whitespace.">
+            صفحتان لمن يديرون الخدمة. وهما أكثف من صفحات المستخدم عن قصد: فالموظف يقرأ هذه الشاشة عشرات المرات يومياً ويقدّر المعلومة على المساحة البيضاء.
+          </p>
+        </div>
+
+        <div class="wf-grid">
+
+          <!-- 9. AGENT -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>9 · agent-dashboard.html — <span data-en="Agent dashboard">لوحة الموظف</span></h3>
+              <p data-en="Take the next ticket and get to work, in one click.">
+                أخذ التذكرة التالية وبدء العمل، بنقرة واحدة.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__side">
+                  <span class="wf-line" style="width:70%;background:rgba(255,255,255,.55)"></span>
+                  <span class="wf-line" style="width:85%"></span>
+                  <span class="wf-line" style="width:80%"></span>
+                  <span class="wf-line is-active" style="width:100%"></span>
+                  <span class="wf-line" style="width:75%"></span>
+                </div>
+
+                <div class="wf__col">
+                  <div class="wf__top wf__top--light">
+                    <span class="wf-line wf-line--dark" style="width:34%"></span>
+                  </div>
+                  <div class="wf-cards" style="--n:4">
+                    <div class="wf-card-mini" style="min-height:34px"><span class="wf-num">3</span></div>
+                    <div class="wf-card-mini" style="min-height:34px"><span class="wf-num">4</span></div>
+                    <div class="wf-card-mini" style="min-height:34px"><span class="wf-num">3</span></div>
+                    <div class="wf-card-mini" style="min-height:34px"><span class="wf-num">3</span></div>
+                  </div>
+
+                  <div class="wf__row" style="align-items:center">
+                    <span class="wf-line wf-line--dark" style="width:35%"></span>
+                    <span style="flex:1"></span>
+                    <span class="wf-field" style="flex:0 0 32%" data-en="Priority ▾">الأولوية ▾</span>
+                  </div>
+
+                  <div class="wf-table" style="flex:1">
+                    <div class="wf-table__head"><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span></div>
+                    <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-btn" style="padding:3px 6px" data-en="Pick up">استلام</span></div>
+                    <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-btn" style="padding:3px 6px" data-en="Pick up">استلام</span></div>
+                    <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-btn" style="padding:3px 6px" data-en="Pick up">استلام</span></div>
+                  </div>
+
+                  <span class="wf-note" data-en="Below: the agent’s own assigned tickets">أسفل: التذاكر المُسندة إلى الموظف نفسه</span>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: two tables, not one filtered list. “What can I take?” and “what am I already holding?” are different questions and deserve different tables.">
+              القرار: جدولان لا قائمة واحدة مصفّاة. «ما الذي يمكنني أخذه؟» و«ما الذي بين يدي؟» سؤالان مختلفان يستحقان جدولين مختلفين.
+            </div>
+          </article>
+
+          <!-- 10. ADMIN -->
+          <article class="wf-card">
+            <div class="wf-card__head">
+              <h3>10 · admin-dashboard.html — <span data-en="Admin dashboard">لوحة المسؤول</span></h3>
+              <p data-en="Show where the pressure is and who is carrying it.">
+                إظهار أين يقع الضغط ومن يحمله.
+              </p>
+            </div>
+            <div class="wf">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__side">
+                  <span class="wf-line" style="width:70%;background:rgba(255,255,255,.55)"></span>
+                  <span class="wf-line" style="width:85%"></span>
+                  <span class="wf-line" style="width:80%"></span>
+                  <span class="wf-line" style="width:75%"></span>
+                  <span class="wf-line is-active" style="width:100%"></span>
+                </div>
+
+                <div class="wf__col">
+                  <div class="wf__top wf__top--light">
+                    <span class="wf-line wf-line--dark" style="width:30%"></span>
+                    <span style="flex:1"></span>
+                    <span class="wf-btn wf-btn--ghost" data-en="Reset data">استعادة البيانات</span>
+                  </div>
+                  <div class="wf-cards" style="--n:4">
+                    <div class="wf-card-mini" style="min-height:32px"><span class="wf-num">12</span></div>
+                    <div class="wf-card-mini" style="min-height:32px"><span class="wf-num">3</span></div>
+                    <div class="wf-card-mini" style="min-height:32px"><span class="wf-num">3</span></div>
+                    <div class="wf-card-mini" style="min-height:32px"><span class="wf-num">3</span></div>
+                  </div>
+
+                  <div class="wf__row" style="flex:1">
+                    <div class="wf__col" style="border:1.5px solid var(--wf-fill);border-radius:5px;padding:7px;background:#fff;gap:5px">
+                      <span class="wf-line wf-line--dark" style="width:55%"></span>
+                      <span class="wf-line wf-line--teal" style="width:85%;height:5px"></span>
+                      <span class="wf-line wf-line--teal" style="width:60%;height:5px"></span>
+                      <span class="wf-line wf-line--teal" style="width:40%;height:5px"></span>
+                      <span class="wf-line wf-line--teal" style="width:25%;height:5px"></span>
+                    </div>
+                    <div class="wf__col" style="border:1.5px solid var(--wf-fill);border-radius:5px;padding:7px;background:#fff;gap:5px">
+                      <span class="wf-line wf-line--dark" style="width:55%"></span>
+                      <span class="wf-line" style="width:70%;height:5px"></span>
+                      <span class="wf-line" style="width:90%;height:5px"></span>
+                      <span class="wf-line" style="width:50%;height:5px"></span>
+                      <span class="wf-line" style="width:35%;height:5px"></span>
+                    </div>
+                  </div>
+
+                  <div class="wf-table">
+                    <div class="wf-table__head"><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span></div>
+                    <div class="wf-table__row"><span class="wf-line wf-line--dark"></span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line"></span></div>
+                  </div>
+                  <span class="wf-note" data-en="Agent workload + registered accounts">عبء الموظفين + الحسابات المسجّلة</span>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Decision: the bars are plain CSS, not a charting library. Four categories do not justify 80 KB of JavaScript, and a CSS bar stays readable when styles load but scripts do not.">
+              القرار: الأعمدة بـ CSS خالص لا مكتبة رسوم. أربعة تصنيفات لا تبرّر 80 كيلوبايت من JavaScript، والعمود المبني بـ CSS يبقى مقروءاً إذا حُمّلت الأنماط ولم تُحمَّل السكربتات.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESPONSIVE ============ -->
+    <section class="doc-section">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <h2 data-en="How the shell adapts">كيف يتكيّف الهيكل</h2>
+          <p data-en="One layout, four breakpoints. The sidebar is the only structural change; everything else simply reflows.">
+            تخطيط واحد وأربع نقاط توقف. الشريط الجانبي هو التغيير البنيوي الوحيد، وكل ما عداه يعيد الانسياب فحسب.
+          </p>
+        </div>
+
+        <div class="wf-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+          <article class="wf-card">
+            <div class="wf-card__head"><h3 data-en="Desktop — 992px and up">سطح المكتب — 992 بكسل فأكثر</h3></div>
+            <div class="wf" style="min-height:150px">
+              <div class="wf__row" style="flex:1">
+                <div class="wf__side" style="flex:0 0 27%"><span class="wf-line is-active" style="width:100%"></span><span class="wf-line" style="width:85%"></span><span class="wf-line" style="width:70%"></span></div>
+                <div class="wf__col">
+                  <div class="wf__top wf__top--light"><span class="wf-line wf-line--dark" style="width:40%"></span></div>
+                  <div class="wf-cards" style="--n:4"><div class="wf-card-mini"></div><div class="wf-card-mini"></div><div class="wf-card-mini"></div><div class="wf-card-mini"></div></div>
+                  <div class="wf-box" style="flex:1"></div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Sidebar always visible · statistics four across">الشريط الجانبي ظاهر دائماً · الإحصاءات أربع في صف</div>
+          </article>
+
+          <article class="wf-card">
+            <div class="wf-card__head"><h3 data-en="Tablet — up to 991px">لوحي — حتى 991 بكسل</h3></div>
+            <div class="wf" style="min-height:150px">
+              <div class="wf__col" style="flex:1">
+                <div class="wf__top wf__top--light">
+                  <span class="wf-box" style="flex:0 0 18px;min-height:16px;padding:0;font-size:.5rem">☰</span>
+                  <span class="wf-line wf-line--dark" style="width:40%"></span>
+                </div>
+                <div class="wf-cards" style="--n:4"><div class="wf-card-mini"></div><div class="wf-card-mini"></div><div class="wf-card-mini"></div><div class="wf-card-mini"></div></div>
+                <div class="wf-box" style="flex:1"></div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Sidebar becomes a drawer behind the ☰ button">يتحوّل الشريط الجانبي إلى درج خلف زر ☰</div>
+          </article>
+
+          <article class="wf-card">
+            <div class="wf-card__head"><h3 data-en="Phone — up to 767px">هاتف — حتى 767 بكسل</h3></div>
+            <div class="wf" style="min-height:150px">
+              <div class="wf__col" style="flex:1;max-width:120px;margin-inline:auto">
+                <div class="wf__top wf__top--light" style="padding:5px 6px">
+                  <span class="wf-box" style="flex:0 0 14px;min-height:12px;padding:0;font-size:.45rem">☰</span>
+                  <span class="wf-line wf-line--dark" style="flex:1"></span>
+                </div>
+                <div class="wf-cards" style="--n:2"><div class="wf-card-mini" style="min-height:26px"></div><div class="wf-card-mini" style="min-height:26px"></div><div class="wf-card-mini" style="min-height:26px"></div><div class="wf-card-mini" style="min-height:26px"></div></div>
+                <div class="wf-box" style="flex:1" data-en="table scrolls sideways">الجدول يمرّر جانبياً</div>
+              </div>
+            </div>
+            <div class="wf-card__foot" data-en="Statistics two across · wide tables scroll inside their own box, never the page">الإحصاءات اثنتان في صف · الجداول العريضة تمرّر داخل صندوقها لا داخل الصفحة</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container-sh">
+      <div class="footer__bottom" style="margin-top:0;border-top:0">
+        <p class="u-mb-0">
+          &copy; <span data-current-year>2026</span> SupportHub ·
+          <span data-en="Wireframes — section 3 of the design documentation.">الهياكل السلكية — القسم ٣ من وثائق التصميم.</span>
+        </p>
+        <p class="u-mb-0">
+          <a href="index.html" data-en="Back to the documentation">عودة إلى التوثيق</a> ·
+          <a href="style-guide.html" data-en="Style guide">دليل الأسلوب</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
