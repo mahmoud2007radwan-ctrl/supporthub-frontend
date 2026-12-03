@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="وثائق تصميم SupportHub: تحليل المتطلبات، خريطة الموقع، رحلة المستخدم، وجرد الأصول. SupportHub design documentation: requirements analysis, site map, user journey and asset inventory.">
+  <title>وثائق التصميم — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir  = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <!-- ====================================================
+       HEADER
+       ==================================================== -->
+  <header class="doc-header">
+    <div class="container-sh">
+      <div class="u-flex-between" style="margin-bottom:var(--sp-5)">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="lang-btn" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+          <a class="btn btn-ghost btn-sm" href="../index.html">
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+            <span data-en="Open the website">افتح الموقع</span>
+          </a>
+        </div>
+      </div>
+
+      <span class="eyebrow" data-en="Design documentation">وثائق التصميم</span>
+      <h1 data-en="How SupportHub was designed, and why">كيف صُمّم SupportHub ولماذا</h1>
+      <p class="doc-header__lead" data-en="This document covers the full design checklist: the requirements the site answers, the map of its pages, the wireframes behind every screen, the visual style guide, the clickable prototype and the inventory of every asset used.">
+        يغطي هذا المستند قائمة التحقق التصميمية كاملة: المتطلبات التي يلبّيها الموقع، وخريطة صفحاته، والهياكل السلكية خلف كل شاشة، ودليل الأسلوب البصري، والنموذج القابل للنقر، وجرد كل أصل مستخدم.
+      </p>
+
+      <div class="doc-header__meta">
+        <div>
+          <span data-en="Project">المشروع</span>
+          <strong>SupportHub</strong>
+        </div>
+        <div>
+          <span data-en="Stage">المرحلة</span>
+          <strong data-en="Stage 2 — Develop &amp; refine">المرحلة 2 — التطوير والتحسين</strong>
+        </div>
+        <div>
+          <span data-en="Scope">النطاق</span>
+          <strong data-en="Frontend only">واجهة أمامية فقط</strong>
+        </div>
+        <div>
+          <span data-en="Pages">الصفحات</span>
+          <strong>10</strong>
+        </div>
+        <div>
+          <span data-en="Built with">التقنيات</span>
+          <strong>HTML5 · CSS3 · JS · Bootstrap 5</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================
+       SECTION NAV
+       ==================================================== -->
+  <nav class="doc-nav" aria-label="أقسام المستند" data-en-aria="Document sections">
+    <div class="container-sh">
+      <ul>
+        <li><a href="#requirements" data-en="1 · Requirements">١ · المتطلبات</a></li>
+        <li><a href="#sitemap" data-en="2 · Site map">٢ · خريطة الموقع</a></li>
+        <li><a href="wireframes.html" data-en="3 · Wireframes">٣ · الهياكل السلكية</a></li>
+        <li><a href="#prototype" data-en="4 · Prototype">٤ · النموذج</a></li>
+        <li><a href="style-guide.html" data-en="5 · Style guide">٥ · دليل الأسلوب</a></li>
+        <li><a href="style-guide.html#rendered" data-en="6 · Rendered designs">٦ · التصاميم المنفذة</a></li>
+        <li><a href="#assets" data-en="7 · Asset inventory">٧ · جرد الأصول</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ====================================================
+         1. REQUIREMENTS ANALYSIS
+         ==================================================== -->
+    <section class="doc-section" id="requirements">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <span class="doc-req">
+            <i class="bi bi-check2-square" aria-hidden="true"></i>
+            <span data-en="Checklist: purpose, audience, user tasks">قائمة التحقق: الغرض، الجمهور، مهام المستخدم</span>
+          </span>
+          <h2><span class="doc-section__num">١</span><span data-en="Requirements analysis">تحليل المتطلبات</span></h2>
+          <p data-en="Support requests were scattered across email and informal messages, so nobody could say what had been reported, who was handling it, or whether it was done. SupportHub replaces that with one visible process.">
+            كانت طلبات الدعم متناثرة بين البريد والرسائل غير الرسمية، فلا أحد يعرف ما الذي أُبلغ عنه، ولا من يعالجه، ولا هل انتهى. يستبدل SupportHub ذلك بإجراء واحد ظاهر للجميع.
+          </p>
+        </div>
+
+        <!-- purpose -->
+        <div class="card-panel">
+          <h3 class="h5" data-en="1.1 Website purpose">١.١ غرض الموقع</h3>
+          <p data-en="To make a technical problem easy to report, easy to follow and easy to close — so that a request is never lost, never duplicated, and never silently forgotten.">
+            أن يجعل الإبلاغ عن مشكلة فنية سهلاً، ومتابعتها سهلة، وإغلاقها سهلاً — فلا يضيع طلب، ولا يتكرر، ولا يُنسى بصمت.
+          </p>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <ul class="meta-list">
+                <li>
+                  <span class="meta-key" data-en="Problem">المشكلة</span>
+                  <span class="meta-val" data-en="Requests lost in email">طلبات ضائعة في البريد</span>
+                </li>
+                <li>
+                  <span class="meta-key" data-en="Solution">الحل</span>
+                  <span class="meta-val" data-en="One numbered ticket per problem">تذكرة مرقّمة لكل مشكلة</span>
+                </li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="meta-list">
+                <li>
+                  <span class="meta-key" data-en="Measure of success">مقياس النجاح</span>
+                  <span class="meta-val" data-en="Status visible without asking">الحالة ظاهرة دون سؤال</span>
+                </li>
+                <li>
+                  <span class="meta-key" data-en="Out of scope">خارج النطاق</span>
+                  <span class="meta-val" data-en="Server, database, real accounts">خادم، قاعدة بيانات، حسابات حقيقية</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- audience -->
+        <h3 class="h5 u-mt-5" data-en="1.2 Target audience">١.٢ الجمهور المستهدف</h3>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature__icon"><i class="bi bi-person" aria-hidden="true"></i></span>
+            <h3 data-en="End users">المستخدمون</h3>
+            <p data-en="Staff and students with a technical problem. Mixed technical knowledge, so the interface avoids IT jargon and explains each choice in plain language.">
+              موظفون وطلبة لديهم مشكلة فنية. معرفتهم التقنية متفاوتة، لذا تتجنّب الواجهة المصطلحات وتشرح كل خيار بلغة بسيطة.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon"><i class="bi bi-headset" aria-hidden="true"></i></span>
+            <h3 data-en="Support agents">موظفو الدعم</h3>
+            <p data-en="They work through a queue all day, so they need density, priority at a glance, and the fewest clicks between seeing a ticket and acting on it.">
+              يعملون على طابور طوال اليوم، فيحتاجون كثافة في المعلومات، وأولوية تُرى بلمحة، وأقل عدد من النقرات بين رؤية التذكرة والتصرّف بها.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+            <h3 data-en="Administrators">المسؤولون</h3>
+            <p data-en="They rarely open a single ticket. They need totals, distribution and workload — where the pressure is, and who is carrying it.">
+              نادراً ما يفتحون تذكرة بعينها. يحتاجون المجاميع والتوزيع وعبء العمل — أين الضغط، ومن يحمله.
+            </p>
+          </article>
+        </div>
+
+        <p class="text-muted-sh u-mt-4" data-en="Age and ability vary widely, so the interface assumes neither a young user nor a confident one: readable type, strong contrast, labels that never depend on colour, and full keyboard operation.">
+          الأعمار والقدرات متفاوتة، لذا لا تفترض الواجهة مستخدماً شاباً ولا واثقاً: خط مقروء، تباين قوي، تسميات لا تعتمد على اللون أبداً، وتشغيل كامل بلوحة المفاتيح.
+        </p>
+
+        <!-- user tasks -->
+        <h3 class="h5 u-mt-5" data-en="1.3 Main user tasks">١.٣ مهام المستخدم الرئيسية</h3>
+        <p class="text-muted-sh" data-en="The checklist asks for at least three. These six drove every layout decision in the project.">
+          تطلب قائمة التحقق ثلاث مهام على الأقل. هذه الست هي التي قادت كل قرار تخطيطي في المشروع.
+        </p>
+
+        <div class="table-wrap">
+          <table class="sh-table">
+            <caption data-en="Table 1 — the tasks the interface must support, who performs them, and the screen that answers each one.">
+              جدول 1 — المهام التي يجب أن تدعمها الواجهة، ومن ينفّذها، والشاشة التي تلبّي كلاً منها.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" data-en="#">#</th>
+                <th scope="col" data-en="Task">المهمة</th>
+                <th scope="col" data-en="Who">من</th>
+                <th scope="col" data-en="Where it happens">أين تتم</th>
+                <th scope="col" data-en="Done when">تنتهي عندما</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">T1</th>
+                <td class="cell-title" data-en="Submit a technical problem">الإبلاغ عن مشكلة فنية</td>
+                <td><span class="pill" data-en="User">مستخدم</span></td>
+                <td><a href="../pages/create-ticket.html" data-en="Create ticket">إنشاء تذكرة</a></td>
+                <td data-en="A ticket number is shown">يظهر رقم التذكرة</td>
+              </tr>
+              <tr>
+                <th scope="row">T2</th>
+                <td class="cell-title" data-en="Follow a request to its end">متابعة الطلب حتى نهايته</td>
+                <td><span class="pill" data-en="User">مستخدم</span></td>
+                <td><a href="../pages/my-tickets.html" data-en="My tickets">تذاكري</a></td>
+                <td data-en="Current status is visible">تظهر الحالة الحالية</td>
+              </tr>
+              <tr>
+                <th scope="row">T3</th>
+                <td class="cell-title" data-en="Find one ticket among many">العثور على تذكرة بين كثير</td>
+                <td><span class="pill" data-en="User / Agent">مستخدم / موظف</span></td>
+                <td><a href="../pages/my-tickets.html" data-en="Search &amp; filter">البحث والتصفية</a></td>
+                <td data-en="The list narrows as you type">تضيق القائمة أثناء الكتابة</td>
+              </tr>
+              <tr>
+                <th scope="row">T4</th>
+                <td class="cell-title" data-en="Pick up and resolve a ticket">استلام تذكرة وحلّها</td>
+                <td><span class="pill" data-en="Agent">موظف دعم</span></td>
+                <td><a href="../pages/agent-dashboard.html" data-en="Agent dashboard">لوحة الموظف</a></td>
+                <td data-en="Status moves to Resolved">تنتقل الحالة إلى محلولة</td>
+              </tr>
+              <tr>
+                <th scope="row">T5</th>
+                <td class="cell-title" data-en="Exchange messages on a ticket">تبادل الرسائل على التذكرة</td>
+                <td><span class="pill" data-en="User / Agent">مستخدم / موظف</span></td>
+                <td><a href="../pages/ticket-details.html" data-en="Ticket details">تفاصيل التذكرة</a></td>
+                <td data-en="The reply joins the thread">ينضم الرد إلى المحادثة</td>
+              </tr>
+              <tr>
+                <th scope="row">T6</th>
+                <td class="cell-title" data-en="See where the pressure is">معرفة أين يقع الضغط</td>
+                <td><span class="pill" data-en="Administrator">مسؤول</span></td>
+                <td><a href="../pages/admin-dashboard.html" data-en="Admin dashboard">لوحة المسؤول</a></td>
+                <td data-en="Totals and workload are shown">تظهر المجاميع وعبء العمل</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         2. SITE MAP
+         ==================================================== -->
+    <section class="doc-section" id="sitemap">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <span class="doc-req">
+            <i class="bi bi-check2-square" aria-hidden="true"></i>
+            <span data-en="Checklist: site map and page relationships">قائمة التحقق: خريطة الموقع وعلاقات الصفحات</span>
+          </span>
+          <h2><span class="doc-section__num">٢</span><span data-en="Site map">خريطة الموقع</span></h2>
+          <p data-en="Ten pages in three groups. The home page is public; everything past sign-in shares one application shell, so the sidebar is the same on every screen and a user never loses their place.">
+            عشر صفحات في ثلاث مجموعات. الصفحة الرئيسية عامة، وكل ما بعد الدخول يتشارك هيكل تطبيق واحداً، فالشريط الجانبي نفسه في كل شاشة ولا يفقد المستخدم موضعه.
+          </p>
+        </div>
+
+        <div class="card-panel">
+          <div class="sitemap">
+            <a class="sitemap__root" href="../index.html">
+              <i class="bi bi-house-door" aria-hidden="true"></i>
+              <span data-en="Home — index.html">الصفحة الرئيسية — index.html</span>
+            </a>
+            <span class="sitemap__drop"></span>
+            <div class="sitemap__rail"></div>
+
+            <div class="sitemap__level">
+              <div class="sitemap__row" style="align-items:flex-start;padding-top:var(--sp-4)">
+
+                <!-- group: access -->
+                <div class="sitemap__group">
+                  <h3 data-en="Access">الدخول</h3>
+                  <div class="sitemap__branch" style="gap:var(--sp-2)">
+                    <a class="sitemap__node sitemap__node--auth" href="../pages/login.html">
+                      <i class="bi bi-box-arrow-in-left" aria-hidden="true"></i>
+                      <span data-en="Sign in">تسجيل الدخول</span>
+                    </a>
+                    <a class="sitemap__node sitemap__node--auth" href="../pages/register.html">
+                      <i class="bi bi-person-plus" aria-hidden="true"></i>
+                      <span data-en="Register">إنشاء حساب</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- group: user area -->
+                <div class="sitemap__group">
+                  <h3 data-en="User area">منطقة المستخدم</h3>
+                  <div class="sitemap__branch" style="gap:var(--sp-2)">
+                    <a class="sitemap__node sitemap__node--user" href="../pages/dashboard.html">
+                      <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                      <span data-en="Dashboard">لوحة التحكم</span>
+                    </a>
+                    <a class="sitemap__node sitemap__node--user" href="../pages/create-ticket.html">
+                      <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                      <span data-en="Create ticket">إنشاء تذكرة</span>
+                    </a>
+                    <a class="sitemap__node sitemap__node--user" href="../pages/my-tickets.html">
+                      <i class="bi bi-ticket-detailed" aria-hidden="true"></i>
+                      <span data-en="My tickets">تذاكري</span>
+                    </a>
+                    <span class="sitemap__drop" style="height:14px"></span>
+                    <a class="sitemap__node sitemap__node--user" href="../pages/ticket-details.html">
+                      <i class="bi bi-card-text" aria-hidden="true"></i>
+                      <span data-en="Ticket details">تفاصيل التذكرة</span>
+                    </a>
+                    <span class="sitemap__drop" style="height:14px"></span>
+                    <a class="sitemap__node sitemap__node--user" href="../pages/profile.html">
+                      <i class="bi bi-person-gear" aria-hidden="true"></i>
+                      <span data-en="Profile">الملف الشخصي</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- group: staff -->
+                <div class="sitemap__group">
+                  <h3 data-en="Staff area">منطقة الفريق</h3>
+                  <div class="sitemap__branch" style="gap:var(--sp-2)">
+                    <a class="sitemap__node sitemap__node--staff" href="../pages/agent-dashboard.html">
+                      <i class="bi bi-headset" aria-hidden="true"></i>
+                      <span data-en="Agent dashboard">لوحة الموظف</span>
+                    </a>
+                    <a class="sitemap__node sitemap__node--staff" href="../pages/admin-dashboard.html">
+                      <i class="bi bi-shield-check" aria-hidden="true"></i>
+                      <span data-en="Admin dashboard">لوحة المسؤول</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sitemap__legend">
+              <span><i style="background:var(--violet)"></i><span data-en="Access pages">صفحات الدخول</span></span>
+              <span><i style="background:var(--teal)"></i><span data-en="User pages">صفحات المستخدم</span></span>
+              <span><i style="background:var(--status-progress-fg)"></i><span data-en="Staff pages">صفحات الفريق</span></span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="h5 u-mt-5" data-en="How the pages relate">كيف ترتبط الصفحات</h3>
+        <ul class="spec-list">
+          <li>
+            <strong data-en="Sidebar">الشريط الجانبي</strong>
+            <span data-en="Every signed-in page carries the same sidebar, so all seven are one hop apart.">كل صفحة بعد الدخول تحمل الشريط نفسه، فالسبع كلها على بعد نقرة واحدة.</span>
+          </li>
+          <li>
+            <strong data-en="Tickets → details">التذاكر ← التفاصيل</strong>
+            <span data-en="Any ticket number is a link to ticket-details.html?id=…">كل رقم تذكرة رابط إلى ticket-details.html?id=…</span>
+          </li>
+          <li>
+            <strong data-en="Sign in → role">الدخول ← الدور</strong>
+            <span data-en="The role chosen on the sign-in form decides which dashboard opens.">الدور المختار في نموذج الدخول يحدد اللوحة التي تُفتح.</span>
+          </li>
+          <li>
+            <strong data-en="Home ↔ app">الرئيسية ↔ التطبيق</strong>
+            <span data-en="The home page links into the app, and the sidebar links back out to it.">الرئيسية تربط إلى التطبيق، والشريط الجانبي يعيد إليها.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         4. CLICKABLE PROTOTYPE + USER JOURNEY
+         ==================================================== -->
+    <section class="doc-section" id="prototype">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <span class="doc-req">
+            <i class="bi bi-check2-square" aria-hidden="true"></i>
+            <span data-en="Checklist: clickable prototype and one user journey">قائمة التحقق: نموذج قابل للنقر ورحلة مستخدم واحدة</span>
+          </span>
+          <h2><span class="doc-section__num">٤</span><span data-en="Clickable prototype">النموذج القابل للنقر</span></h2>
+          <p data-en="The prototype is not a mock-up in a design tool — it is the built site itself. Every link works, the forms validate, and a ticket you create is really stored in your browser and really appears in the list.">
+            النموذج ليس محاكاة في أداة تصميم — إنه الموقع المبني نفسه. كل رابط يعمل، والنماذج تتحقق من المدخلات، والتذكرة التي تنشئها تُحفظ فعلاً في متصفحك وتظهر فعلاً في القائمة.
+          </p>
+        </div>
+
+        <div class="card-panel" style="background-image:linear-gradient(135deg,var(--teal-dark),var(--violet));border:0">
+          <div class="u-flex-between">
+            <div>
+              <h3 style="color:#fff;margin-bottom:.35rem" data-en="Walk the prototype yourself">جرّب النموذج بنفسك</h3>
+              <p style="color:rgba(255,255,255,.85);margin-bottom:0" data-en="It runs live on GitHub Pages — nothing to install.">
+                يعمل مباشرة على GitHub Pages — بلا أي تثبيت.
+              </p>
+            </div>
+            <a class="btn btn-white" href="../index.html">
+              <i class="bi bi-play-circle" aria-hidden="true"></i>
+              <span data-en="Start at the home page">ابدأ من الرئيسية</span>
+            </a>
+          </div>
+        </div>
+
+        <h3 class="h5 u-mt-5" data-en="The main user journey: from problem to closed ticket">رحلة المستخدم الرئيسية: من المشكلة إلى تذكرة مغلقة</h3>
+        <p class="text-muted-sh" data-en="Follow these seven steps in order and you will have exercised tasks T1, T2, T3 and T5 end to end.">
+          اتبع هذه الخطوات السبع بالترتيب، وستكون قد نفّذت المهام T1 و T2 و T3 و T5 كاملة.
+        </p>
+
+        <ol class="journey">
+          <li>
+            <h3 data-en="Arrive and read">الوصول والقراءة</h3>
+            <p data-en="The home page explains what a ticket is and what each status means, before asking for anything.">
+              الصفحة الرئيسية تشرح ما التذكرة وما معنى كل حالة، قبل أن تطلب أي شيء.
+            </p>
+            <a href="../index.html" data-en="Home page">الصفحة الرئيسية</a>
+          </li>
+          <li>
+            <h3 data-en="Sign in as a user">تسجيل الدخول كمستخدم</h3>
+            <p data-en="Any valid email and a password of six characters or more. Leave the role on “User”.">
+              أي بريد صحيح وكلمة مرور من ستة أحرف فأكثر. اترك الدور على «مستخدم».
+            </p>
+            <a href="../pages/login.html" data-en="Sign in">تسجيل الدخول</a>
+          </li>
+          <li>
+            <h3 data-en="Open the dashboard">فتح لوحة التحكم</h3>
+            <p data-en="Four counters answer the only question that matters first: how many of my tickets are still waiting?">
+              أربعة عدّادات تجيب عن السؤال الأهم أولاً: كم من تذاكري ما زالت تنتظر؟
+            </p>
+            <a href="../pages/dashboard.html" data-en="Dashboard">لوحة التحكم</a>
+          </li>
+          <li>
+            <h3 data-en="Describe the problem">وصف المشكلة</h3>
+            <p data-en="Title, category, priority and description are required; the rest is optional. Submitting with an empty field shows exactly which field and why.">
+              العنوان والتصنيف والأولوية والوصف مطلوبة، والباقي اختياري. الإرسال بحقل فارغ يُظهر الحقل بالضبط وسبب رفضه.
+            </p>
+            <a href="../pages/create-ticket.html" data-en="Create ticket">إنشاء تذكرة</a>
+          </li>
+          <li>
+            <h3 data-en="Receive a ticket number">استلام رقم التذكرة</h3>
+            <p data-en="A number such as TK-1049 appears immediately. This is the moment the user stops worrying that the request vanished.">
+              يظهر رقم مثل TK-1049 فوراً. هذه هي اللحظة التي يتوقف فيها المستخدم عن القلق من ضياع الطلب.
+            </p>
+          </li>
+          <li>
+            <h3 data-en="Find it again">إيجادها مرة أخرى</h3>
+            <p data-en="Type part of the title, or the number, into the search box on My Tickets. The list narrows while you type — no page reload.">
+              اكتب جزءاً من العنوان أو الرقم في مربع البحث في «تذاكري». تضيق القائمة أثناء الكتابة بلا إعادة تحميل.
+            </p>
+            <a href="../pages/my-tickets.html" data-en="My tickets">تذاكري</a>
+          </li>
+          <li>
+            <h3 data-en="Read the reply and close it">قراءة الرد وإغلاقها</h3>
+            <p data-en="Open the ticket, read the conversation, add a reply, then move the status to Resolved and finally Closed.">
+              افتح التذكرة، اقرأ المحادثة، أضف رداً، ثم انقل الحالة إلى «محلولة» وأخيراً «مغلقة».
+            </p>
+            <a href="../pages/ticket-details.html?id=TK-1048" data-en="Ticket TK-1048">التذكرة TK-1048</a>
+          </li>
+        </ol>
+
+        <div class="card-panel u-mt-5">
+          <h3 class="h6" data-en="A second journey, for the support agent">رحلة ثانية، لموظف الدعم</h3>
+          <p class="u-mb-0" data-en="Sign in choosing “Support agent”, open the unassigned queue, press “Pick up” on a ticket — it moves to your own list and its status becomes In Progress, with a system note recording the assignment.">
+            سجّل الدخول باختيار «موظف دعم»، وافتح طابور التذاكر غير المُسندة، واضغط «استلام» على تذكرة — تنتقل إلى قائمتك وتصبح حالتها «قيد التنفيذ»، مع ملاحظة نظام تسجّل الإسناد.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         7. ASSET INVENTORY
+         ==================================================== -->
+    <section class="doc-section" id="assets">
+      <div class="container-sh">
+        <div class="doc-section__head">
+          <span class="doc-req">
+            <i class="bi bi-check2-square" aria-hidden="true"></i>
+            <span data-en="Checklist: assets, their purpose and their source">قائمة التحقق: الأصول وغرضها ومصدرها</span>
+          </span>
+          <h2><span class="doc-section__num">٧</span><span data-en="Asset inventory">جرد الأصول</span></h2>
+          <p data-en="Every graphic in this project was drawn as SVG for this project — there are no stock photographs and no third-party images. SVG keeps the whole set under 13 KB and sharp at any size.">
+            كل رسم في هذا المشروع رُسم بصيغة SVG خصيصاً له — فلا صور مخزونة ولا صور من طرف ثالث. وصيغة SVG تبقي المجموعة كلها تحت 13 كيلوبايت وحادة عند أي حجم.
+          </p>
+        </div>
+
+        <h3 class="h5" data-en="Images and graphics">الصور والرسوم</h3>
+        <div class="table-wrap">
+          <table class="sh-table">
+            <caption data-en="Table 2 — every image file, what it is for, where it appears and where it came from.">
+              جدول 2 — كل ملف صورة، وغرضه، وأين يظهر، ومن أين جاء.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" data-en="File">الملف</th>
+                <th scope="col" data-en="Purpose">الغرض</th>
+                <th scope="col" data-en="Used on">يُستخدم في</th>
+                <th scope="col" data-en="Size">الحجم</th>
+                <th scope="col" data-en="Source &amp; licence">المصدر والترخيص</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>images/logo.svg</code></th>
+                <td data-en="Brand mark — a speech bubble with a resolved check">علامة الهوية — فقاعة حوار بداخلها علامة حل</td>
+                <td data-en="Header and footer of all 10 pages">ترويسة وتذييل الصفحات العشر</td>
+                <td>948 B</td>
+                <td><span class="pill" data-en="Original">أصلي</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>images/favicon.svg</code></th>
+                <td data-en="Browser tab icon">أيقونة تبويب المتصفح</td>
+                <td data-en="All pages">كل الصفحات</td>
+                <td>948 B</td>
+                <td><span class="pill" data-en="Original">أصلي</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>illustrations/hero-dashboard.svg</code></th>
+                <td data-en="Shows the product before sign-in, so a visitor sees what they are joining">يُظهر المنتج قبل الدخول، فيرى الزائر ما ينضم إليه</td>
+                <td data-en="Home page hero">هيرو الصفحة الرئيسية</td>
+                <td>6.9 KB</td>
+                <td><span class="pill" data-en="Original">أصلي</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>illustrations/empty-tickets.svg</code></th>
+                <td data-en="Empty state — turns “no results” from a dead end into a hint">حالة فارغة — تحوّل «لا نتائج» من طريق مسدود إلى إرشاد</td>
+                <td data-en="My tickets, agent queue, missing ticket">تذاكري، طابور الموظف، تذكرة مفقودة</td>
+                <td>1.5 KB</td>
+                <td><span class="pill" data-en="Original">أصلي</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>images/avatar-user.svg</code></th>
+                <td data-en="Marks a message written by the person who reported the problem">يميّز رسالة كتبها صاحب البلاغ</td>
+                <td data-en="Sidebar, conversation, profile">الشريط الجانبي، المحادثة، الملف الشخصي</td>
+                <td>374 B</td>
+                <td><span class="pill" data-en="Original">أصلي</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>images/avatar-agent.svg</code></th>
+                <td data-en="Marks a message from a support agent — headset silhouette">يميّز رسالة من موظف دعم — صورة ظلية بسمّاعة</td>
+                <td data-en="Conversation, agent dashboard">المحادثة، لوحة الموظف</td>
+                <td>615 B</td>
+                <td><span class="pill" data-en="Original">أصلي</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>images/avatar-system.svg</code></th>
+                <td data-en="Marks an automatic note, never a person">يميّز ملاحظة آلية، لا شخصاً</td>
+                <td data-en="Conversation thread">سلسلة المحادثة</td>
+                <td>483 B</td>
+                <td><span class="pill" data-en="Original">أصلي</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>images/avatar-placeholder.svg</code></th>
+                <td data-en="Neutral avatar where no role applies">صورة رمزية محايدة حيث لا دور محدد</td>
+                <td data-en="Admin dashboard sidebar">الشريط الجانبي في لوحة المسؤول</td>
+                <td>395 B</td>
+                <td><span class="pill" data-en="Original">أصلي</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="h5 u-mt-5" data-en="Fonts, icons and libraries">الخطوط والأيقونات والمكتبات</h3>
+        <p class="text-muted-sh" data-en="All four are stored inside the repository rather than loaded from a CDN, so the site works with no internet connection and never breaks because a third-party host is down.">
+          الأربعة كلها مخزّنة داخل المستودع بدل تحميلها من CDN، فيعمل الموقع بلا اتصال بالإنترنت ولا ينكسر لأن مضيفاً خارجياً توقف.
+        </p>
+
+        <div class="table-wrap">
+          <table class="sh-table">
+            <caption data-en="Table 3 — third-party resources, their version, licence and why they are vendored.">
+              جدول 3 — الموارد من طرف ثالث، وإصداراتها، وتراخيصها، وسبب تضمينها محلياً.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" data-en="Resource">المورد</th>
+                <th scope="col" data-en="Version">الإصدار</th>
+                <th scope="col" data-en="Purpose">الغرض</th>
+                <th scope="col" data-en="Size">الحجم</th>
+                <th scope="col" data-en="Licence">الترخيص</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Bootstrap <span data-en="(LTR + RTL)">(LTR + RTL)</span></th>
+                <td>5.3.3</td>
+                <td data-en="Responsive grid, navbar and collapse">الشبكة المتجاوبة وشريط التنقل والطي</td>
+                <td>233 KB</td>
+                <td>MIT</td>
+              </tr>
+              <tr>
+                <th scope="row">Bootstrap Icons</th>
+                <td>1.11.3</td>
+                <td data-en="Every icon in the interface">كل أيقونة في الواجهة</td>
+                <td>106 KB</td>
+                <td>MIT</td>
+              </tr>
+              <tr>
+                <th scope="row">Inter <span data-en="(variable)">(متغيّر)</span></th>
+                <td>5.0.18</td>
+                <td data-en="Latin text in the English interface">النص اللاتيني في الواجهة الإنجليزية</td>
+                <td>47 KB</td>
+                <td>SIL OFL 1.1</td>
+              </tr>
+              <tr>
+                <th scope="row">Cairo <span data-en="(variable)">(متغيّر)</span></th>
+                <td>5.0.19</td>
+                <td data-en="Arabic text — chosen for its even rhythm at small sizes">النص العربي — اختير لانتظام إيقاعه في الأحجام الصغيرة</td>
+                <td>64 KB</td>
+                <td>SIL OFL 1.1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="h5 u-mt-5" data-en="Data">البيانات</h3>
+        <ul class="spec-list">
+          <li>
+            <strong><code>js/tickets.js</code></strong>
+            <span data-en="Twelve invented sample tickets with full conversations. Written for this project; no real person or request appears in them.">اثنتا عشرة تذكرة تجريبية مُختلقة بمحادثاتها كاملة. كُتبت لهذا المشروع، ولا يظهر فيها شخص حقيقي ولا طلب حقيقي.</span>
+          </li>
+          <li>
+            <strong><code>data/sample-tickets.json</code></strong>
+            <span data-en="The same data as JSON, kept so the structure can be read without opening the script.">البيانات نفسها بصيغة JSON، محفوظة ليمكن قراءة البنية دون فتح السكربت.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================
+       FOOTER
+       ==================================================== -->
+  <footer id="site-footer">
+    <div class="container-sh">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="brand" href="../index.html">
+            <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+            <span>SupportHub</span>
+          </a>
+          <p class="u-mt-4 u-mb-0" data-en="Design documentation for a frontend development project.">
+            وثائق تصميم لمشروع تطوير واجهات أمامية.
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <h4 data-en="This document">هذا المستند</h4>
+          <ul>
+            <li><a href="#requirements" data-en="Requirements analysis">تحليل المتطلبات</a></li>
+            <li><a href="#sitemap" data-en="Site map">خريطة الموقع</a></li>
+            <li><a href="#prototype" data-en="Clickable prototype">النموذج القابل للنقر</a></li>
+            <li><a href="#assets" data-en="Asset inventory">جرد الأصول</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <h4 data-en="Other documents">مستندات أخرى</h4>
+          <ul>
+            <li><a href="wireframes.html" data-en="Wireframes for all pages">الهياكل السلكية لكل الصفحات</a></li>
+            <li><a href="style-guide.html" data-en="UI style guide">دليل الأسلوب البصري</a></li>
+            <li><a href="style-guide.html#rendered" data-en="Rendered designs">التصاميم المنفذة</a></li>
+            <li><a href="../index.html" data-en="The website itself">الموقع نفسه</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="u-mb-0">
+          &copy; <span data-current-year>2026</span> SupportHub ·
+          <span data-en="Frontend prototype — no backend and no database.">نموذج واجهة أمامية — بلا خادم وبلا قاعدة بيانات.</span>
+        </p>
+        <p class="u-mb-0"><a href="#main" data-en="Back to top">عودة إلى الأعلى</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Highlights the section currently on screen in the nav.
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      var links    = document.querySelectorAll('.doc-nav a[href^="#"]');
+      var sections = [];
+      var i;
+
+      for (i = 0; i < links.length; i++) {
+        var target = document.querySelector(links[i].getAttribute('href'));
+        if (target) {
+          sections.push({ link: links[i], el: target });
+        }
+      }
+
+      if (sections.length === 0 || !('IntersectionObserver' in window)) {
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        for (var e = 0; e < entries.length; e++) {
+          if (!entries[e].isIntersecting) {
+            continue;
+          }
+
+          for (var s = 0; s < sections.length; s++) {
+            if (sections[s].el === entries[e].target) {
+              sections[s].link.classList.add('is-current');
+            } else {
+              sections[s].link.classList.remove('is-current');
+            }
+          }
+        }
+      }, { rootMargin: '-45% 0px -50% 0px' });
+
+      for (i = 0; i < sections.length; i++) {
+        observer.observe(sections[i].el);
+      }
+    })();
+  </script>
+</body>
+</html>
