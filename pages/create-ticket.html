@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="إنشاء تذكرة دعم فني جديدة في SupportHub. Create a new support ticket in SupportHub.">
+  <title>تذكرة جديدة — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <div class="app">
+
+    <aside id="app-sidebar">
+      <div class="sidebar__head">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+      </div>
+
+      <ul class="sidebar__nav">
+        <li class="sidebar__section" data-en="My workspace">مساحتي</li>
+        <li><a class="sidebar__link" href="dashboard.html"><i class="bi bi-speedometer2" aria-hidden="true"></i><span
+              data-en="Dashboard">لوحة التحكم</span></a></li>
+        <li><a class="sidebar__link" href="create-ticket.html"><i class="bi bi-plus-circle" aria-hidden="true"></i><span
+              data-en="New ticket">تذكرة جديدة</span></a></li>
+        <li><a class="sidebar__link" href="my-tickets.html"><i class="bi bi-ticket-detailed"
+              aria-hidden="true"></i><span data-en="My tickets">تذاكري</span><span class="count"
+              data-stat="total">12</span></a></li>
+        <li><a class="sidebar__link" href="profile.html"><i class="bi bi-person" aria-hidden="true"></i><span
+              data-en="Profile">الملف الشخصي</span></a></li>
+
+        <li class="sidebar__section" data-en="Support team">فريق الدعم</li>
+        <li><a class="sidebar__link" href="agent-dashboard.html"><i class="bi bi-headset" aria-hidden="true"></i><span
+              data-en="Agent dashboard">لوحة الموظف</span></a></li>
+        <li><a class="sidebar__link" href="admin-dashboard.html"><i class="bi bi-shield-check"
+              aria-hidden="true"></i><span data-en="Admin dashboard">لوحة المسؤول</span></a></li>
+
+        <li class="sidebar__section" data-en="Site">الموقع</li>
+        <li><a class="sidebar__link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i><span
+              data-en="Home page">الصفحة الرئيسية</span></a></li>
+      </ul>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__user">
+          <img src="../images/avatar-user.svg" alt="">
+          <span>
+            <strong>محمود رضوان</strong>
+            <span data-en="User">مستخدم</span>
+          </span>
+        </div>
+        <a class="btn btn-ghost btn-sm btn-block" href="login.html">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span data-en="Sign out">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop"></div>
+
+    <div class="app__main">
+
+      <header id="app-topbar">
+        <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="app-sidebar"
+          aria-label="إظهار القائمة الجانبية" data-en-aria="Show the sidebar menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <h1 class="topbar__title">
+          <span data-en="New ticket">تذكرة جديدة</span>
+          <small data-en="Describe the problem and the support team will take it from here">اوصف المشكلة وسيتولّى فريق
+            الدعم الباقي</small>
+        </h1>
+
+        <div class="topbar__actions">
+          <button type="button" class="lang-btn lang-btn--dark" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="app__content">
+
+        <ol class="breadcrumb-sh">
+          <li><a href="../index.html" data-en="Home">الرئيسية</a></li>
+          <li><a href="dashboard.html" data-en="Dashboard">لوحة التحكم</a></li>
+          <li><span data-en="New ticket">تذكرة جديدة</span></li>
+        </ol>
+
+        <div class="row g-4">
+          <div class="col-xl-8">
+
+            <!-- ---- success card, revealed after a valid submission ---- -->
+            <section class="card-panel" id="ticket-created" hidden>
+              <div class="u-flex-between">
+                <div>
+                  <span class="eyebrow" data-en="Ticket created">تم إنشاء التذكرة</span>
+                  <h2 class="h4" data-en="Your request has been registered">سُجّل طلبك</h2>
+                  <p class="u-mb-0" data-en="Keep this number — you can use it to search for the ticket at any time.">
+                    احتفظ بهذا الرقم، فيمكنك البحث به عن التذكرة في أي وقت.
+                  </p>
+                </div>
+                <p class="ticket-id" id="new-ticket-id" style="font-size:1.6rem">—</p>
+              </div>
+
+              <hr>
+
+              <div class="d-flex flex-wrap gap-3">
+                <a class="btn" id="new-ticket-link" href="my-tickets.html">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                  <span data-en="Open the ticket">افتح التذكرة</span>
+                </a>
+                <a class="btn btn-outline" href="my-tickets.html" data-en="Go to my tickets">اذهب إلى تذاكري</a>
+                <button type="button" class="btn btn-outline" id="write-another" data-en="Write another ticket">اكتب
+                  تذكرة أخرى</button>
+              </div>
+            </section>
+
+            <!-- ---- the ticket form ---- -->
+            <section class="card-panel" id="ticket-form-panel">
+              <div class="card-panel__head">
+                <h2 class="h5 u-mb-0" data-en="Ticket details">تفاصيل التذكرة</h2>
+                <span class="pill" data-en="Fields with a star are required">الحقول بنجمة مطلوبة</span>
+              </div>
+
+              <p class="demo-note">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span
+                  data-en="There is no server here. A valid ticket is given a real number and kept in this browser so you can open it from My Tickets.">
+                  لا يوجد خادم هنا. التذكرة الصحيحة تحصل على رقم حقيقي وتُحفظ في هذا المتصفح لتتمكن من فتحها من صفحة
+                  «تذاكري».
+                </span>
+              </p>
+
+              <form id="ticket-form" novalidate>
+                <p class="form-message" aria-live="polite"></p>
+
+                <!-- text field -->
+                <div class="field">
+                  <label for="t-title" data-en="Ticket title">عنوان التذكرة <span class="req"
+                      aria-hidden="true">*</span></label>
+                  <input type="text" class="input" id="t-title" name="title" placeholder="لخّص المشكلة في سطر واحد"
+                    data-en-ph="Summarise the problem in a single line" data-rule-required data-rule-minlength="8"
+                    data-rule-maxlength="90">
+                  <span class="field__hint" data-en="A good title: “The shared printer in Accounting does not print”.">
+                    عنوان جيد: «الطابعة المشتركة في المحاسبة لا تطبع».
+                  </span>
+                  <p class="field__error" id="t-title-error" role="alert"></p>
+                </div>
+
+                <div class="row">
+                  <!-- selection list -->
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="t-category" data-en="Category">التصنيف <span class="req"
+                          aria-hidden="true">*</span></label>
+                      <select class="select" id="t-category" name="category" data-rule-required>
+                        <option value="" data-en="— Choose a category —">— اختر تصنيفاً —</option>
+                        <option value="hardware" data-en="Hardware">عتاد</option>
+                        <option value="software" data-en="Software">برمجيات</option>
+                        <option value="network" data-en="Network">شبكة</option>
+                        <option value="account" data-en="Account &amp; access">حساب ودخول</option>
+                        <option value="email" data-en="Email">بريد إلكتروني</option>
+                        <option value="other" data-en="Other">أخرى</option>
+                      </select>
+                      <p class="field__error" id="t-category-error" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="t-location" data-en="Where are you?">أين تقع المشكلة؟</label>
+                      <select class="select" id="t-location" name="location">
+                        <option value="" data-en="— Optional —">— اختياري —</option>
+                        <option value="a" data-en="Building A">المبنى A</option>
+                        <option value="b" data-en="Building B">المبنى B</option>
+                        <option value="lab" data-en="Computer lab">مختبر الحاسوب</option>
+                        <option value="library" data-en="Library">المكتبة</option>
+                        <option value="remote" data-en="Working remotely">العمل عن بُعد</option>
+                      </select>
+                      <p class="field__error" id="t-location-error" role="alert"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- radio buttons -->
+                <div class="field">
+                  <span class="field__label" id="t-priority-label" data-en="Priority">الأولوية <span class="req"
+                      aria-hidden="true">*</span></span>
+                  <div class="choice-grid" role="radiogroup" aria-labelledby="t-priority-label">
+                    <label class="choice" for="prio-low">
+                      <input type="radio" id="prio-low" name="priority" value="low" data-rule-radio="priority">
+                      <span class="choice__text">
+                        <span data-en="Low">منخفضة</span>
+                        <small data-en="A request or a question">طلب أو استفسار</small>
+                      </span>
+                    </label>
+                    <label class="choice" for="prio-medium">
+                      <input type="radio" id="prio-medium" name="priority" value="medium">
+                      <span class="choice__text">
+                        <span data-en="Medium">متوسطة</span>
+                        <small data-en="Work continues, with difficulty">العمل مستمر بصعوبة</small>
+                      </span>
+                    </label>
+                    <label class="choice" for="prio-high">
+                      <input type="radio" id="prio-high" name="priority" value="high">
+                      <span class="choice__text">
+                        <span data-en="High">عالية</span>
+                        <small data-en="A main task is blocked">مهمة رئيسية معطّلة</small>
+                      </span>
+                    </label>
+                    <label class="choice" for="prio-critical">
+                      <input type="radio" id="prio-critical" name="priority" value="critical">
+                      <span class="choice__text">
+                        <span data-en="Critical">حرجة</span>
+                        <small data-en="Work has stopped entirely">العمل متوقف تماماً</small>
+                      </span>
+                    </label>
+                  </div>
+                  <p class="field__error" id="t-priority-error" role="alert"></p>
+                </div>
+
+                <!-- textarea -->
+                <div class="field">
+                  <label for="t-description" data-en="Full description">الوصف الكامل <span class="req"
+                      aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="t-description" name="description" rows="7"
+                    placeholder="ما الذي حدث؟ متى بدأ؟ ما نص رسالة الخطأ؟ ما الذي جربته حتى الآن؟"
+                    data-en-ph="What happened? When did it start? What is the exact error message? What have you tried so far?"
+                    data-rule-required data-rule-minlength="20" data-rule-maxlength="1200"></textarea>
+                  <span class="field__hint">
+                    <span id="desc-counter">0</span>
+                    <span data-en=" of 1200 characters — at least 20."> من 1200 حرف — 20 حرفاً على الأقل.</span>
+                  </span>
+                  <p class="field__error" id="t-description-error" role="alert"></p>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="t-device" data-en="Device or system">الجهاز أو النظام</label>
+                      <input type="text" class="input" id="t-device" name="device"
+                        placeholder="مثال: Dell OptiPlex 7090" data-en-ph="For example: Dell OptiPlex 7090"
+                        data-rule-maxlength="60">
+                      <p class="field__error" id="t-device-error" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="t-date" data-en="When did it start?">متى بدأت المشكلة؟</label>
+                      <input type="date" class="input" id="t-date" name="startedOn">
+                      <p class="field__error" id="t-date-error" role="alert"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- checkboxes -->
+                <div class="field">
+                  <span class="field__label" data-en="Before we begin">قبل أن نبدأ</span>
+
+                  <div class="choice-inline u-mb-0" style="margin-bottom:.5rem">
+                    <input type="checkbox" id="t-restarted" name="restarted" value="yes">
+                    <label for="t-restarted" data-en="I have already restarted the device and the problem continued.">
+                      أعدت تشغيل الجهاز واستمرت المشكلة.
+                    </label>
+                  </div>
+
+                  <div class="choice-inline" style="margin-bottom:.5rem">
+                    <input type="checkbox" id="t-others" name="othersAffected" value="yes">
+                    <label for="t-others" data-en="Colleagues around me have the same problem.">
+                      زملائي حولي يواجهون المشكلة نفسها.
+                    </label>
+                  </div>
+
+                  <div class="choice-inline">
+                    <input type="checkbox" id="t-callback" name="callback" value="yes">
+                    <label for="t-callback" data-en="Please call me rather than reply by email.">
+                      يُفضّل الاتصال بي بدلاً من الرد بالبريد.
+                    </label>
+                  </div>
+                </div>
+
+                <!-- required checkbox -->
+                <div class="field">
+                  <div class="choice-inline">
+                    <input type="checkbox" id="t-confirm" name="confirm" value="yes" data-rule-checked>
+                    <label for="t-confirm"
+                      data-en="I confirm that the information above is accurate and contains no passwords.">
+                      أؤكد أن المعلومات أعلاه صحيحة وأنها لا تتضمن أي كلمات مرور.
+                    </label>
+                  </div>
+                  <p class="field__error" id="t-confirm-error" role="alert"></p>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3">
+                  <button type="submit" class="btn btn-lg">
+                    <i class="bi bi-send" aria-hidden="true"></i>
+                    <span data-en="Submit the ticket">أرسل التذكرة</span>
+                  </button>
+                  <a class="btn btn-outline btn-lg" href="dashboard.html" data-en="Cancel">إلغاء</a>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- ---- helper column ---- -->
+          <div class="col-xl-4">
+            <section class="card-panel">
+              <h2 class="h5" data-en="How to write a ticket that gets solved fast">كيف تكتب تذكرة تُحلّ بسرعة</h2>
+              <ol>
+                <li data-en="Write one problem per ticket.">اكتب مشكلة واحدة في كل تذكرة.</li>
+                <li data-en="Copy the error message exactly as it appears.">انسخ رسالة الخطأ كما تظهر تماماً.</li>
+                <li data-en="Say when the problem started and whether it repeats.">اذكر متى بدأت المشكلة وهل تتكرر.</li>
+                <li data-en="List what you already tried, so nobody repeats it.">اذكر ما جربته، حتى لا يكرره أحد.</li>
+                <li data-en="Never include a password — the support team never needs one.">لا تضع كلمة المرور أبداً —
+                  فريق الدعم لا يحتاجها.</li>
+              </ol>
+            </section>
+
+            <section class="card-panel">
+              <h2 class="h5" data-en="Choosing a priority">اختيار الأولوية</h2>
+              <ul class="meta-list">
+                <li>
+                  <span class="meta-key"><span class="badge-prio is-critical" data-en="Critical">حرجة</span></span>
+                  <span class="meta-val" data-en="Answered within 1 hour">رد خلال ساعة</span>
+                </li>
+                <li>
+                  <span class="meta-key"><span class="badge-prio is-high" data-en="High">عالية</span></span>
+                  <span class="meta-val" data-en="Answered within 4 hours">رد خلال 4 ساعات</span>
+                </li>
+                <li>
+                  <span class="meta-key"><span class="badge-prio is-medium" data-en="Medium">متوسطة</span></span>
+                  <span class="meta-val" data-en="Answered within 1 day">رد خلال يوم</span>
+                </li>
+                <li>
+                  <span class="meta-key"><span class="badge-prio is-low" data-en="Low">منخفضة</span></span>
+                  <span class="meta-val" data-en="Answered within 3 days">رد خلال 3 أيام</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="card-panel">
+              <h2 class="h5" data-en="Need something else?">تحتاج شيئاً آخر؟</h2>
+              <p class="text-muted-sh"
+                data-en="If your question is not a technical fault, a message to the support desk may be quicker.">
+                إن لم يكن سؤالك عطلاً فنياً، فقد تكون رسالة إلى مكتب الدعم أسرع.
+              </p>
+              <a class="btn btn-outline btn-sm" href="../index.html#contact" data-en="Contact the support desk">راسل
+                مكتب الدعم</a>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/tickets.js"></script>
+  <script src="../js/validation.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: live counter + build and store the ticket
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      var description = document.getElementById('t-description');
+      var counter = document.getElementById('desc-counter');
+
+      /* Live character counter — an event driving a simple calculation. */
+      description.addEventListener('input', function () {
+        counter.textContent = description.value.length;
+      });
+
+      SHValidate.attach('ticket-form', {
+        onValid: function (form) {
+          var today = new Date().toISOString().split('T')[0];
+          var id = SHTickets.nextId();
+
+          /* Read the chosen priority out of the radio group. */
+          var priorityInput = form.querySelector('input[name="priority"]:checked');
+          var priority = priorityInput ? priorityInput.value : 'medium';
+
+          /* Build the extra notes from the optional checkboxes. */
+          var notes = [];
+          if (form.querySelector('#t-restarted').checked) {
+            notes.push(SH.getLang() === 'ar' ? 'أعاد المستخدم تشغيل الجهاز.' : 'The user has already restarted the device.');
+          }
+          if (form.querySelector('#t-others').checked) {
+            notes.push(SH.getLang() === 'ar' ? 'المشكلة تؤثر على زملاء آخرين.' : 'Other colleagues are affected.');
+          }
+          if (form.querySelector('#t-callback').checked) {
+            notes.push(SH.getLang() === 'ar' ? 'يفضّل المستخدم الاتصال الهاتفي.' : 'The user prefers a phone call.');
+          }
+
+          var device = form.querySelector('#t-device').value.trim();
+          if (device !== '') {
+            notes.push((SH.getLang() === 'ar' ? 'الجهاز: ' : 'Device: ') + device);
+          }
+
+          var startedOn = form.querySelector('#t-date').value;
+          if (startedOn !== '') {
+            notes.push((SH.getLang() === 'ar' ? 'بدأت في: ' : 'Started on: ') + SH.formatDate(startedOn));
+          }
+
+          var body = form.querySelector('#t-description').value.trim();
+          if (notes.length > 0) {
+            body = body + '\n\n' + notes.join(' ');
+          }
+
+          var ticket = {
+            id: id,
+            title: form.querySelector('#t-title').value.trim(),
+            description: body,
+            category: form.querySelector('#t-category').value,
+            priority: priority,
+            status: 'open',
+            created: today,
+            updated: today,
+            requester: { ar: 'محمود رضوان', en: 'Mahmoud Radwan' },
+            agent: null,
+            messages: [
+              {
+                role: 'user',
+                author: { ar: 'محمود رضوان', en: 'Mahmoud Radwan' },
+                date: today,
+                text: body
+              },
+              {
+                role: 'system',
+                author: { ar: 'النظام', en: 'System' },
+                date: today,
+                text: {
+                  ar: 'أُنشئت التذكرة ووُضعت في طابور الانتظار.',
+                  en: 'Ticket created and placed in the queue.'
+                }
+              }
+            ]
+          };
+
+          SHTickets.add(ticket);
+
+          /* Reveal the confirmation card and hide the form. */
+          document.getElementById('new-ticket-id').textContent = id;
+          document.getElementById('new-ticket-link').href = 'ticket-details.html?id=' + encodeURIComponent(id);
+          document.getElementById('ticket-created').hidden = false;
+          document.getElementById('ticket-form-panel').hidden = true;
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          SH.toast(
+            SH.getLang() === 'ar' ? 'أُنشئت التذكرة ' + id : 'Ticket ' + id + ' created',
+            'success'
+          );
+        }
+      });
+
+      /* "Write another ticket" puts the empty form back. */
+      document.getElementById('write-another').addEventListener('click', function () {
+        var form = document.getElementById('ticket-form');
+        form.reset();
+        counter.textContent = '0';
+        SHValidate.hideSummary(form);
+
+        var fields = form.querySelectorAll('.field');
+        for (var i = 0; i < fields.length; i++) {
+          fields[i].classList.remove('is-valid', 'has-error');
+        }
+
+        document.getElementById('ticket-created').hidden = true;
+        document.getElementById('ticket-form-panel').hidden = false;
+        document.getElementById('t-title').focus();
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        SHTickets.renderStats();
+      });
+    })();
+  </script>
+</body>
+
+</html>

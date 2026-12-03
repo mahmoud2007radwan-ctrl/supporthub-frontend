@@ -1,0 +1,21 @@
+# Normalise line endings: LF in the repository, native in the working copy.
+* text=auto
+
+# Explicit text types
+*.html  text
+*.css   text
+*.js    text
+*.json  text
+*.svg   text
+*.md    text
+
+# Binary — never convert these
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.png   binary
+*.jpg   binary
+*.ico   binary
+
+# Keep vendored libraries out of language statistics and diffs
+vendor/** linguist-vendored

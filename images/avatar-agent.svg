@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Support agent avatar">
+  <title>Support agent avatar</title>
+  <circle cx="32" cy="32" r="32" fill="#ede9fe"/>
+  <circle cx="32" cy="25" r="10.5" fill="#7c3aed"/>
+  <path d="M32 38.5c-10.2 0-18.5 6.1-18.5 13.7V56a32 32 0 0 0 37 0v-3.8c0-7.6-8.3-13.7-18.5-13.7Z" fill="#7c3aed"/>
+  <path d="M20 24a12 12 0 0 1 24 0v3h-3v-3a9 9 0 0 0-18 0v3h-3v-3Z" fill="#6d28d9"/>
+  <rect x="16.5" y="25" width="6" height="9" rx="3" fill="#6d28d9"/>
+  <rect x="41.5" y="25" width="6" height="9" rx="3" fill="#6d28d9"/>
+</svg>

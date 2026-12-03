@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="تسجيل الدخول إلى SupportHub لمتابعة تذاكر الدعم الفني. Sign in to SupportHub to follow your support tickets.">
+  <title>تسجيل الدخول — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#login-form" data-en="Skip to the sign-in form">تجاوز إلى نموذج الدخول</a>
+
+  <div class="auth">
+
+    <!-- ---------- Decorative panel ---------- -->
+    <aside class="auth__aside">
+      <a class="brand" href="../index.html">
+        <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+        <span>SupportHub</span>
+      </a>
+
+      <div class="auth__aside-extra">
+        <h2 class="u-mt-5" data-en="Welcome back">أهلاً بعودتك</h2>
+        <p data-en="Sign in to follow your tickets, read the support team's replies and submit a new request.">
+          سجّل الدخول لمتابعة تذاكرك، وقراءة ردود فريق الدعم، وتقديم طلب جديد.
+        </p>
+
+        <ul>
+          <li data-en="Every ticket you have ever submitted, in one list.">كل تذكرة قدّمتها، في قائمة واحدة.</li>
+          <li data-en="A clear status on each request, updated as work progresses.">حالة واضحة لكل طلب، تتحدّث مع تقدّم
+            العمل.</li>
+          <li data-en="The whole conversation stays attached to the ticket.">المحادثة كاملة تبقى مرتبطة بالتذكرة.</li>
+        </ul>
+      </div>
+
+      <p class="u-mb-0 auth__aside-extra" style="font-size:.85rem">
+        <a href="../index.html" style="color:rgba(255,255,255,.75)">
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          <span data-en="Back to the home page">عودة إلى الصفحة الرئيسية</span>
+        </a>
+      </p>
+    </aside>
+
+    <!-- ---------- Form panel ---------- -->
+    <main class="auth__main">
+      <div class="auth__card">
+        <div class="u-flex-between u-mb-0">
+          <h1 data-en="Sign in">تسجيل الدخول</h1>
+          <button type="button" class="lang-btn lang-btn--dark" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+        </div>
+
+        <p class="text-muted-sh" data-en="Enter your details to reach your dashboard.">
+          أدخل بياناتك للوصول إلى لوحة التحكم الخاصة بك.
+        </p>
+
+        <div class="demo-creds">
+          <strong data-en="Demo prototype — use these details:">نموذج تجريبي — استخدم هذه البيانات:</strong>
+          <dl>
+            <dt data-en="Email">البريد</dt>
+            <dd>user@supporthub.example</dd>
+            <dt data-en="Password">كلمة المرور</dt>
+            <dd>support123</dd>
+          </dl>
+        </div>
+
+        <form id="login-form" novalidate>
+          <p class="form-message" aria-live="polite"></p>
+
+          <div class="field">
+            <label for="login-email" data-en="Email address">البريد الإلكتروني <span class="req"
+                aria-hidden="true">*</span></label>
+            <input type="email" class="input" id="login-email" name="email" placeholder="name@example.com"
+              autocomplete="username" data-rule-required data-rule-email>
+            <p class="field__error" id="login-email-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="login-password" data-en="Password">كلمة المرور <span class="req"
+                aria-hidden="true">*</span></label>
+            <input type="password" class="input" id="login-password" name="password" placeholder="••••••••"
+              autocomplete="current-password" data-rule-required data-rule-minlength="6">
+            <span class="field__hint" data-en="At least 6 characters.">6 أحرف على الأقل.</span>
+            <p class="field__error" id="login-password-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="login-role-label" data-en="Sign in as">سجّل الدخول بصفة <span class="req"
+                aria-hidden="true">*</span></span>
+            <div class="choice-grid" role="radiogroup" aria-labelledby="login-role-label">
+              <label class="choice" for="role-user">
+                <input type="radio" id="role-user" name="role" value="user" checked data-rule-radio="role">
+                <span class="choice__text">
+                  <span data-en="User">مستخدم</span>
+                  <small data-en="Submit and follow tickets">تقديم التذاكر ومتابعتها</small>
+                </span>
+              </label>
+              <label class="choice" for="role-agent">
+                <input type="radio" id="role-agent" name="role" value="agent">
+                <span class="choice__text">
+                  <span data-en="Support agent">موظف دعم</span>
+                  <small data-en="Resolve assigned tickets">حل التذاكر المُسندة</small>
+                </span>
+              </label>
+              <label class="choice" for="role-admin">
+                <input type="radio" id="role-admin" name="role" value="admin">
+                <span class="choice__text">
+                  <span data-en="Administrator">مسؤول</span>
+                  <small data-en="Oversee the whole queue">الإشراف على الطابور</small>
+                </span>
+              </label>
+            </div>
+            <p class="field__error" id="login-role-error" role="alert"></p>
+          </div>
+
+          <div class="u-flex-between">
+            <div class="choice-inline">
+              <input type="checkbox" id="login-remember" name="remember" value="yes">
+              <label for="login-remember" data-en="Keep me signed in">أبقِ جلستي مفتوحة</label>
+            </div>
+            <a href="#help-signing-in" data-en="Forgot your password?">نسيت كلمة المرور؟</a>
+          </div>
+
+          <button type="submit" class="btn btn-block btn-lg u-mt-5">
+            <i class="bi bi-box-arrow-in-left" aria-hidden="true"></i>
+            <span data-en="Sign in">تسجيل الدخول</span>
+          </button>
+        </form>
+
+        <div class="auth__divider"><span data-en="or">أو</span></div>
+
+        <p class="u-center u-mb-0">
+          <span data-en="No account yet?">ليس لديك حساب؟</span>
+          <a href="register.html" data-en="Create one now">أنشئ حساباً الآن</a>
+        </p>
+
+        <hr>
+
+        <section id="help-signing-in">
+          <h2 style="font-size:1rem" data-en="Trouble signing in?">تواجه مشكلة في الدخول؟</h2>
+          <p class="text-muted-sh u-mb-0"
+            data-en="This prototype has no real accounts or password recovery. Any email and a password of six characters or more will open the dashboard. In a real system, a reset link would be sent to your address.">
+            هذا النموذج بلا حسابات حقيقية ولا استعادة كلمة مرور. أي بريد إلكتروني وكلمة مرور من ستة أحرف فأكثر ستفتح
+            لوحة التحكم. في نظام حقيقي، كان سيُرسل رابط إعادة التعيين إلى بريدك.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/validation.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: sign in and route to the matching dashboard
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      /* Each role opens a different page — an object used as a look-up table. */
+      var DESTINATION = {
+        user: 'dashboard.html',
+        agent: 'agent-dashboard.html',
+        admin: 'admin-dashboard.html'
+      };
+
+      SHValidate.attach('login-form', {
+        successMessage: {
+          ar: 'تم التحقق من بياناتك. جارٍ فتح لوحة التحكم…',
+          en: 'Your details passed every check. Opening your dashboard…'
+        },
+        onValid: function (form) {
+          var chosen = form.querySelector('input[name="role"]:checked');
+          var role = chosen ? chosen.value : 'user';
+          var target = DESTINATION[role] || DESTINATION.user;
+
+          /* A short pause so the confirmation message can be read. */
+          window.setTimeout(function () {
+            window.location.href = target;
+          }, 900);
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

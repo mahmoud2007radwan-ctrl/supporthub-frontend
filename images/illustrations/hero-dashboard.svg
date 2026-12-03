@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 360" width="460" height="360" role="img" aria-labelledby="heroArtTitle heroArtDesc">
+  <title id="heroArtTitle">The SupportHub ticket dashboard</title>
+  <desc id="heroArtDesc">An illustration of the dashboard: a sidebar, four statistic cards and a list of support tickets with coloured status labels.</desc>
+
+  <defs>
+    <linearGradient id="shHeroSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="shHeroAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+
+  <!-- floating accent shapes behind the window -->
+  <circle cx="420" cy="42" r="26" fill="#7c3aed" fill-opacity="0.35"/>
+  <circle cx="30" cy="300" r="20" fill="#0d9488" fill-opacity="0.4"/>
+
+  <!-- browser window -->
+  <rect x="24" y="28" width="412" height="300" rx="16" fill="#ffffff"/>
+
+  <!-- title bar -->
+  <path d="M24 44a16 16 0 0 1 16-16h380a16 16 0 0 1 16 16v16H24V44Z" fill="#f3f4f6"/>
+  <circle cx="44" cy="44" r="4.5" fill="#fca5a5"/>
+  <circle cx="60" cy="44" r="4.5" fill="#fcd34d"/>
+  <circle cx="76" cy="44" r="4.5" fill="#6ee7b7"/>
+  <rect x="150" y="38" width="160" height="12" rx="6" fill="#e5e7eb"/>
+
+  <!-- sidebar -->
+  <path d="M24 60h96v252a16 16 0 0 1-16 16H40a16 16 0 0 1-16-16V60Z" fill="url(#shHeroSide)"/>
+  <rect x="36" y="74" width="20" height="20" rx="6" fill="url(#shHeroAccent)"/>
+  <rect x="62" y="80" width="44" height="8" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+
+  <!-- active nav item -->
+  <rect x="34" y="112" width="76" height="24" rx="8" fill="#0d9488"/>
+  <rect x="42" y="121" width="10" height="7" rx="2" fill="#ffffff"/>
+  <rect x="58" y="121" width="42" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.9"/>
+
+  <!-- other nav items -->
+  <rect x="42" y="150" width="10" height="7" rx="2" fill="#ffffff" fill-opacity="0.45"/>
+  <rect x="58" y="150" width="46" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="42" y="174" width="10" height="7" rx="2" fill="#ffffff" fill-opacity="0.45"/>
+  <rect x="58" y="174" width="36" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="42" y="198" width="10" height="7" rx="2" fill="#ffffff" fill-opacity="0.45"/>
+  <rect x="58" y="198" width="42" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="42" y="222" width="10" height="7" rx="2" fill="#ffffff" fill-opacity="0.45"/>
+  <rect x="58" y="222" width="30" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.3"/>
+
+  <!-- sidebar user chip -->
+  <circle cx="48" cy="292" r="10" fill="#ffffff" fill-opacity="0.3"/>
+  <rect x="64" y="284" width="40" height="6" rx="3" fill="#ffffff" fill-opacity="0.55"/>
+  <rect x="64" y="294" width="26" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.3"/>
+
+  <!-- page heading -->
+  <rect x="136" y="76" width="104" height="11" rx="5.5" fill="#172554"/>
+  <rect x="136" y="93" width="150" height="7" rx="3.5" fill="#d1d5db"/>
+  <rect x="356" y="74" width="64" height="22" rx="8" fill="url(#shHeroAccent)"/>
+
+  <!-- four stat cards -->
+  <g>
+    <rect x="136" y="114" width="66" height="50" rx="9" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="136" y="114" width="4" height="50" rx="2" fill="#1d4ed8"/>
+    <rect x="148" y="125" width="30" height="6" rx="3" fill="#d1d5db"/>
+    <rect x="148" y="138" width="22" height="14" rx="4" fill="#dbeafe"/>
+  </g>
+  <g>
+    <rect x="210" y="114" width="66" height="50" rx="9" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="210" y="114" width="4" height="50" rx="2" fill="#c2410c"/>
+    <rect x="222" y="125" width="34" height="6" rx="3" fill="#d1d5db"/>
+    <rect x="222" y="138" width="22" height="14" rx="4" fill="#ffedd5"/>
+  </g>
+  <g>
+    <rect x="284" y="114" width="66" height="50" rx="9" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="284" y="114" width="4" height="50" rx="2" fill="#047857"/>
+    <rect x="296" y="125" width="28" height="6" rx="3" fill="#d1d5db"/>
+    <rect x="296" y="138" width="22" height="14" rx="4" fill="#d1fae5"/>
+  </g>
+  <g>
+    <rect x="358" y="114" width="62" height="50" rx="9" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+    <rect x="358" y="114" width="4" height="50" rx="2" fill="#7c3aed"/>
+    <rect x="370" y="125" width="26" height="6" rx="3" fill="#d1d5db"/>
+    <rect x="370" y="138" width="22" height="14" rx="4" fill="#ede9fe"/>
+  </g>
+
+  <!-- ticket list panel -->
+  <rect x="136" y="178" width="284" height="132" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+
+  <!-- table header -->
+  <path d="M136 188a10 10 0 0 1 10-10h264a10 10 0 0 1 10 10v12H136v-12Z" fill="#f9fafb"/>
+  <rect x="148" y="186" width="24" height="5" rx="2.5" fill="#9ca3af"/>
+  <rect x="192" y="186" width="54" height="5" rx="2.5" fill="#9ca3af"/>
+  <rect x="300" y="186" width="30" height="5" rx="2.5" fill="#9ca3af"/>
+  <rect x="360" y="186" width="34" height="5" rx="2.5" fill="#9ca3af"/>
+
+  <!-- row 1 -->
+  <rect x="148" y="212" width="30" height="6" rx="3" fill="#7c3aed"/>
+  <rect x="192" y="212" width="94" height="6" rx="3" fill="#374151"/>
+  <rect x="300" y="209" width="42" height="13" rx="6.5" fill="#ffedd5"/>
+  <rect x="360" y="212" width="40" height="6" rx="3" fill="#e5e7eb"/>
+  <rect x="148" y="230" width="260" height="1" fill="#f3f4f6"/>
+
+  <!-- row 2 -->
+  <rect x="148" y="242" width="30" height="6" rx="3" fill="#7c3aed"/>
+  <rect x="192" y="242" width="76" height="6" rx="3" fill="#374151"/>
+  <rect x="300" y="239" width="36" height="13" rx="6.5" fill="#dbeafe"/>
+  <rect x="360" y="242" width="40" height="6" rx="3" fill="#e5e7eb"/>
+  <rect x="148" y="260" width="260" height="1" fill="#f3f4f6"/>
+
+  <!-- row 3 -->
+  <rect x="148" y="272" width="30" height="6" rx="3" fill="#7c3aed"/>
+  <rect x="192" y="272" width="102" height="6" rx="3" fill="#374151"/>
+  <rect x="300" y="269" width="44" height="13" rx="6.5" fill="#d1fae5"/>
+  <rect x="360" y="272" width="40" height="6" rx="3" fill="#e5e7eb"/>
+  <rect x="148" y="290" width="260" height="1" fill="#f3f4f6"/>
+
+  <!-- row 4 -->
+  <rect x="148" y="298" width="30" height="6" rx="3" fill="#7c3aed"/>
+  <rect x="192" y="298" width="64" height="6" rx="3" fill="#374151"/>
+  <rect x="300" y="295" width="34" height="13" rx="6.5" fill="#e5e7eb"/>
+  <rect x="360" y="298" width="40" height="6" rx="3" fill="#e5e7eb"/>
+
+  <!-- "new ticket" notification bubble -->
+  <g>
+    <rect x="300" y="18" width="136" height="42" rx="12" fill="#ffffff"/>
+    <circle cx="322" cy="39" r="12" fill="#ccfbf1"/>
+    <path d="m317 39 3.4 3.4L327.5 35" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="342" y="30" width="78" height="6" rx="3" fill="#172554"/>
+    <rect x="342" y="42" width="52" height="5" rx="2.5" fill="#d1d5db"/>
+  </g>
+</svg>

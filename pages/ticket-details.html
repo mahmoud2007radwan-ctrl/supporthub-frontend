@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="تفاصيل تذكرة الدعم ومحادثتها في SupportHub. Support ticket details and conversation in SupportHub.">
+  <title>تفاصيل التذكرة — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <div class="app">
+
+    <aside id="app-sidebar">
+      <div class="sidebar__head">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+      </div>
+
+      <ul class="sidebar__nav">
+        <li class="sidebar__section" data-en="My workspace">مساحتي</li>
+        <li><a class="sidebar__link" href="dashboard.html"><i class="bi bi-speedometer2" aria-hidden="true"></i><span
+              data-en="Dashboard">لوحة التحكم</span></a></li>
+        <li><a class="sidebar__link" href="create-ticket.html"><i class="bi bi-plus-circle" aria-hidden="true"></i><span
+              data-en="New ticket">تذكرة جديدة</span></a></li>
+        <li><a class="sidebar__link" href="my-tickets.html"><i class="bi bi-ticket-detailed"
+              aria-hidden="true"></i><span data-en="My tickets">تذاكري</span><span class="count"
+              data-stat="total">12</span></a></li>
+        <li><a class="sidebar__link" href="profile.html"><i class="bi bi-person" aria-hidden="true"></i><span
+              data-en="Profile">الملف الشخصي</span></a></li>
+
+        <li class="sidebar__section" data-en="Support team">فريق الدعم</li>
+        <li><a class="sidebar__link" href="agent-dashboard.html"><i class="bi bi-headset" aria-hidden="true"></i><span
+              data-en="Agent dashboard">لوحة الموظف</span></a></li>
+        <li><a class="sidebar__link" href="admin-dashboard.html"><i class="bi bi-shield-check"
+              aria-hidden="true"></i><span data-en="Admin dashboard">لوحة المسؤول</span></a></li>
+
+        <li class="sidebar__section" data-en="Site">الموقع</li>
+        <li><a class="sidebar__link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i><span
+              data-en="Home page">الصفحة الرئيسية</span></a></li>
+      </ul>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__user">
+          <img src="../images/avatar-user.svg" alt="">
+          <span>
+            <strong>محمود رضوان</strong>
+            <span data-en="User">مستخدم</span>
+          </span>
+        </div>
+        <a class="btn btn-ghost btn-sm btn-block" href="login.html">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span data-en="Sign out">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop"></div>
+
+    <div class="app__main">
+
+      <header id="app-topbar">
+        <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="app-sidebar"
+          aria-label="إظهار القائمة الجانبية" data-en-aria="Show the sidebar menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <h1 class="topbar__title">
+          <span data-en="Ticket details">تفاصيل التذكرة</span>
+          <small data-en="The full history of one support request">السجل الكامل لطلب دعم واحد</small>
+        </h1>
+
+        <div class="topbar__actions">
+          <button type="button" class="lang-btn lang-btn--dark" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+          <a class="btn btn-outline btn-sm" href="my-tickets.html">
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            <span data-en="Back to the list">عودة إلى القائمة</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main" class="app__content">
+
+        <ol class="breadcrumb-sh">
+          <li><a href="../index.html" data-en="Home">الرئيسية</a></li>
+          <li><a href="dashboard.html" data-en="Dashboard">لوحة التحكم</a></li>
+          <li><a href="my-tickets.html" data-en="My tickets">تذاكري</a></li>
+          <li><span id="crumb-id">—</span></li>
+        </ol>
+
+        <!-- Shown when the id in the address bar matches no ticket -->
+        <section class="card-panel" id="not-found" hidden>
+          <div class="empty-state">
+            <img src="../images/illustrations/empty-tickets.svg" alt="">
+            <h2 data-en="That ticket could not be found">تعذّر العثور على هذه التذكرة</h2>
+            <p class="text-muted-sh"
+              data-en="The ticket number in the address does not match any ticket on this account.">
+              رقم التذكرة في العنوان لا يطابق أي تذكرة في هذا الحساب.
+            </p>
+            <a class="btn" href="my-tickets.html" data-en="Back to my tickets">عودة إلى تذاكري</a>
+          </div>
+        </section>
+
+        <div id="ticket-view" hidden>
+          <div class="detail-grid">
+
+            <!-- ============ main column ============ -->
+            <div>
+              <section class="card-panel">
+                <div class="ticket-head">
+                  <span class="ticket-id" id="d-id" style="font-size:1.1rem">—</span>
+                  <span id="d-status"></span>
+                  <span id="d-priority"></span>
+                </div>
+
+                <h2 id="d-title">—</h2>
+
+                <p class="text-muted-sh">
+                  <span data-en="Submitted by">قدّمها</span>
+                  <strong id="d-requester">—</strong>
+                  ·
+                  <span data-en="on">بتاريخ</span>
+                  <time id="d-created">—</time>
+                </p>
+
+                <hr>
+
+                <h3 class="h6" data-en="Description">الوصف</h3>
+                <p id="d-description" style="white-space:pre-line">—</p>
+              </section>
+
+              <!-- conversation -->
+              <section class="card-panel">
+                <div class="card-panel__head">
+                  <h2 class="h5 u-mb-0" data-en="Conversation">المحادثة</h2>
+                  <span class="pill" id="d-message-count">0</span>
+                </div>
+
+                <ul class="thread" id="d-thread">
+                  <!-- filled by the page script -->
+                </ul>
+
+                <hr>
+
+                <h3 class="h6" data-en="Add a reply">أضف رداً</h3>
+
+                <form id="reply-form" novalidate>
+                  <p class="form-message" aria-live="polite"></p>
+
+                  <div class="field">
+                    <label for="reply-text" class="sr-only" data-en="Your reply">ردّك</label>
+                    <textarea class="textarea" id="reply-text" name="reply" rows="4"
+                      placeholder="اكتب ردك هنا، وأضف أي معلومة جديدة ظهرت منذ آخر رسالة."
+                      data-en-ph="Write your reply here, and add anything new that has happened since the last message."
+                      data-rule-required data-rule-minlength="5" data-rule-maxlength="800"></textarea>
+                    <p class="field__error" id="reply-text-error" role="alert"></p>
+                  </div>
+
+                  <button type="submit" class="btn">
+                    <i class="bi bi-reply" aria-hidden="true"></i>
+                    <span data-en="Send the reply">أرسل الرد</span>
+                  </button>
+                </form>
+              </section>
+            </div>
+
+            <!-- ============ side column ============ -->
+            <div>
+              <section class="card-panel">
+                <h2 class="h6" data-en="Ticket information">معلومات التذكرة</h2>
+                <ul class="meta-list">
+                  <li>
+                    <span class="meta-key" data-en="Status">الحالة</span>
+                    <span class="meta-val" id="m-status">—</span>
+                  </li>
+                  <li>
+                    <span class="meta-key" data-en="Priority">الأولوية</span>
+                    <span class="meta-val" id="m-priority">—</span>
+                  </li>
+                  <li>
+                    <span class="meta-key" data-en="Category">التصنيف</span>
+                    <span class="meta-val" id="m-category">—</span>
+                  </li>
+                  <li>
+                    <span class="meta-key" data-en="Assigned agent">الموظف المسؤول</span>
+                    <span class="meta-val" id="m-agent">—</span>
+                  </li>
+                  <li>
+                    <span class="meta-key" data-en="Created">تاريخ الإنشاء</span>
+                    <span class="meta-val" id="m-created">—</span>
+                  </li>
+                  <li>
+                    <span class="meta-key" data-en="Last update">آخر تحديث</span>
+                    <span class="meta-val" id="m-updated">—</span>
+                  </li>
+                </ul>
+              </section>
+
+              <!-- status control: this is the agent's tool -->
+              <section class="card-panel">
+                <h2 class="h6" data-en="Change the status">تغيير الحالة</h2>
+                <p class="text-muted-sh"
+                  data-en="Support agents and administrators can move a ticket to its next stage.">
+                  يستطيع موظفو الدعم والمسؤولون نقل التذكرة إلى مرحلتها التالية.
+                </p>
+
+                <div class="field">
+                  <label for="status-select" class="sr-only" data-en="New status">الحالة الجديدة</label>
+                  <select class="select" id="status-select">
+                    <option value="open" data-en="Open">مفتوحة</option>
+                    <option value="progress" data-en="In progress">قيد التنفيذ</option>
+                    <option value="resolved" data-en="Resolved">محلولة</option>
+                    <option value="closed" data-en="Closed">مغلقة</option>
+                  </select>
+                </div>
+
+                <button type="button" class="btn btn-secondary btn-block" id="apply-status">
+                  <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                  <span data-en="Apply the new status">طبّق الحالة الجديدة</span>
+                </button>
+              </section>
+
+              <section class="card-panel">
+                <h2 class="h6" data-en="Activity">النشاط</h2>
+                <ul class="timeline" id="d-timeline">
+                  <!-- filled by the page script -->
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/tickets.js"></script>
+  <script src="../js/validation.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: show one ticket, its thread and its status
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      /* Which avatar belongs to which kind of message. */
+      var AVATARS = {
+        user: '../images/avatar-user.svg',
+        agent: '../images/avatar-agent.svg',
+        system: '../images/avatar-system.svg'
+      };
+
+      var ticketId = null;
+
+      /** Reads the ?id= value out of the address bar. */
+      function readId() {
+        var params = new URLSearchParams(window.location.search);
+        var id = params.get('id');
+
+        /* With no id at all, fall back to the newest ticket. */
+        if (!id) {
+          var list = SHTickets.all();
+          return (list.length > 0) ? list[0].id : null;
+        }
+
+        return id;
+      }
+
+      /** Draws the whole page for the current ticket. */
+      function render() {
+        var ticket = ticketId ? SHTickets.byId(ticketId) : null;
+
+        if (!ticket) {
+          document.getElementById('not-found').hidden = false;
+          document.getElementById('ticket-view').hidden = true;
+          return;
+        }
+
+        document.getElementById('not-found').hidden = true;
+        document.getElementById('ticket-view').hidden = false;
+
+        /* --- heading --- */
+        document.getElementById('crumb-id').textContent = ticket.id;
+        document.getElementById('d-id').textContent = ticket.id;
+        document.getElementById('d-status').innerHTML = SHTickets.statusBadge(ticket.status);
+        document.getElementById('d-priority').innerHTML = SHTickets.priorityBadge(ticket.priority);
+        document.getElementById('d-title').textContent = SH.pick(ticket.title);
+        document.getElementById('d-requester').textContent = SH.pick(ticket.requester);
+
+        var created = document.getElementById('d-created');
+        created.textContent = SH.formatDate(ticket.created);
+        created.setAttribute('datetime', ticket.created);
+
+        document.getElementById('d-description').textContent = SH.pick(ticket.description);
+
+        /* --- side panel --- */
+        document.getElementById('m-status').innerHTML = SHTickets.statusBadge(ticket.status);
+        document.getElementById('m-priority').innerHTML = SHTickets.priorityBadge(ticket.priority);
+        document.getElementById('m-category').textContent = SHTickets.categoryLabel(ticket.category);
+        document.getElementById('m-created').textContent = SH.formatDate(ticket.created);
+        document.getElementById('m-updated').textContent = SH.formatDate(ticket.updated);
+
+        var agentCell = document.getElementById('m-agent');
+        if (ticket.agent) {
+          agentCell.textContent = SH.pick(ticket.agent);
+        } else {
+          agentCell.innerHTML = '<span class="pill">' +
+            (SH.getLang() === 'ar' ? 'غير مُسندة' : 'Unassigned') + '</span>';
+        }
+
+        /* Keep the dropdown in step with the real status. */
+        document.getElementById('status-select').value = ticket.status;
+
+        renderThread(ticket);
+        renderTimeline(ticket);
+        SHTickets.renderStats();
+
+        /* The page title helps when several tickets are open in tabs. */
+        document.title = ticket.id + ' — SupportHub';
+      }
+
+      /** Builds the conversation, one bubble per message. */
+      function renderThread(ticket) {
+        var messages = ticket.messages || [];
+        var html = '';
+
+        for (var i = 0; i < messages.length; i++) {
+          var msg = messages[i];
+          var avatar = AVATARS[msg.role] || AVATARS.user;
+
+          html += '<li class="msg msg--' + SH.escapeHtml(msg.role) + '">' +
+            '<img src="' + avatar + '" alt="">' +
+            '<div class="msg__body">' +
+            '<div class="msg__head">' +
+            '<strong>' + SH.escapeHtml(SH.pick(msg.author)) + '</strong>' +
+            '<span class="pill">' + roleLabel(msg.role) + '</span>' +
+            '<time datetime="' + SH.escapeHtml(msg.date) + '">' +
+            SH.formatDate(msg.date) +
+            '</time>' +
+            '</div>' +
+            '<p>' + SH.escapeHtml(SH.pick(msg.text)) + '</p>' +
+            '</div>' +
+            '</li>';
+        }
+
+        document.getElementById('d-thread').innerHTML = html;
+        document.getElementById('d-message-count').textContent = messages.length;
+      }
+
+      /** Translates a message role into a readable label. */
+      function roleLabel(role) {
+        var lang = SH.getLang();
+        var labels = {
+          user: { ar: 'المستخدم', en: 'User' },
+          agent: { ar: 'موظف دعم', en: 'Agent' },
+          system: { ar: 'النظام', en: 'System' }
+        };
+        var pair = labels[role] || labels.user;
+
+        return (lang === 'ar') ? pair.ar : pair.en;
+      }
+
+      /** A compact date-ordered list of what happened. */
+      function renderTimeline(ticket) {
+        var messages = ticket.messages || [];
+        var html = '';
+
+        for (var i = 0; i < messages.length; i++) {
+          html += '<li>' +
+            SH.escapeHtml(SH.pick(messages[i].author)) +
+            '<time datetime="' + SH.escapeHtml(messages[i].date) + '">' +
+            SH.formatDate(messages[i].date) +
+            '</time>' +
+            '</li>';
+        }
+
+        document.getElementById('d-timeline').innerHTML = html;
+      }
+
+      /* --- changing the status --- */
+      document.getElementById('apply-status').addEventListener('click', function () {
+        var wanted = document.getElementById('status-select').value;
+        var ticket = SHTickets.byId(ticketId);
+
+        /* Nothing to do when the status has not actually changed. */
+        if (ticket && ticket.status === wanted) {
+          SH.toast(
+            SH.getLang() === 'ar' ? 'التذكرة في هذه الحالة بالفعل.' : 'The ticket already has that status.',
+            'info'
+          );
+          return;
+        }
+
+        SHTickets.setStatus(ticketId, wanted);
+        render();
+
+        SH.toast(
+          (SH.getLang() === 'ar' ? 'تغيّرت الحالة إلى: ' : 'Status changed to: ') +
+          SHTickets.statusLabel(wanted),
+          'success'
+        );
+      });
+
+      /* --- replying --- */
+      SHValidate.attach('reply-form', {
+        successMessage: {
+          ar: 'أُضيف ردك إلى المحادثة.',
+          en: 'Your reply has been added to the conversation.'
+        },
+        onValid: function (form) {
+          var text = form.querySelector('#reply-text').value.trim();
+
+          SHTickets.addMessage(
+            ticketId,
+            'user',
+            { ar: 'محمود رضوان', en: 'Mahmoud Radwan' },
+            text
+          );
+
+          render();
+          form.reset();
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        ticketId = readId();
+        render();
+      });
+
+      document.addEventListener('sh:langchange', function () {
+        if (ticketId) { render(); }
+      });
+    })();
+  </script>
+</body>
+
+</html>

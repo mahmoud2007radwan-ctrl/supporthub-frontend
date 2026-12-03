@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="قائمة تذاكر الدعم مع البحث والتصفية في SupportHub. The SupportHub ticket list with search and filtering.">
+  <title>تذاكري — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <div class="app">
+
+    <aside id="app-sidebar">
+      <div class="sidebar__head">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+      </div>
+
+      <ul class="sidebar__nav">
+        <li class="sidebar__section" data-en="My workspace">مساحتي</li>
+        <li><a class="sidebar__link" href="dashboard.html"><i class="bi bi-speedometer2" aria-hidden="true"></i><span
+              data-en="Dashboard">لوحة التحكم</span></a></li>
+        <li><a class="sidebar__link" href="create-ticket.html"><i class="bi bi-plus-circle" aria-hidden="true"></i><span
+              data-en="New ticket">تذكرة جديدة</span></a></li>
+        <li><a class="sidebar__link" href="my-tickets.html"><i class="bi bi-ticket-detailed"
+              aria-hidden="true"></i><span data-en="My tickets">تذاكري</span><span class="count"
+              data-stat="total">12</span></a></li>
+        <li><a class="sidebar__link" href="profile.html"><i class="bi bi-person" aria-hidden="true"></i><span
+              data-en="Profile">الملف الشخصي</span></a></li>
+
+        <li class="sidebar__section" data-en="Support team">فريق الدعم</li>
+        <li><a class="sidebar__link" href="agent-dashboard.html"><i class="bi bi-headset" aria-hidden="true"></i><span
+              data-en="Agent dashboard">لوحة الموظف</span></a></li>
+        <li><a class="sidebar__link" href="admin-dashboard.html"><i class="bi bi-shield-check"
+              aria-hidden="true"></i><span data-en="Admin dashboard">لوحة المسؤول</span></a></li>
+
+        <li class="sidebar__section" data-en="Site">الموقع</li>
+        <li><a class="sidebar__link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i><span
+              data-en="Home page">الصفحة الرئيسية</span></a></li>
+      </ul>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__user">
+          <img src="../images/avatar-user.svg" alt="">
+          <span>
+            <strong>محمود رضوان</strong>
+            <span data-en="User">مستخدم</span>
+          </span>
+        </div>
+        <a class="btn btn-ghost btn-sm btn-block" href="login.html">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span data-en="Sign out">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop"></div>
+
+    <div class="app__main">
+
+      <header id="app-topbar">
+        <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="app-sidebar"
+          aria-label="إظهار القائمة الجانبية" data-en-aria="Show the sidebar menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <h1 class="topbar__title">
+          <span data-en="My tickets">تذاكري</span>
+          <small data-en="Search and filter every request you have submitted">ابحث وصفِّ كل طلب قدّمته</small>
+        </h1>
+
+        <div class="topbar__actions">
+          <button type="button" class="lang-btn lang-btn--dark" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+          <a class="btn btn-sm" href="create-ticket.html">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            <span data-en="New ticket">تذكرة جديدة</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main" class="app__content">
+
+        <ol class="breadcrumb-sh">
+          <li><a href="../index.html" data-en="Home">الرئيسية</a></li>
+          <li><a href="dashboard.html" data-en="Dashboard">لوحة التحكم</a></li>
+          <li><span data-en="My tickets">تذاكري</span></li>
+        </ol>
+
+        <!-- quick status filters -->
+        <div class="stat-grid">
+          <button type="button" class="stat stat--violet" data-quick="all">
+            <span class="stat__label">
+              <i class="bi bi-collection" aria-hidden="true"></i>
+              <span data-en="All tickets">كل التذاكر</span>
+            </span>
+            <span class="stat__value" data-stat="total">0</span>
+          </button>
+
+          <button type="button" class="stat stat--open" data-quick="open">
+            <span class="stat__label">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <span data-en="Open">مفتوحة</span>
+            </span>
+            <span class="stat__value" data-stat="open">0</span>
+          </button>
+
+          <button type="button" class="stat stat--progress" data-quick="progress">
+            <span class="stat__label">
+              <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+              <span data-en="In progress">قيد التنفيذ</span>
+            </span>
+            <span class="stat__value" data-stat="progress">0</span>
+          </button>
+
+          <button type="button" class="stat stat--resolved" data-quick="resolved">
+            <span class="stat__label">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i>
+              <span data-en="Resolved">محلولة</span>
+            </span>
+            <span class="stat__value" data-stat="resolved">0</span>
+          </button>
+        </div>
+
+        <section class="card-panel">
+          <div class="card-panel__head">
+            <h2 class="h5 u-mb-0" data-en="Search and filter">البحث والتصفية</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="reset-filters">
+              <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+              <span data-en="Reset">إعادة الضبط</span>
+            </button>
+          </div>
+
+          <!-- The filter toolbar. role="search" marks it for assistive technology. -->
+          <form class="toolbar" id="filter-form" role="search" onsubmit="return false">
+            <div class="field toolbar__search">
+              <label for="f-search" data-en="Search">بحث</label>
+              <div class="search-box">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" class="input" id="f-search" name="search"
+                  placeholder="ابحث برقم التذكرة أو بكلمة في العنوان"
+                  data-en-ph="Search by ticket number or a word in the title">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-status" data-en="Status">الحالة</label>
+              <select class="select" id="f-status" name="status">
+                <option value="all" data-en="All statuses">كل الحالات</option>
+                <option value="open" data-en="Open">مفتوحة</option>
+                <option value="progress" data-en="In progress">قيد التنفيذ</option>
+                <option value="resolved" data-en="Resolved">محلولة</option>
+                <option value="closed" data-en="Closed">مغلقة</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-priority" data-en="Priority">الأولوية</label>
+              <select class="select" id="f-priority" name="priority">
+                <option value="all" data-en="All priorities">كل الأولويات</option>
+                <option value="critical" data-en="Critical">حرجة</option>
+                <option value="high" data-en="High">عالية</option>
+                <option value="medium" data-en="Medium">متوسطة</option>
+                <option value="low" data-en="Low">منخفضة</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-category" data-en="Category">التصنيف</label>
+              <select class="select" id="f-category" name="category">
+                <option value="all" data-en="All categories">كل التصنيفات</option>
+                <option value="hardware" data-en="Hardware">عتاد</option>
+                <option value="software" data-en="Software">برمجيات</option>
+                <option value="network" data-en="Network">شبكة</option>
+                <option value="account" data-en="Account &amp; access">حساب ودخول</option>
+                <option value="email" data-en="Email">بريد إلكتروني</option>
+                <option value="other" data-en="Other">أخرى</option>
+              </select>
+            </div>
+          </form>
+
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+
+          <div class="table-wrap">
+            <table class="sh-table" id="tickets-table">
+              <caption data-en="Every ticket on your account. Choose a ticket number to open its full details.">
+                كل تذاكر حسابك. اختر رقم التذكرة لفتح تفاصيلها الكاملة.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-en="Number">الرقم</th>
+                  <th scope="col" data-en="Subject">الموضوع</th>
+                  <th scope="col" data-en="Category">التصنيف</th>
+                  <th scope="col" data-en="Priority">الأولوية</th>
+                  <th scope="col" data-en="Status">الحالة</th>
+                  <th scope="col" data-en="Agent">الموظف</th>
+                  <th scope="col" data-en="Created">تاريخ الإنشاء</th>
+                  <th scope="col"><span class="sr-only" data-en="Actions">إجراءات</span></th>
+                </tr>
+              </thead>
+              <tbody id="tickets-body">
+                <!-- filled by js/tickets.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p class="text-muted-sh">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          <span data-en="Filtering happens entirely in your browser — the list is never reloaded from a server.">
+            تتم التصفية بالكامل في متصفحك، ولا تُحمَّل القائمة من خادم أبداً.
+          </span>
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/tickets.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: live search and filtering
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      var OPTIONS = { showAgent: true, showActions: true };
+
+      var search = document.getElementById('f-search');
+      var status = document.getElementById('f-status');
+      var priority = document.getElementById('f-priority');
+      var category = document.getElementById('f-category');
+      var resetBtn = document.getElementById('reset-filters');
+      var quickCards = document.querySelectorAll('[data-quick]');
+
+      /** Reads the four controls, filters, and redraws the table. */
+      function render() {
+        var query = {
+          text: search.value,
+          status: status.value,
+          priority: priority.value,
+          category: category.value
+        };
+
+        var matches = SHTickets.filter(query);
+        var total = SHTickets.all().length;
+
+        SHTickets.renderInto('tickets-body', matches, OPTIONS);
+        SHTickets.renderCount('result-count', matches.length, total);
+        SHTickets.renderStats();
+      }
+
+      /* Typing filters immediately; so does changing any dropdown. */
+      search.addEventListener('input', render);
+      status.addEventListener('change', render);
+      priority.addEventListener('change', render);
+      category.addEventListener('change', render);
+
+      /* The four cards at the top are shortcuts to the status filter. */
+      for (var i = 0; i < quickCards.length; i++) {
+        quickCards[i].addEventListener('click', function () {
+          status.value = this.getAttribute('data-quick');
+          render();
+        });
+      }
+
+      resetBtn.addEventListener('click', function () {
+        search.value = '';
+        status.value = 'all';
+        priority.value = 'all';
+        category.value = 'all';
+        render();
+        search.focus();
+      });
+
+      /* A link such as my-tickets.html?status=open opens pre-filtered. */
+      function applyUrlFilter() {
+        var params = new URLSearchParams(window.location.search);
+        var wanted = params.get('status');
+
+        if (wanted) {
+          status.value = wanted;
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        applyUrlFilter();
+        render();
+      });
+
+      document.addEventListener('sh:langchange', render);
+    })();
+  </script>
+</body>
+
+</html>

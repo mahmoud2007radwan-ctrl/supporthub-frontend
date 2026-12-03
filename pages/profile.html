@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="الملف الشخصي في SupportHub: بياناتك وتفضيلات الإشعارات واللغة. Your SupportHub profile: personal details, notification and language preferences.">
+  <title>الملف الشخصي — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <div class="app">
+
+    <aside id="app-sidebar">
+      <div class="sidebar__head">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+      </div>
+
+      <ul class="sidebar__nav">
+        <li class="sidebar__section" data-en="My workspace">مساحتي</li>
+        <li><a class="sidebar__link" href="dashboard.html"><i class="bi bi-speedometer2" aria-hidden="true"></i><span
+              data-en="Dashboard">لوحة التحكم</span></a></li>
+        <li><a class="sidebar__link" href="create-ticket.html"><i class="bi bi-plus-circle" aria-hidden="true"></i><span
+              data-en="New ticket">تذكرة جديدة</span></a></li>
+        <li><a class="sidebar__link" href="my-tickets.html"><i class="bi bi-ticket-detailed"
+              aria-hidden="true"></i><span data-en="My tickets">تذاكري</span><span class="count"
+              data-stat="total">12</span></a></li>
+        <li><a class="sidebar__link" href="profile.html"><i class="bi bi-person" aria-hidden="true"></i><span
+              data-en="Profile">الملف الشخصي</span></a></li>
+
+        <li class="sidebar__section" data-en="Support team">فريق الدعم</li>
+        <li><a class="sidebar__link" href="agent-dashboard.html"><i class="bi bi-headset" aria-hidden="true"></i><span
+              data-en="Agent dashboard">لوحة الموظف</span></a></li>
+        <li><a class="sidebar__link" href="admin-dashboard.html"><i class="bi bi-shield-check"
+              aria-hidden="true"></i><span data-en="Admin dashboard">لوحة المسؤول</span></a></li>
+
+        <li class="sidebar__section" data-en="Site">الموقع</li>
+        <li><a class="sidebar__link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i><span
+              data-en="Home page">الصفحة الرئيسية</span></a></li>
+      </ul>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__user">
+          <img src="../images/avatar-user.svg" alt="">
+          <span>
+            <strong>محمود رضوان</strong>
+            <span data-en="User">مستخدم</span>
+          </span>
+        </div>
+        <a class="btn btn-ghost btn-sm btn-block" href="login.html">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span data-en="Sign out">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop"></div>
+
+    <div class="app__main">
+
+      <header id="app-topbar">
+        <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="app-sidebar"
+          aria-label="إظهار القائمة الجانبية" data-en-aria="Show the sidebar menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <h1 class="topbar__title">
+          <span data-en="Profile">الملف الشخصي</span>
+          <small data-en="Your details and how the system contacts you">بياناتك وطريقة تواصل النظام معك</small>
+        </h1>
+
+        <div class="topbar__actions">
+          <button type="button" class="lang-btn lang-btn--dark" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="app__content">
+
+        <ol class="breadcrumb-sh">
+          <li><a href="../index.html" data-en="Home">الرئيسية</a></li>
+          <li><a href="dashboard.html" data-en="Dashboard">لوحة التحكم</a></li>
+          <li><span data-en="Profile">الملف الشخصي</span></li>
+        </ol>
+
+        <!-- ---- identity card ---- -->
+        <section class="card-panel">
+          <div class="profile-head">
+            <img src="../images/avatar-user.svg" alt="الصورة الرمزية الافتراضية لحساب محمود رضوان"
+              data-en-alt="Default avatar for the account of Mahmoud Radwan" width="92" height="92">
+
+            <div style="flex:1 1 220px">
+              <h2 class="u-mb-0">محمود رضوان</h2>
+              <p class="text-muted-sh u-mb-0">
+                <span data-en="User">مستخدم</span> ·
+                <span data-en="Academic Affairs">الشؤون الأكاديمية</span> ·
+                <span data-en="Member since March 2026">عضو منذ آذار 2026</span>
+              </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-outline btn-sm" href="my-tickets.html">
+                <i class="bi bi-ticket-detailed" aria-hidden="true"></i>
+                <span data-en="My tickets">تذاكري</span>
+                <span class="pill" data-stat="total">0</span>
+              </a>
+              <a class="btn btn-sm" href="create-ticket.html">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                <span data-en="New ticket">تذكرة جديدة</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <div class="row g-4">
+          <!-- ---- editable details ---- -->
+          <div class="col-xl-8">
+            <section class="card-panel">
+              <div class="card-panel__head">
+                <h2 class="h5 u-mb-0" data-en="Personal details">البيانات الشخصية</h2>
+                <span class="pill" data-en="Fields with a star are required">الحقول بنجمة مطلوبة</span>
+              </div>
+
+              <p class="demo-note">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span data-en="Saving only validates the form — there is no account database behind this prototype.">
+                  الحفظ يتحقق من النموذج فقط، فلا توجد قاعدة بيانات حسابات خلف هذا النموذج.
+                </span>
+              </p>
+
+              <form id="profile-form" novalidate>
+                <p class="form-message" aria-live="polite"></p>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="p-firstname" data-en="First name">الاسم الأول <span class="req"
+                          aria-hidden="true">*</span></label>
+                      <input type="text" class="input" id="p-firstname" name="firstname" value="محمود"
+                        autocomplete="given-name" data-rule-required data-rule-minlength="2" data-rule-maxlength="30">
+                      <p class="field__error" id="p-firstname-error" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="p-lastname" data-en="Family name">اسم العائلة <span class="req"
+                          aria-hidden="true">*</span></label>
+                      <input type="text" class="input" id="p-lastname" name="lastname" value="رضوان"
+                        autocomplete="family-name" data-rule-required data-rule-minlength="2" data-rule-maxlength="30">
+                      <p class="field__error" id="p-lastname-error" role="alert"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="p-email" data-en="Email address">البريد الإلكتروني <span class="req"
+                          aria-hidden="true">*</span></label>
+                      <input type="email" class="input" id="p-email" name="email" value="user@supporthub.example"
+                        autocomplete="email" data-rule-required data-rule-email>
+                      <p class="field__error" id="p-email-error" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="p-phone" data-en="Phone number">رقم الهاتف</label>
+                      <input type="tel" class="input" id="p-phone" name="phone" value="079 123 4567" autocomplete="tel"
+                        data-rule-phone>
+                      <p class="field__error" id="p-phone-error" role="alert"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="p-department" data-en="Department">القسم <span class="req"
+                          aria-hidden="true">*</span></label>
+                      <select class="select" id="p-department" name="department" data-rule-required>
+                        <option value="" data-en="— Choose your department —">— اختر قسمك —</option>
+                        <option value="it" data-en="Information Technology">تقنية المعلومات</option>
+                        <option value="hr" data-en="Human Resources">الموارد البشرية</option>
+                        <option value="finance" data-en="Finance">المالية</option>
+                        <option value="academic" selected data-en="Academic Affairs">الشؤون الأكاديمية</option>
+                        <option value="library" data-en="Library">المكتبة</option>
+                        <option value="other" data-en="Another department">قسم آخر</option>
+                      </select>
+                      <p class="field__error" id="p-department-error" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="p-office" data-en="Office or room">المكتب أو الغرفة</label>
+                      <input type="text" class="input" id="p-office" name="office" value="B-214"
+                        data-rule-maxlength="20">
+                      <p class="field__error" id="p-office-error" role="alert"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="p-about" data-en="A note for the support team">ملاحظة لفريق الدعم</label>
+                  <textarea class="textarea" id="p-about" name="about" rows="3"
+                    placeholder="مثال: أعمل على جهازين، والمكتب مفتوح صباحاً فقط."
+                    data-en-ph="For example: I work on two machines, and my office is only open in the mornings."
+                    data-rule-maxlength="300">أعمل على حاسب مكتبي وحاسب محمول، والمكتب مفتوح من الساعة 8 حتى 2.</textarea>
+                  <span class="field__hint" data-en="Shown to the agent when they open one of your tickets.">
+                    تظهر للموظف عند فتح إحدى تذاكرك.
+                  </span>
+                  <p class="field__error" id="p-about-error" role="alert"></p>
+                </div>
+
+                <!-- language preference: radio buttons that really work -->
+                <div class="field">
+                  <span class="field__label" id="p-lang-label" data-en="Interface language">لغة الواجهة</span>
+                  <div class="choice-grid" role="radiogroup" aria-labelledby="p-lang-label">
+                    <label class="choice" for="p-lang-ar">
+                      <input type="radio" id="p-lang-ar" name="uiLang" value="ar">
+                      <span class="choice__text">
+                        العربية
+                        <small data-en="Right-to-left layout">تخطيط من اليمين إلى اليسار</small>
+                      </span>
+                    </label>
+                    <label class="choice" for="p-lang-en">
+                      <input type="radio" id="p-lang-en" name="uiLang" value="en">
+                      <span class="choice__text">
+                        English
+                        <small data-en="Left-to-right layout">تخطيط من اليسار إلى اليمين</small>
+                      </span>
+                    </label>
+                  </div>
+                  <span class="field__hint" data-en="Choosing a language changes the whole site immediately.">
+                    اختيار اللغة يغيّر الموقع كله فوراً.
+                  </span>
+                </div>
+
+                <!-- notification preferences: checkboxes -->
+                <div class="field">
+                  <span class="field__label" data-en="Notify me when">أبلغني عندما</span>
+
+                  <div class="choice-inline" style="margin-bottom:.5rem">
+                    <input type="checkbox" id="p-notify-status" name="notifyStatus" value="yes" checked>
+                    <label for="p-notify-status" data-en="the status of one of my tickets changes.">
+                      تتغيّر حالة إحدى تذاكري.
+                    </label>
+                  </div>
+
+                  <div class="choice-inline" style="margin-bottom:.5rem">
+                    <input type="checkbox" id="p-notify-reply" name="notifyReply" value="yes" checked>
+                    <label for="p-notify-reply" data-en="a support agent replies to me.">
+                      يرد عليّ موظف دعم.
+                    </label>
+                  </div>
+
+                  <div class="choice-inline">
+                    <input type="checkbox" id="p-notify-survey" name="notifySurvey" value="yes">
+                    <label for="p-notify-survey" data-en="a ticket closes, to ask me how it went.">
+                      تُغلق تذكرة، لسؤالي عن رأيي.
+                    </label>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3">
+                  <button type="submit" class="btn">
+                    <i class="bi bi-check-lg" aria-hidden="true"></i>
+                    <span data-en="Save changes">احفظ التغييرات</span>
+                  </button>
+                  <button type="reset" class="btn btn-outline" id="p-reset" data-en="Undo my edits">تراجع عن
+                    تعديلاتي</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- ---- side column ---- -->
+          <div class="col-xl-4">
+            <section class="card-panel">
+              <h2 class="h6" data-en="Account summary">ملخص الحساب</h2>
+              <ul class="meta-list">
+                <li>
+                  <span class="meta-key" data-en="Total tickets">إجمالي التذاكر</span>
+                  <span class="meta-val" data-stat="total">0</span>
+                </li>
+                <li>
+                  <span class="meta-key" data-en="Still open">ما زالت مفتوحة</span>
+                  <span class="meta-val" data-stat="open">0</span>
+                </li>
+                <li>
+                  <span class="meta-key" data-en="Resolved">محلولة</span>
+                  <span class="meta-val" data-stat="resolved">0</span>
+                </li>
+                <li>
+                  <span class="meta-key" data-en="Closed">مغلقة</span>
+                  <span class="meta-val" data-stat="closed">0</span>
+                </li>
+                <li>
+                  <span class="meta-key" data-en="Role">الدور</span>
+                  <span class="meta-val"><span class="pill" data-en="User">مستخدم</span></span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="card-panel">
+              <h2 class="h6" data-en="Password">كلمة المرور</h2>
+              <p class="text-muted-sh"
+                data-en="Changing a password is a server task. This prototype keeps no credentials, so the button only explains that.">
+                تغيير كلمة المرور مهمة خادم. هذا النموذج لا يحتفظ بأي بيانات اعتماد، لذا يكتفي الزر بالتوضيح.
+              </p>
+              <button type="button" class="btn btn-outline btn-block" id="p-password">
+                <i class="bi bi-key" aria-hidden="true"></i>
+                <span data-en="Change password">غيّر كلمة المرور</span>
+              </button>
+            </section>
+
+            <section class="card-panel">
+              <h2 class="h6" data-en="Session">الجلسة</h2>
+              <p class="text-muted-sh"
+                data-en="Signing out returns you to the sign-in page. Your tickets stay saved in this browser.">
+                تسجيل الخروج يعيدك إلى صفحة الدخول، وتبقى تذاكرك محفوظة في هذا المتصفح.
+              </p>
+              <a class="btn btn-danger btn-block" href="login.html">
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                <span data-en="Sign out">تسجيل الخروج</span>
+              </a>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/tickets.js"></script>
+  <script src="../js/validation.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: profile form and language preference
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      /* Tick the radio that matches the language currently in use. */
+      function markCurrentLanguage() {
+        var current = SH.getLang();
+        var radio = document.getElementById('p-lang-' + current);
+
+        if (radio) {
+          radio.checked = true;
+        }
+      }
+
+      /* Choosing a language here switches the whole interface. */
+      var langRadios = document.querySelectorAll('input[name="uiLang"]');
+      for (var i = 0; i < langRadios.length; i++) {
+        langRadios[i].addEventListener('change', function () {
+          if (this.checked && this.value !== SH.getLang()) {
+            SH.setLang(this.value);
+          }
+        });
+      }
+
+      SHValidate.attach('profile-form', {
+        successMessage: {
+          ar: 'حُفظت بياناتك في هذه الجلسة.',
+          en: 'Your details have been saved for this session.'
+        },
+        onValid: function (form) {
+          var name = form.querySelector('#p-firstname').value.trim();
+
+          SH.toast(
+            SH.getLang() === 'ar'
+              ? 'تم حفظ ملف ' + name + ' الشخصي.'
+              : 'Profile saved for ' + name + '.',
+            'success'
+          );
+        }
+      });
+
+      document.getElementById('p-reset').addEventListener('click', function () {
+        var form = document.getElementById('profile-form');
+        SHValidate.hideSummary(form);
+
+        var fields = form.querySelectorAll('.field');
+        for (var f = 0; f < fields.length; f++) {
+          fields[f].classList.remove('is-valid', 'has-error');
+        }
+
+        /* The form reset would otherwise clear the language radio. */
+        window.setTimeout(markCurrentLanguage, 0);
+      });
+
+      document.getElementById('p-password').addEventListener('click', function () {
+        SH.toast(
+          SH.getLang() === 'ar'
+            ? 'في نظام حقيقي سيُفتح نموذج آمن لتغيير كلمة المرور على الخادم.'
+            : 'In a real system this opens a secure password change form on the server.',
+          'info'
+        );
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        markCurrentLanguage();
+        SHTickets.renderStats();
+      });
+
+      document.addEventListener('sh:langchange', markCurrentLanguage);
+    })();
+  </script>
+</body>
+
+</html>
