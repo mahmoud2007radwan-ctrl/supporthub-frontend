@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="لوحة موظف الدعم في SupportHub: طابور التذاكر غير المُسندة والتذاكر المُسندة إليك. The SupportHub agent dashboard: the unassigned queue and your own tickets.">
+  <title>لوحة الموظف — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <div class="app">
+
+    <aside id="app-sidebar">
+      <div class="sidebar__head">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+      </div>
+
+      <ul class="sidebar__nav">
+        <li class="sidebar__section" data-en="My workspace">مساحتي</li>
+        <li><a class="sidebar__link" href="dashboard.html"><i class="bi bi-speedometer2" aria-hidden="true"></i><span
+              data-en="Dashboard">لوحة التحكم</span></a></li>
+        <li><a class="sidebar__link" href="create-ticket.html"><i class="bi bi-plus-circle" aria-hidden="true"></i><span
+              data-en="New ticket">تذكرة جديدة</span></a></li>
+        <li><a class="sidebar__link" href="my-tickets.html"><i class="bi bi-ticket-detailed"
+              aria-hidden="true"></i><span data-en="My tickets">تذاكري</span><span class="count"
+              data-stat="total">12</span></a></li>
+        <li><a class="sidebar__link" href="profile.html"><i class="bi bi-person" aria-hidden="true"></i><span
+              data-en="Profile">الملف الشخصي</span></a></li>
+
+        <li class="sidebar__section" data-en="Support team">فريق الدعم</li>
+        <li><a class="sidebar__link" href="agent-dashboard.html"><i class="bi bi-headset" aria-hidden="true"></i><span
+              data-en="Agent dashboard">لوحة الموظف</span></a></li>
+        <li><a class="sidebar__link" href="admin-dashboard.html"><i class="bi bi-shield-check"
+              aria-hidden="true"></i><span data-en="Admin dashboard">لوحة المسؤول</span></a></li>
+
+        <li class="sidebar__section" data-en="Site">الموقع</li>
+        <li><a class="sidebar__link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i><span
+              data-en="Home page">الصفحة الرئيسية</span></a></li>
+      </ul>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__user">
+          <img src="../images/avatar-agent.svg" alt="">
+          <span>
+            <strong>سارة خالد</strong>
+            <span data-en="Support agent">موظفة دعم</span>
+          </span>
+        </div>
+        <a class="btn btn-ghost btn-sm btn-block" href="login.html">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span data-en="Sign out">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop"></div>
+
+    <div class="app__main">
+
+      <header id="app-topbar">
+        <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="app-sidebar"
+          aria-label="إظهار القائمة الجانبية" data-en-aria="Show the sidebar menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <h1 class="topbar__title">
+          <span data-en="Agent dashboard">لوحة الموظف</span>
+          <small data-en="Pick up new tickets and work through your own queue">استلم التذاكر الجديدة واعمل على
+            طابورك</small>
+        </h1>
+
+        <div class="topbar__actions">
+          <button type="button" class="lang-btn lang-btn--dark" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="app__content">
+
+        <ol class="breadcrumb-sh">
+          <li><a href="../index.html" data-en="Home">الرئيسية</a></li>
+          <li><span data-en="Agent dashboard">لوحة الموظف</span></li>
+        </ol>
+
+        <div class="stat-grid">
+          <article class="stat stat--violet">
+            <p class="stat__label">
+              <i class="bi bi-person-raised-hand" aria-hidden="true"></i>
+              <span data-en="Waiting to be picked up">بانتظار الاستلام</span>
+            </p>
+            <p class="stat__value" data-stat="unassigned">0</p>
+            <p class="stat__meta" data-en="No agent assigned yet">لم يُسنَد لها موظف بعد</p>
+          </article>
+
+          <article class="stat stat--progress">
+            <p class="stat__label">
+              <i class="bi bi-person-workspace" aria-hidden="true"></i>
+              <span data-en="Assigned to me">مُسندة إليّ</span>
+            </p>
+            <p class="stat__value" id="mine-count">0</p>
+            <p class="stat__meta" data-en="Sara Khaled">سارة خالد</p>
+          </article>
+
+          <article class="stat stat--open">
+            <p class="stat__label">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <span data-en="Open">مفتوحة</span>
+            </p>
+            <p class="stat__value" data-stat="open">0</p>
+            <p class="stat__meta" data-en="Across the whole team">على مستوى الفريق كله</p>
+          </article>
+
+          <article class="stat stat--resolved">
+            <p class="stat__label">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i>
+              <span data-en="Resolved">محلولة</span>
+            </p>
+            <p class="stat__value" data-stat="resolved">0</p>
+            <p class="stat__meta" data-en="Waiting for user confirmation">بانتظار تأكيد المستخدم</p>
+          </article>
+        </div>
+
+        <!-- ---- the unassigned queue ---- -->
+        <section class="card-panel">
+          <div class="card-panel__head">
+            <div>
+              <h2 class="h5 u-mb-0" data-en="Unassigned queue">طابور التذاكر غير المُسندة</h2>
+              <span class="text-muted-sh" data-en="Choose “Pick up” to take a ticket and start work on it.">
+                اختر «استلام» لأخذ التذكرة وبدء العمل عليها.
+              </span>
+            </div>
+
+            <div class="field u-mb-0" style="min-width:190px">
+              <label for="q-priority" class="sr-only" data-en="Filter by priority">تصفية حسب الأولوية</label>
+              <select class="select" id="q-priority">
+                <option value="all" data-en="All priorities">كل الأولويات</option>
+                <option value="critical" data-en="Critical only">حرجة فقط</option>
+                <option value="high" data-en="High only">عالية فقط</option>
+                <option value="medium" data-en="Medium only">متوسطة فقط</option>
+                <option value="low" data-en="Low only">منخفضة فقط</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="sh-table">
+              <caption data-en="Tickets that no agent has taken yet, newest first.">
+                التذاكر التي لم يستلمها أي موظف بعد، الأحدث أولاً.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-en="Number">الرقم</th>
+                  <th scope="col" data-en="Subject">الموضوع</th>
+                  <th scope="col" data-en="Requester">مقدّم الطلب</th>
+                  <th scope="col" data-en="Priority">الأولوية</th>
+                  <th scope="col" data-en="Created">تاريخ الإنشاء</th>
+                  <th scope="col"><span class="sr-only" data-en="Actions">إجراءات</span></th>
+                </tr>
+              </thead>
+              <tbody id="queue-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ---- my own tickets ---- -->
+        <section class="card-panel">
+          <div class="card-panel__head">
+            <h2 class="h5 u-mb-0" data-en="Tickets assigned to me">التذاكر المُسندة إليّ</h2>
+            <a class="btn btn-outline btn-sm" href="my-tickets.html" data-en="Open the full list">افتح القائمة
+              الكاملة</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="sh-table">
+              <caption data-en="Every ticket currently assigned to Sara Khaled.">
+                كل تذكرة مُسندة حالياً إلى سارة خالد.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-en="Number">الرقم</th>
+                  <th scope="col" data-en="Subject">الموضوع</th>
+                  <th scope="col" data-en="Category">التصنيف</th>
+                  <th scope="col" data-en="Priority">الأولوية</th>
+                  <th scope="col" data-en="Status">الحالة</th>
+                  <th scope="col" data-en="Created">تاريخ الإنشاء</th>
+                  <th scope="col"><span class="sr-only" data-en="Actions">إجراءات</span></th>
+                </tr>
+              </thead>
+              <tbody id="mine-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/tickets.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: the agent queue
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      /* The signed-in agent for this prototype. */
+      var ME = { ar: 'سارة خالد', en: 'Sara Khaled' };
+
+      var prioritySelect = document.getElementById('q-priority');
+
+      /** Draws the unassigned queue, respecting the priority filter. */
+      function renderQueue() {
+        var matches = SHTickets.filter({
+          unassigned: true,
+          priority: prioritySelect.value
+        });
+
+        var body = document.getElementById('queue-body');
+        var lang = SH.getLang();
+        var html = '';
+
+        if (matches.length === 0) {
+          body.innerHTML =
+            '<tr><td colspan="6"><div class="empty-state">' +
+            '<img src="../images/illustrations/empty-tickets.svg" alt="">' +
+            '<h3>' + (lang === 'ar' ? 'الطابور فارغ' : 'The queue is empty') + '</h3>' +
+            '<p class="text-muted-sh">' +
+            (lang === 'ar'
+              ? 'كل التذاكر المطابقة مُسندة إلى موظف.'
+              : 'Every matching ticket already has an agent.') +
+            '</p>' +
+            '</div></td></tr>';
+          return;
+        }
+
+        for (var i = 0; i < matches.length; i++) {
+          var t = matches[i];
+
+          html += '<tr>' +
+            '<td><span class="ticket-id">' + SH.escapeHtml(t.id) + '</span></td>' +
+            '<td class="cell-title"><a href="' + SHTickets.detailsHref(t.id) + '">' +
+            SH.escapeHtml(SH.pick(t.title)) + '</a></td>' +
+            '<td>' + SH.escapeHtml(SH.pick(t.requester)) + '</td>' +
+            '<td>' + SHTickets.priorityBadge(t.priority) + '</td>' +
+            '<td><time datetime="' + SH.escapeHtml(t.created) + '">' +
+            SH.formatDate(t.created) + '</time></td>' +
+            '<td><button type="button" class="btn btn-sm" data-pick="' + SH.escapeHtml(t.id) + '">' +
+            (lang === 'ar' ? 'استلام' : 'Pick up') +
+            '</button></td>' +
+            '</tr>';
+        }
+
+        body.innerHTML = html;
+
+        /* Wire every "pick up" button that was just created. */
+        var buttons = body.querySelectorAll('[data-pick]');
+        for (var b = 0; b < buttons.length; b++) {
+          buttons[b].addEventListener('click', function () {
+            var id = this.getAttribute('data-pick');
+
+            SHTickets.assign(id, ME);
+            render();
+
+            SH.toast(
+              (SH.getLang() === 'ar' ? 'استلمتِ التذكرة ' : 'You picked up ticket ') + id,
+              'success'
+            );
+          });
+        }
+      }
+
+      /** Draws the tickets already assigned to this agent. */
+      function renderMine() {
+        var list = SHTickets.all();
+        var mine = [];
+        var myNames = [ME.ar, ME.en];
+
+        for (var i = 0; i < list.length; i++) {
+          var agent = list[i].agent;
+
+          if (!agent) {
+            continue;
+          }
+
+          /* Match on either language, since tickets store both. */
+          if (myNames.indexOf(agent.ar) !== -1 || myNames.indexOf(agent.en) !== -1) {
+            mine.push(list[i]);
+          }
+        }
+
+        SHTickets.renderInto('mine-body', mine, { showActions: true });
+        document.getElementById('mine-count').textContent = mine.length;
+      }
+
+      function render() {
+        renderQueue();
+        renderMine();
+        SHTickets.renderStats();
+      }
+
+      prioritySelect.addEventListener('change', renderQueue);
+
+      document.addEventListener('DOMContentLoaded', render);
+      document.addEventListener('sh:langchange', render);
+    })();
+  </script>
+</body>
+
+</html>

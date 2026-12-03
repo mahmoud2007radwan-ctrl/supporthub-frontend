@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="لوحة المسؤول في SupportHub: إحصاءات عامة وتوزيع التذاكر وإدارة المستخدمين. The SupportHub admin dashboard: overall statistics, ticket distribution and user management.">
+  <title>لوحة المسؤول — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <div class="app">
+
+    <aside id="app-sidebar">
+      <div class="sidebar__head">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+      </div>
+
+      <ul class="sidebar__nav">
+        <li class="sidebar__section" data-en="My workspace">مساحتي</li>
+        <li><a class="sidebar__link" href="dashboard.html"><i class="bi bi-speedometer2" aria-hidden="true"></i><span
+              data-en="Dashboard">لوحة التحكم</span></a></li>
+        <li><a class="sidebar__link" href="create-ticket.html"><i class="bi bi-plus-circle" aria-hidden="true"></i><span
+              data-en="New ticket">تذكرة جديدة</span></a></li>
+        <li><a class="sidebar__link" href="my-tickets.html"><i class="bi bi-ticket-detailed"
+              aria-hidden="true"></i><span data-en="My tickets">تذاكري</span><span class="count"
+              data-stat="total">12</span></a></li>
+        <li><a class="sidebar__link" href="profile.html"><i class="bi bi-person" aria-hidden="true"></i><span
+              data-en="Profile">الملف الشخصي</span></a></li>
+
+        <li class="sidebar__section" data-en="Support team">فريق الدعم</li>
+        <li><a class="sidebar__link" href="agent-dashboard.html"><i class="bi bi-headset" aria-hidden="true"></i><span
+              data-en="Agent dashboard">لوحة الموظف</span></a></li>
+        <li><a class="sidebar__link" href="admin-dashboard.html"><i class="bi bi-shield-check"
+              aria-hidden="true"></i><span data-en="Admin dashboard">لوحة المسؤول</span></a></li>
+
+        <li class="sidebar__section" data-en="Site">الموقع</li>
+        <li><a class="sidebar__link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i><span
+              data-en="Home page">الصفحة الرئيسية</span></a></li>
+      </ul>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__user">
+          <img src="../images/avatar-placeholder.svg" alt="">
+          <span>
+            <strong>ريم جابر</strong>
+            <span data-en="Administrator">مسؤولة النظام</span>
+          </span>
+        </div>
+        <a class="btn btn-ghost btn-sm btn-block" href="login.html">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span data-en="Sign out">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop"></div>
+
+    <div class="app__main">
+
+      <header id="app-topbar">
+        <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="app-sidebar"
+          aria-label="إظهار القائمة الجانبية" data-en-aria="Show the sidebar menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <h1 class="topbar__title">
+          <span data-en="Admin dashboard">لوحة المسؤول</span>
+          <small data-en="An overview of the whole support service">نظرة عامة على خدمة الدعم كاملة</small>
+        </h1>
+
+        <div class="topbar__actions">
+          <button type="button" class="lang-btn lang-btn--dark" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-data">
+            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+            <span data-en="Reset demo data">استعادة البيانات التجريبية</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="app__content">
+
+        <ol class="breadcrumb-sh">
+          <li><a href="../index.html" data-en="Home">الرئيسية</a></li>
+          <li><span data-en="Admin dashboard">لوحة المسؤول</span></li>
+        </ol>
+
+        <div class="stat-grid">
+          <article class="stat stat--violet">
+            <p class="stat__label">
+              <i class="bi bi-collection" aria-hidden="true"></i>
+              <span data-en="Total tickets">إجمالي التذاكر</span>
+            </p>
+            <p class="stat__value" data-stat="total">0</p>
+            <p class="stat__meta" data-en="Since the system opened">منذ بداية تشغيل النظام</p>
+          </article>
+
+          <article class="stat stat--open">
+            <p class="stat__label">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <span data-en="Open">مفتوحة</span>
+            </p>
+            <p class="stat__value" data-stat="open">0</p>
+            <p class="stat__meta" data-en="Waiting for an agent">بانتظار موظف دعم</p>
+          </article>
+
+          <article class="stat stat--progress">
+            <p class="stat__label">
+              <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+              <span data-en="In progress">قيد التنفيذ</span>
+            </p>
+            <p class="stat__value" data-stat="progress">0</p>
+            <p class="stat__meta" data-en="Being worked on now">يجري العمل عليها الآن</p>
+          </article>
+
+          <article class="stat stat--closed">
+            <p class="stat__label">
+              <i class="bi bi-person-raised-hand" aria-hidden="true"></i>
+              <span data-en="Unassigned">غير مُسندة</span>
+            </p>
+            <p class="stat__value" data-stat="unassigned">0</p>
+            <p class="stat__meta" data-en="Need an agent to pick them up">تحتاج موظفاً يستلمها</p>
+          </article>
+        </div>
+
+        <div class="row g-4">
+          <!-- ---- distribution by category ---- -->
+          <div class="col-lg-6">
+            <section class="card-panel">
+              <h2 class="h5" data-en="Tickets by category">التذاكر حسب التصنيف</h2>
+              <p class="text-muted-sh" data-en="Where the support load actually comes from.">
+                من أين يأتي عبء الدعم فعلياً.
+              </p>
+              <ul class="bar-chart" id="category-chart"></ul>
+            </section>
+          </div>
+
+          <!-- ---- distribution by status ---- -->
+          <div class="col-lg-6">
+            <section class="card-panel">
+              <h2 class="h5" data-en="Tickets by status">التذاكر حسب الحالة</h2>
+              <p class="text-muted-sh" data-en="How much of the queue has already been dealt with.">
+                كم من الطابور عولج بالفعل.
+              </p>
+              <ul class="bar-chart" id="status-chart"></ul>
+            </section>
+          </div>
+        </div>
+
+        <!-- ---- agent workload ---- -->
+        <section class="card-panel">
+          <div class="card-panel__head">
+            <h2 class="h5 u-mb-0" data-en="Support agent workload">عبء عمل موظفي الدعم</h2>
+            <a class="btn btn-outline btn-sm" href="agent-dashboard.html" data-en="Open the agent view">افتح واجهة
+              الموظف</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="sh-table">
+              <caption data-en="How many tickets each support agent is currently handling.">
+                عدد التذاكر التي يتولاها كل موظف دعم حالياً.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-en="Agent">الموظف</th>
+                  <th scope="col" data-en="Role">الدور</th>
+                  <th scope="col" data-en="Speciality">التخصص</th>
+                  <th scope="col" data-en="Assigned tickets">التذاكر المُسندة</th>
+                </tr>
+              </thead>
+              <tbody id="agents-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ---- registered users (a static reference table) ---- -->
+        <section class="card-panel">
+          <div class="card-panel__head">
+            <h2 class="h5 u-mb-0" data-en="Registered accounts">الحسابات المسجّلة</h2>
+            <span class="pill" data-en="Sample data">بيانات تجريبية</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="sh-table">
+              <caption
+                data-en="Table 2 — the accounts used throughout this prototype and the permissions attached to each role.">
+                جدول 2 — الحسابات المستخدمة في هذا النموذج والصلاحيات المرتبطة بكل دور.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-en="Name">الاسم</th>
+                  <th scope="col" data-en="Email">البريد الإلكتروني</th>
+                  <th scope="col" data-en="Department">القسم</th>
+                  <th scope="col" data-en="Role">الدور</th>
+                  <th scope="col" data-en="Permissions">الصلاحيات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">محمود رضوان</th>
+                  <td>user@supporthub.example</td>
+                  <td data-en="Academic Affairs">الشؤون الأكاديمية</td>
+                  <td><span class="pill" data-en="User">مستخدم</span></td>
+                  <td data-en="Create and follow their own tickets">إنشاء تذاكره ومتابعتها</td>
+                </tr>
+                <tr>
+                  <th scope="row">لينا عبد الله</th>
+                  <td>lina@supporthub.example</td>
+                  <td data-en="Library">المكتبة</td>
+                  <td><span class="pill" data-en="User">مستخدم</span></td>
+                  <td data-en="Create and follow their own tickets">إنشاء تذاكره ومتابعتها</td>
+                </tr>
+                <tr>
+                  <th scope="row">سارة خالد</th>
+                  <td>sara@supporthub.example</td>
+                  <td data-en="Information Technology">تقنية المعلومات</td>
+                  <td><span class="pill" data-en="Agent">موظف دعم</span></td>
+                  <td data-en="Pick up tickets, reply and change status">استلام التذاكر والرد وتغيير الحالة</td>
+                </tr>
+                <tr>
+                  <th scope="row">يوسف ناصر</th>
+                  <td>youssef@supporthub.example</td>
+                  <td data-en="Information Technology">تقنية المعلومات</td>
+                  <td><span class="pill" data-en="Agent">موظف دعم</span></td>
+                  <td data-en="Pick up tickets, reply and change status">استلام التذاكر والرد وتغيير الحالة</td>
+                </tr>
+                <tr>
+                  <th scope="row">ريم جابر</th>
+                  <td>reem@supporthub.example</td>
+                  <td data-en="Information Technology">تقنية المعلومات</td>
+                  <td><span class="pill" data-en="Administrator">مسؤول</span></td>
+                  <td data-en="Everything an agent can do, plus managing roles">كل صلاحيات الموظف، إضافة إلى إدارة
+                    الأدوار</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="demo-note u-mt-4">
+            <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+            <span
+              data-en="These accounts are invented for the prototype. Real role management would be enforced on a server, never in the browser.">
+              هذه الحسابات مُختلقة لأغراض النموذج. إدارة الأدوار الحقيقية تُطبَّق على الخادم، لا في المتصفح أبداً.
+            </span>
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/tickets.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: statistics, bar charts and agent workload
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      /* The support team of this prototype. */
+      var AGENTS = [
+        {
+          name: { ar: 'سارة خالد', en: 'Sara Khaled' },
+          role: { ar: 'موظفة دعم', en: 'Support agent' },
+          skill: { ar: 'الشبكات والحسابات', en: 'Networks and accounts' }
+        },
+        {
+          name: { ar: 'يوسف ناصر', en: 'Youssef Nasser' },
+          role: { ar: 'موظف دعم', en: 'Support agent' },
+          skill: { ar: 'العتاد والطابعات', en: 'Hardware and printers' }
+        },
+        {
+          name: { ar: 'ريم جابر', en: 'Reem Jaber' },
+          role: { ar: 'مسؤولة النظام', en: 'Administrator' },
+          skill: { ar: 'الأنظمة والصلاحيات', en: 'Systems and permissions' }
+        }
+      ];
+
+      /**
+       * Draws one bar-chart list.
+       * @param {string} holderId
+       * @param {Array} rows  [{label, value, css}]
+       */
+      function drawChart(holderId, rows) {
+        var holder = document.getElementById(holderId);
+        var html = '';
+        var max = 1;
+        var i;
+
+        /* Find the largest value so the bars share one scale. */
+        for (i = 0; i < rows.length; i++) {
+          if (rows[i].value > max) {
+            max = rows[i].value;
+          }
+        }
+
+        for (i = 0; i < rows.length; i++) {
+          var percent = Math.round((rows[i].value / max) * 100);
+
+          html += '<li>' +
+            '<div class="bar-chart__top">' +
+            '<span>' + SH.escapeHtml(rows[i].label) + '</span>' +
+            '<span>' + rows[i].value + '</span>' +
+            '</div>' +
+            '<div class="bar-chart__track">' +
+            '<span class="bar-chart__fill ' + (rows[i].css || '') + '" ' +
+            'style="width:' + percent + '%"></span>' +
+            '</div>' +
+            '</li>';
+        }
+
+        holder.innerHTML = html;
+      }
+
+      /** Counts how many tickets each agent currently holds. */
+      function renderAgents() {
+        var list = SHTickets.all();
+        var body = document.getElementById('agents-body');
+        var html = '';
+
+        for (var a = 0; a < AGENTS.length; a++) {
+          var agent = AGENTS[a];
+          var count = 0;
+
+          for (var i = 0; i < list.length; i++) {
+            var assigned = list[i].agent;
+
+            if (assigned && (assigned.ar === agent.name.ar || assigned.en === agent.name.en)) {
+              count = count + 1;
+            }
+          }
+
+          html += '<tr>' +
+            '<th scope="row">' + SH.escapeHtml(SH.pick(agent.name)) + '</th>' +
+            '<td><span class="pill">' + SH.escapeHtml(SH.pick(agent.role)) + '</span></td>' +
+            '<td>' + SH.escapeHtml(SH.pick(agent.skill)) + '</td>' +
+            '<td><strong>' + count + '</strong></td>' +
+            '</tr>';
+        }
+
+        body.innerHTML = html;
+      }
+
+      function render() {
+        SHTickets.renderStats();
+
+        /* --- category chart --- */
+        var byCat = SHTickets.byCategory();
+        var catRows = [];
+        var palette = ['', 'is-violet', 'is-blue', 'is-orange', 'is-green', ''];
+        var index = 0;
+        var key;
+
+        for (key in byCat) {
+          if (Object.prototype.hasOwnProperty.call(byCat, key)) {
+            catRows.push({
+              label: SHTickets.categoryLabel(key),
+              value: byCat[key],
+              css: palette[index % palette.length]
+            });
+            index = index + 1;
+          }
+        }
+
+        drawChart('category-chart', catRows);
+
+        /* --- status chart --- */
+        var s = SHTickets.stats();
+
+        drawChart('status-chart', [
+          { label: SHTickets.statusLabel('open'), value: s.open, css: 'is-blue' },
+          { label: SHTickets.statusLabel('progress'), value: s.progress, css: 'is-orange' },
+          { label: SHTickets.statusLabel('resolved'), value: s.resolved, css: 'is-green' },
+          { label: SHTickets.statusLabel('closed'), value: s.closed, css: '' }
+        ]);
+
+        renderAgents();
+      }
+
+      /* Putting the sample data back is useful after clicking around. */
+      document.getElementById('reset-data').addEventListener('click', function () {
+        var question = (SH.getLang() === 'ar')
+          ? 'سيؤدي هذا إلى حذف كل التذاكر التي أنشأتها في هذا المتصفح واستعادة البيانات التجريبية الأصلية. هل تريد المتابعة؟'
+          : 'This removes every ticket you created in this browser and restores the original sample data. Continue?';
+
+        if (window.confirm(question)) {
+          SHTickets.reset();
+          render();
+
+          SH.toast(
+            SH.getLang() === 'ar' ? 'استُعيدت البيانات التجريبية.' : 'Sample data restored.',
+            'info'
+          );
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', render);
+      document.addEventListener('sh:langchange', render);
+    })();
+  </script>
+</body>
+
+</html>

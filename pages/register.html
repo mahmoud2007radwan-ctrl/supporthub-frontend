@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="إنشاء حساب جديد في SupportHub لتقديم تذاكر الدعم الفني. Create a SupportHub account to submit support tickets.">
+  <title>إنشاء حساب — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir  = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#register-form" data-en="Skip to the registration form">تجاوز إلى نموذج التسجيل</a>
+
+  <div class="auth">
+
+    <aside class="auth__aside">
+      <a class="brand" href="../index.html">
+        <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+        <span>SupportHub</span>
+      </a>
+
+      <div class="auth__aside-extra">
+        <h2 class="u-mt-5" data-en="One account, every request">حساب واحد لكل طلباتك</h2>
+        <p data-en="Registering takes less than a minute and gives you a permanent record of every problem you have reported.">
+          التسجيل يستغرق أقل من دقيقة، ويمنحك سجلاً دائماً بكل مشكلة أبلغت عنها.
+        </p>
+
+        <ul>
+          <li data-en="Submit a ticket in a few clear fields.">قدّم تذكرة في حقول قليلة واضحة.</li>
+          <li data-en="Receive a ticket number you can refer to.">احصل على رقم تذكرة يمكنك الرجوع إليه.</li>
+          <li data-en="Talk to the support agent on the ticket itself.">تحدّث مع موظف الدعم على التذكرة نفسها.</li>
+        </ul>
+      </div>
+
+      <p class="u-mb-0 auth__aside-extra" style="font-size:.85rem">
+        <a href="../index.html" style="color:rgba(255,255,255,.75)">
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          <span data-en="Back to the home page">عودة إلى الصفحة الرئيسية</span>
+        </a>
+      </p>
+    </aside>
+
+    <main class="auth__main">
+      <div class="auth__card" style="max-width:560px">
+        <div class="u-flex-between u-mb-0">
+          <h1 data-en="Create an account">إنشاء حساب</h1>
+          <button type="button" class="lang-btn lang-btn--dark" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+        </div>
+
+        <p class="text-muted-sh" data-en="Fields marked with a star are required.">
+          الحقول المعلّمة بنجمة مطلوبة.
+        </p>
+
+        <p class="demo-note">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          <span data-en="Nothing is stored on a server. The form only demonstrates client-side validation.">
+            لا يُحفظ شيء على خادم. النموذج يعرض التحقق من الحقول في المتصفح فقط.
+          </span>
+        </p>
+
+        <form id="register-form" novalidate>
+          <p class="form-message" aria-live="polite"></p>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="field">
+                <label for="reg-firstname" data-en="First name">الاسم الأول <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" class="input" id="reg-firstname" name="firstname"
+                       placeholder="محمود" data-en-ph="Mahmoud" autocomplete="given-name"
+                       data-rule-required data-rule-minlength="2" data-rule-maxlength="30">
+                <p class="field__error" id="reg-firstname-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="field">
+                <label for="reg-lastname" data-en="Family name">اسم العائلة <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" class="input" id="reg-lastname" name="lastname"
+                       placeholder="رضوان" data-en-ph="Radwan" autocomplete="family-name"
+                       data-rule-required data-rule-minlength="2" data-rule-maxlength="30">
+                <p class="field__error" id="reg-lastname-error" role="alert"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reg-email" data-en="Work email address">البريد الإلكتروني للعمل <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" class="input" id="reg-email" name="email"
+                   placeholder="name@example.com" autocomplete="email"
+                   data-rule-required data-rule-email>
+            <span class="field__hint" data-en="Your ticket updates are sent to this address.">تُرسل تحديثات تذاكرك إلى هذا العنوان.</span>
+            <p class="field__error" id="reg-email-error" role="alert"></p>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="field">
+                <label for="reg-phone" data-en="Phone number">رقم الهاتف</label>
+                <input type="tel" class="input" id="reg-phone" name="phone"
+                       placeholder="079 000 0000" autocomplete="tel" data-rule-phone>
+                <span class="field__hint" data-en="Optional — for urgent tickets only.">اختياري — للتذاكر العاجلة فقط.</span>
+                <p class="field__error" id="reg-phone-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="field">
+                <label for="reg-department" data-en="Department">القسم <span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="reg-department" name="department" data-rule-required>
+                  <option value="" data-en="— Choose your department —">— اختر قسمك —</option>
+                  <option value="it" data-en="Information Technology">تقنية المعلومات</option>
+                  <option value="hr" data-en="Human Resources">الموارد البشرية</option>
+                  <option value="finance" data-en="Finance">المالية</option>
+                  <option value="academic" data-en="Academic Affairs">الشؤون الأكاديمية</option>
+                  <option value="library" data-en="Library">المكتبة</option>
+                  <option value="other" data-en="Another department">قسم آخر</option>
+                </select>
+                <p class="field__error" id="reg-department-error" role="alert"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label" id="reg-role-label" data-en="Account type">نوع الحساب <span class="req" aria-hidden="true">*</span></span>
+            <div class="choice-grid" role="radiogroup" aria-labelledby="reg-role-label">
+              <label class="choice" for="reg-role-user">
+                <input type="radio" id="reg-role-user" name="accountType" value="user" data-rule-radio="accountType">
+                <span class="choice__text">
+                  <span data-en="Regular user">مستخدم عادي</span>
+                  <small data-en="I report problems">أُبلغ عن المشكلات</small>
+                </span>
+              </label>
+              <label class="choice" for="reg-role-agent">
+                <input type="radio" id="reg-role-agent" name="accountType" value="agent">
+                <span class="choice__text">
+                  <span data-en="Support agent">موظف دعم</span>
+                  <small data-en="I resolve problems">أحل المشكلات</small>
+                </span>
+              </label>
+            </div>
+            <p class="field__error" id="reg-accountType-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="reg-password" data-en="Password">كلمة المرور <span class="req" aria-hidden="true">*</span></label>
+            <input type="password" class="input" id="reg-password" name="password"
+                   placeholder="••••••••" autocomplete="new-password"
+                   data-rule-required data-rule-minlength="8">
+
+            <!-- strength meter, updated live by JavaScript -->
+            <div class="bar-chart u-mt-4" aria-hidden="true">
+              <div class="bar-chart__top">
+                <span data-en="Password strength">قوة كلمة المرور</span>
+                <span id="strength-label">—</span>
+              </div>
+              <div class="bar-chart__track">
+                <span class="bar-chart__fill" id="strength-fill" style="width:0"></span>
+              </div>
+            </div>
+
+            <span class="field__hint" data-en="At least 8 characters. Adding a digit and a symbol makes it stronger.">
+              8 أحرف على الأقل. إضافة رقم ورمز يجعلها أقوى.
+            </span>
+            <p class="field__error" id="reg-password-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="reg-confirm" data-en="Confirm password">تأكيد كلمة المرور <span class="req" aria-hidden="true">*</span></label>
+            <input type="password" class="input" id="reg-confirm" name="confirm"
+                   placeholder="••••••••" autocomplete="new-password"
+                   data-rule-required data-rule-match="reg-password">
+            <p class="field__error" id="reg-confirm-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <div class="choice-inline">
+              <input type="checkbox" id="reg-terms" name="terms" value="yes" data-rule-checked>
+              <label for="reg-terms">
+                <span data-en="I have read and accept the acceptable-use policy for the support service.">
+                  قرأت سياسة الاستخدام المقبول لخدمة الدعم وأوافق عليها.
+                </span>
+              </label>
+            </div>
+            <p class="field__error" id="reg-terms-error" role="alert"></p>
+          </div>
+
+          <div class="field u-mb-0">
+            <div class="choice-inline">
+              <input type="checkbox" id="reg-updates" name="updates" value="yes" checked>
+              <label for="reg-updates" data-en="Email me when the status of one of my tickets changes.">
+                أرسل لي بريداً عند تغيّر حالة إحدى تذاكري.
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-block btn-lg u-mt-5">
+            <i class="bi bi-person-plus" aria-hidden="true"></i>
+            <span data-en="Create my account">أنشئ حسابي</span>
+          </button>
+        </form>
+
+        <div class="auth__divider"><span data-en="or">أو</span></div>
+
+        <p class="u-center u-mb-0">
+          <span data-en="Already registered?">مسجّل بالفعل؟</span>
+          <a href="login.html" data-en="Sign in instead">سجّل الدخول</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/validation.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: registration + live password strength meter
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      var passwordInput = document.getElementById('reg-password');
+      var fill          = document.getElementById('strength-fill');
+      var label         = document.getElementById('strength-label');
+
+      /** Paints the meter according to the score returned by SHValidate. */
+      function updateMeter() {
+        var result = SHValidate.strength(passwordInput.value);
+
+        fill.style.width = result.percent + '%';
+        label.textContent = (passwordInput.value.length === 0) ? '—' : result.label;
+
+        /* Choose the bar colour from the score. */
+        fill.className = 'bar-chart__fill';
+
+        if (result.score <= 1) {
+          fill.classList.add('is-orange');
+        } else if (result.score === 2) {
+          fill.classList.add('is-blue');
+        } else {
+          fill.classList.add('is-green');
+        }
+      }
+
+      passwordInput.addEventListener('input', updateMeter);
+
+      /* Re-label the meter when the interface language changes. */
+      document.addEventListener('sh:langchange', updateMeter);
+
+      SHValidate.attach('register-form', {
+        successMessage: {
+          ar: 'تم إنشاء الحساب في هذا النموذج التجريبي. جارٍ الانتقال إلى صفحة الدخول…',
+          en: 'The account has been created in this prototype. Taking you to the sign-in page…'
+        },
+        onValid: function (form) {
+          var first = form.querySelector('#reg-firstname').value.trim();
+
+          SH.toast(
+            SH.getLang() === 'ar'
+              ? 'أهلاً بك يا ' + first + '!'
+              : 'Welcome, ' + first + '!',
+            'success'
+          );
+
+          window.setTimeout(function () {
+            window.location.href = 'login.html';
+          }, 1600);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

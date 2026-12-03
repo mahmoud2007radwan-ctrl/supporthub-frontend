@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="SupportHub — نظام دعم فني لتقديم التذاكر ومتابعة حالتها حتى الحل. SupportHub is an IT support ticketing system for submitting and tracking support requests.">
+  <meta name="author" content="SupportHub — Frontend Development Project">
+  <title>SupportHub — نظام إدارة تذاكر الدعم الفني</title>
+
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <script>
+    /* Chooses the matching Bootstrap build (LTR or RTL) before the first paint,
+       so switching language never shows an unstyled flash. */
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <!-- ====================================================
+       SITE HEADER
+       ==================================================== -->
+  <header id="site-header">
+    <nav class="navbar navbar-expand-lg container-sh" aria-label="التنقل الرئيسي">
+      <a class="brand" href="index.html">
+        <img class="brand__mark" src="images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+        <span>SupportHub</span>
+      </a>
+
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="إظهار أو إخفاء القائمة"
+        data-en-aria="Show or hide the menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="#features" data-en="Features">المزايا</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#how-it-works" data-en="How it works">كيف يعمل</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#status-guide" data-en="Status guide">دليل الحالات</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#faq" data-en="FAQ">الأسئلة الشائعة</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact" data-en="Contact">اتصل بنا</a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="lang-btn" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+          <a class="btn btn-ghost btn-sm" href="pages/login.html" data-en="Sign in">تسجيل الدخول</a>
+          <a class="btn btn-sm" href="pages/register.html" data-en="Create account">إنشاء حساب</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ====================================================
+         HERO
+         ==================================================== -->
+    <section id="hero">
+      <div class="container-sh">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="eyebrow" data-en="Frontend prototype">نموذج واجهة أمامية</span>
+            <h1 data-en="Technical support, organised from the first request to the final solution">
+              دعم فني منظَّم من أول طلب حتى الحل النهائي
+            </h1>
+            <p class="hero__lead"
+              data-en="SupportHub replaces scattered emails and informal messages with one clear process: submit a ticket, follow its status, and talk to the support team in the same place.">
+              يستبدل SupportHub رسائل البريد المتناثرة بإجراء واحد واضح: قدّم تذكرة، تابع حالتها، وتحدّث مع فريق الدعم
+              في المكان نفسه.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn-lg" href="pages/create-ticket.html">
+                <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                <span data-en="Submit a ticket">قدّم تذكرة جديدة</span>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="pages/dashboard.html">
+                <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                <span data-en="View the dashboard">استعرض لوحة التحكم</span>
+              </a>
+            </div>
+
+            <div class="hero__stats">
+              <div class="hero__stat">
+                <strong>12</strong>
+                <span data-en="Sample tickets">تذكرة تجريبية</span>
+              </div>
+              <div class="hero__stat">
+                <strong>4</strong>
+                <span data-en="Ticket statuses">حالات للتذكرة</span>
+              </div>
+              <div class="hero__stat">
+                <strong>3</strong>
+                <span data-en="User roles">أدوار للمستخدمين</span>
+              </div>
+              <div class="hero__stat">
+                <strong>10</strong>
+                <span data-en="Linked pages">صفحات مترابطة</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <img class="hero__art" src="images/illustrations/hero-dashboard.svg"
+              alt="رسم توضيحي لواجهة لوحة التحكم تعرض شريطاً جانبياً وأربع بطاقات إحصائية وقائمة تذاكر بحالات ملوّنة"
+              data-en-alt="Illustration of the dashboard interface showing a sidebar, four statistic cards and a ticket list with coloured statuses"
+              width="460" height="360">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         FEATURES
+         ==================================================== -->
+    <section class="section section--tint" id="features">
+      <div class="container-sh">
+        <div class="section__head">
+          <span class="eyebrow" data-en="Features">المزايا</span>
+          <h2 data-en="Everything a support request needs, in one interface">
+            كل ما يحتاجه طلب الدعم في واجهة واحدة
+          </h2>
+          <p
+            data-en="Six features cover the full journey of a ticket, from the moment it is written to the moment it is closed.">
+            ست مزايا تغطي رحلة التذكرة كاملة، من لحظة كتابتها حتى لحظة إغلاقها.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature__icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></span>
+            <h3 data-en="Clear ticket form">نموذج تذكرة واضح</h3>
+            <p
+              data-en="A title, a description, a category and a priority — the support team receives a complete picture from the start.">
+              عنوان ووصف وتصنيف وأولوية، فيستقبل فريق الدعم صورة كاملة من البداية.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon"><i class="bi bi-activity" aria-hidden="true"></i></span>
+            <h3 data-en="Visible progress">تقدّم مرئي</h3>
+            <p
+              data-en="Every ticket carries a number and a status, so nobody has to ask whether the request was received.">
+              كل تذكرة تحمل رقماً وحالة، فلا يحتاج أحد أن يسأل إن كان الطلب قد وصل.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon"><i class="bi bi-chat-left-text" aria-hidden="true"></i></span>
+            <h3 data-en="Conversation in context">محادثة في موضعها</h3>
+            <p data-en="Questions and answers stay attached to the ticket instead of scattering across email threads.">
+              تبقى الأسئلة والأجوبة مرتبطة بالتذكرة بدلاً من تشتّتها في سلاسل البريد.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon"><i class="bi bi-funnel" aria-hidden="true"></i></span>
+            <h3 data-en="Search and filtering">بحث وتصفية</h3>
+            <p data-en="Find a ticket by its number, its words, its status, its priority or its category.">
+              اعثر على التذكرة برقمها أو بكلماتها أو بحالتها أو أولويتها أو تصنيفها.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+            <h3 data-en="Three roles">ثلاثة أدوار</h3>
+            <p data-en="Users submit and follow, agents resolve, and administrators oversee the whole queue.">
+              المستخدمون يقدّمون ويتابعون، والموظفون يحلّون، والمسؤولون يشرفون على الطابور كله.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon"><i class="bi bi-phone" aria-hidden="true"></i></span>
+            <h3 data-en="Works on any screen">يعمل على أي شاشة</h3>
+            <p data-en="One responsive layout serves desktops, tablets and phones, in Arabic and in English.">
+              تخطيط متجاوب واحد يخدم الحواسيب والأجهزة اللوحية والهواتف، بالعربية والإنجليزية.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         HOW IT WORKS  (the user journey)
+         ==================================================== -->
+    <section class="section" id="how-it-works">
+      <div class="container-sh">
+        <div class="section__head">
+          <span class="eyebrow" data-en="User journey">رحلة المستخدم</span>
+          <h2 data-en="Four steps from problem to solution">أربع خطوات من المشكلة إلى الحل</h2>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <h3 data-en="Sign in">سجّل الدخول</h3>
+            <p data-en="Open your account, or create a new one in under a minute.">
+              افتح حسابك، أو أنشئ حساباً جديداً في أقل من دقيقة.
+            </p>
+          </li>
+          <li>
+            <h3 data-en="Describe the problem">اوصف المشكلة</h3>
+            <p data-en="Write a title and a description, then choose the category and the priority.">
+              اكتب عنواناً ووصفاً، ثم اختر التصنيف والأولوية.
+            </p>
+          </li>
+          <li>
+            <h3 data-en="Follow the ticket">تابع التذكرة</h3>
+            <p data-en="Your ticket number appears right away, and its status changes as work progresses.">
+              يظهر رقم تذكرتك فوراً، وتتغيّر حالتها مع تقدّم العمل.
+            </p>
+          </li>
+          <li>
+            <h3 data-en="Confirm the solution">أكّد الحل</h3>
+            <p data-en="Read the agent's reply, confirm that the problem is solved, and the ticket closes.">
+              اقرأ رد الموظف، وأكّد أن المشكلة حُلّت، فتُغلق التذكرة.
+            </p>
+          </li>
+        </ol>
+
+        <p class="u-center u-mt-5 u-mb-0">
+          <a href="pages/create-ticket.html" class="btn btn-secondary">
+            <span data-en="Start with a new ticket">ابدأ بتذكرة جديدة</span>
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         STATUS GUIDE  (contains the required data table)
+         ==================================================== -->
+    <section class="section section--tint" id="status-guide">
+      <div class="container-sh">
+        <div class="section__head">
+          <span class="eyebrow" data-en="Reference">مرجع</span>
+          <h2 data-en="What each status and priority means">ماذا تعني كل حالة وكل أولوية</h2>
+          <p data-en="Colour is never the only signal: every status and priority also carries a written label.">
+            اللون ليس الدليل الوحيد أبداً: كل حالة وكل أولوية تحمل أيضاً تسمية مكتوبة.
+          </p>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h3 data-en="Ticket statuses">حالات التذكرة</h3>
+            <div class="table-wrap">
+              <table class="sh-table">
+                <caption data-en="Table 1 — the four ticket statuses, what they mean and the expected response time.">
+                  جدول 1 — حالات التذكرة الأربع، ومعنى كل منها، ومدة الاستجابة المتوقعة.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-en="Status">الحالة</th>
+                    <th scope="col" data-en="Meaning">المعنى</th>
+                    <th scope="col" data-en="Response time">مدة الاستجابة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="badge-status is-open" data-en="Open">مفتوحة</span></th>
+                    <td data-en="Received and waiting for an agent to pick it up.">
+                      وُصلت وتنتظر أن يتسلّمها أحد الموظفين.
+                    </td>
+                    <td data-en="Within 8 working hours">خلال 8 ساعات عمل</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="badge-status is-progress" data-en="In Progress">قيد التنفيذ</span></th>
+                    <td data-en="An agent is assigned and actively working on it.">
+                      أُسندت إلى موظف يعمل عليها فعلياً.
+                    </td>
+                    <td data-en="Updated every 24 hours">تحديث كل 24 ساعة</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="badge-status is-resolved" data-en="Resolved">محلولة</span></th>
+                    <td data-en="A solution has been applied and is waiting for your confirmation.">
+                      طُبّق حل وينتظر تأكيدك.
+                    </td>
+                    <td data-en="Confirm within 3 days">أكّد خلال 3 أيام</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="badge-status is-closed" data-en="Closed">مغلقة</span></th>
+                    <td data-en="Finished and archived. It can be reopened if the problem returns.">
+                      انتهت وأُرشفت، ويمكن إعادة فتحها إن عادت المشكلة.
+                    </td>
+                    <td data-en="—">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <h3 data-en="Priority levels">مستويات الأولوية</h3>
+            <div class="card-panel">
+              <ul class="meta-list">
+                <li>
+                  <span class="meta-key"><span class="badge-prio is-critical" data-en="Critical">حرجة</span></span>
+                  <span class="meta-val" data-en="Work has stopped entirely">العمل متوقف تماماً</span>
+                </li>
+                <li>
+                  <span class="meta-key"><span class="badge-prio is-high" data-en="High">عالية</span></span>
+                  <span class="meta-val" data-en="A main task is blocked">مهمة رئيسية معطّلة</span>
+                </li>
+                <li>
+                  <span class="meta-key"><span class="badge-prio is-medium" data-en="Medium">متوسطة</span></span>
+                  <span class="meta-val" data-en="Work continues, with difficulty">العمل مستمر بصعوبة</span>
+                </li>
+                <li>
+                  <span class="meta-key"><span class="badge-prio is-low" data-en="Low">منخفضة</span></span>
+                  <span class="meta-val" data-en="A request or a question">طلب أو استفسار</span>
+                </li>
+              </ul>
+
+              <hr>
+
+              <h4 data-en="Before you submit">قبل أن تقدّم التذكرة</h4>
+              <ul>
+                <li data-en="Restart the device and try once more.">أعد تشغيل الجهاز وجرّب مرة أخرى.</li>
+                <li data-en="Write down the exact error message.">سجّل نص رسالة الخطأ بدقة.</li>
+                <li data-en="Note when the problem started.">لاحظ وقت بداية المشكلة.</li>
+                <li data-en="Check whether a colleague has the same problem.">تحقّق إن كان زميل يواجه المشكلة نفسها.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         FAQ
+         ==================================================== -->
+    <section class="section" id="faq">
+      <div class="container-sh">
+        <div class="section__head">
+          <span class="eyebrow" data-en="FAQ">الأسئلة الشائعة</span>
+          <h2 data-en="Questions people ask most">الأسئلة الأكثر تكراراً</h2>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <details class="faq-item" open>
+              <summary><span data-en="How do I know my ticket was received?">كيف أعرف أن تذكرتي وصلت؟</span></summary>
+              <div class="faq-item__body">
+                <p
+                  data-en="A ticket number such as TK-1048 appears on screen as soon as you submit, and the ticket shows up in My Tickets with the status Open.">
+                  يظهر رقم مثل TK-1048 على الشاشة بمجرد الإرسال، وتظهر التذكرة في صفحة «تذاكري» بحالة «مفتوحة».
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary><span data-en="Which priority should I choose?">أي أولوية أختار؟</span></summary>
+              <div class="faq-item__body">
+                <p
+                  data-en="Choose by impact rather than by urgency: Critical means work has stopped completely, while Low is for a request or a question.">
+                  اختر حسب الأثر لا حسب الاستعجال: «حرجة» تعني أن العمل توقف تماماً، و«منخفضة» للطلبات والاستفسارات.
+                </p>
+                <p class="u-mb-0">
+                  <a href="#status-guide">
+                    <i class="bi bi-arrow-up-circle" aria-hidden="true"></i>
+                    <span data-en="See the status and priority reference table">انظر جدول الحالات والأولويات</span>
+                  </a>
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary><span data-en="Can I reply to the support agent?">هل يمكنني الرد على موظف الدعم؟</span></summary>
+              <div class="faq-item__body">
+                <p
+                  data-en="Yes. Open the ticket and write in the reply box at the bottom of the conversation. The whole exchange stays on the ticket.">
+                  نعم. افتح التذكرة واكتب في مربع الرد أسفل المحادثة، ويبقى التبادل كله مرتبطاً بالتذكرة.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary><span data-en="Is this a working system with a database?">هل هذا نظام حقيقي بقاعدة بيانات؟</span>
+              </summary>
+              <div class="faq-item__body">
+                <p
+                  data-en="No. This is a frontend-only prototype built with HTML5, CSS3, JavaScript and Bootstrap. Sample tickets come from a JavaScript data file, and anything you create is kept in your own browser, so no server and no database are involved.">
+                  لا. هذا نموذج واجهة أمامية فقط مبني بـ HTML5 و CSS3 و JavaScript و Bootstrap. التذاكر التجريبية تأتي
+                  من ملف بيانات JavaScript، وما تنشئه يُحفظ في متصفحك وحده، فلا خادم ولا قاعدة بيانات.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary><span data-en="Can I use the site with a keyboard only?">هل يمكنني استخدام الموقع بلوحة المفاتيح
+                  فقط؟</span></summary>
+              <div class="faq-item__body">
+                <p
+                  data-en="Yes. Every control is reachable with Tab, the focused element always shows a visible outline, and the first Tab on each page jumps straight to the main content.">
+                  نعم. كل عنصر تحكّم يمكن الوصول إليه بمفتاح Tab، والعنصر المحدد يظهر بإطار واضح، وأول نقرة Tab في كل
+                  صفحة تنقلك إلى المحتوى الرئيسي مباشرة.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         CONTACT FORM
+         ==================================================== -->
+    <section class="section section--tint" id="contact">
+      <div class="container-sh">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <span class="eyebrow" data-en="Contact">اتصل بنا</span>
+            <h2 data-en="Not sure a ticket is the right step?">غير متأكد أن التذكرة هي الخطوة الصحيحة؟</h2>
+            <p
+              data-en="Send a short message and the support desk will point you to the right place. For a technical fault, a ticket is always faster.">
+              أرسل رسالة قصيرة وسيدلّك مكتب الدعم على الجهة الصحيحة. أما العطل الفني فالتذكرة أسرع دائماً.
+            </p>
+
+            <ul class="meta-list">
+              <li>
+                <span class="meta-key" data-en="Support desk">مكتب الدعم</span>
+                <span class="meta-val">Building B, Floor 1</span>
+              </li>
+              <li>
+                <span class="meta-key" data-en="Working hours">ساعات العمل</span>
+                <span class="meta-val" data-en="Sun–Thu, 8:00 – 16:00">الأحد–الخميس، 8:00 – 16:00</span>
+              </li>
+              <li>
+                <span class="meta-key" data-en="Email">البريد الإلكتروني</span>
+                <span class="meta-val">helpdesk@supporthub.example</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card-panel">
+              <h3 data-en="Send a message">أرسل رسالة</h3>
+
+              <p class="demo-note">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span
+                  data-en="This prototype has no backend. The form is fully validated in the browser and then shows a confirmation — nothing is actually sent.">
+                  هذا النموذج بلا خادم. يُتحقَّق من الحقول في المتصفح ثم تظهر رسالة تأكيد، ولا يُرسل شيء فعلياً.
+                </span>
+              </p>
+
+              <!-- The required form, with every control type -->
+              <form id="contact-form" novalidate>
+                <p class="form-message" aria-live="polite"></p>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="contact-name" data-en="Full name">الاسم الكامل <span class="req"
+                          aria-hidden="true">*</span></label>
+                      <input type="text" class="input" id="contact-name" name="name" placeholder="مثال: محمود رضوان"
+                        data-en-ph="For example: Mahmoud Radwan" autocomplete="name" data-rule-required
+                        data-rule-minlength="3" data-rule-maxlength="60">
+                      <p class="field__error" id="contact-name-error" role="alert"></p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="field">
+                      <label for="contact-email" data-en="Email address">البريد الإلكتروني <span class="req"
+                          aria-hidden="true">*</span></label>
+                      <input type="email" class="input" id="contact-email" name="email" placeholder="name@example.com"
+                        autocomplete="email" data-rule-required data-rule-email>
+                      <p class="field__error" id="contact-email-error" role="alert"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- selection list -->
+                <div class="field">
+                  <label for="contact-topic" data-en="What is your message about?">موضوع الرسالة <span class="req"
+                      aria-hidden="true">*</span></label>
+                  <select class="select" id="contact-topic" name="topic" data-rule-required>
+                    <option value="" data-en="— Choose a topic —">— اختر موضوعاً —</option>
+                    <option value="general" data-en="A general question">استفسار عام</option>
+                    <option value="account" data-en="Account or access">حساب أو صلاحية دخول</option>
+                    <option value="training" data-en="Training on the system">تدريب على النظام</option>
+                    <option value="feedback" data-en="Feedback on the service">ملاحظة على الخدمة</option>
+                    <option value="other" data-en="Something else">موضوع آخر</option>
+                  </select>
+                  <p class="field__error" id="contact-topic-error" role="alert"></p>
+                </div>
+
+                <!-- radio buttons -->
+                <div class="field">
+                  <span class="field__label" id="contact-reply-label" data-en="How should we reply?">كيف نرد عليك؟ <span
+                      class="req" aria-hidden="true">*</span></span>
+                  <div class="choice-grid" role="radiogroup" aria-labelledby="contact-reply-label">
+                    <label class="choice" for="reply-email">
+                      <input type="radio" id="reply-email" name="reply" value="email" data-rule-radio="reply">
+                      <span class="choice__text">
+                        <span data-en="By email">بالبريد الإلكتروني</span>
+                        <small data-en="Within one working day">خلال يوم عمل واحد</small>
+                      </span>
+                    </label>
+                    <label class="choice" for="reply-phone">
+                      <input type="radio" id="reply-phone" name="reply" value="phone">
+                      <span class="choice__text">
+                        <span data-en="By phone">بالهاتف</span>
+                        <small data-en="During working hours">خلال ساعات العمل</small>
+                      </span>
+                    </label>
+                    <label class="choice" for="reply-none">
+                      <input type="radio" id="reply-none" name="reply" value="none">
+                      <span class="choice__text">
+                        <span data-en="No reply needed">لا حاجة لرد</span>
+                        <small data-en="This is feedback only">هذه ملاحظة فقط</small>
+                      </span>
+                    </label>
+                  </div>
+                  <p class="field__error" id="contact-reply-error" role="alert"></p>
+                </div>
+
+                <!-- textarea -->
+                <div class="field">
+                  <label for="contact-message" data-en="Your message">رسالتك <span class="req"
+                      aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="contact-message" name="message" rows="5"
+                    placeholder="اكتب رسالتك هنا بوضوح، وأضف أي تفاصيل تساعدنا على فهم طلبك."
+                    data-en-ph="Write your message clearly, and add any detail that helps us understand your request."
+                    data-rule-required data-rule-minlength="15" data-rule-maxlength="600"></textarea>
+                  <span class="field__hint" data-en="Between 15 and 600 characters.">بين 15 و600 حرف.</span>
+                  <p class="field__error" id="contact-message-error" role="alert"></p>
+                </div>
+
+                <!-- checkbox -->
+                <div class="field">
+                  <div class="choice-inline">
+                    <input type="checkbox" id="contact-consent" name="consent" value="yes" data-rule-checked>
+                    <label for="contact-consent" data-en="I agree that my message may be kept for support purposes.">
+                      أوافق على الاحتفاظ برسالتي لأغراض الدعم الفني.
+                    </label>
+                  </div>
+                  <p class="field__error" id="contact-consent-error" role="alert"></p>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3">
+                  <button type="submit" class="btn">
+                    <i class="bi bi-send" aria-hidden="true"></i>
+                    <span data-en="Send message">أرسل الرسالة</span>
+                  </button>
+                  <button type="reset" class="btn btn-outline" id="contact-reset">
+                    <span data-en="Clear the form">أفرغ النموذج</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         CALL TO ACTION
+         ==================================================== -->
+    <section class="section">
+      <div class="container-sh">
+        <div class="cta-band">
+          <h2 data-en="Your problem deserves a ticket, not a lost email">
+            مشكلتك تستحق تذكرة، لا رسالة بريد ضائعة
+          </h2>
+          <p data-en="Create an account and submit your first request in less than two minutes.">
+            أنشئ حساباً وقدّم أول طلب لك في أقل من دقيقتين.
+          </p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center u-mt-4">
+            <a class="btn btn-lg btn-white" href="pages/register.html" data-en="Create an account">أنشئ حساباً</a>
+            <a class="btn btn-lg btn-ghost" href="pages/login.html" data-en="I already have an account">لديّ حساب
+              بالفعل</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================
+       FOOTER
+       ==================================================== -->
+  <footer id="site-footer">
+    <div class="container-sh">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="brand" href="index.html">
+            <img class="brand__mark" src="images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+            <span>SupportHub</span>
+          </a>
+          <p class="u-mt-4"
+            data-en="A frontend development project: a customer support and ticket management interface built with HTML5, CSS3, JavaScript and Bootstrap.">
+            مشروع تطوير واجهات أمامية: واجهة لدعم العملاء وإدارة التذاكر مبنية بـ HTML5 و CSS3 و JavaScript و Bootstrap.
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 data-en="Pages">الصفحات</h4>
+          <ul>
+            <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+            <li><a href="pages/dashboard.html" data-en="Dashboard">لوحة التحكم</a></li>
+            <li><a href="pages/create-ticket.html" data-en="New ticket">تذكرة جديدة</a></li>
+            <li><a href="pages/my-tickets.html" data-en="My tickets">تذاكري</a></li>
+            <li><a href="pages/profile.html" data-en="Profile">الملف الشخصي</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 data-en="Staff">الفريق</h4>
+          <ul>
+            <li><a href="pages/agent-dashboard.html" data-en="Agent dashboard">لوحة الموظف</a></li>
+            <li><a href="pages/admin-dashboard.html" data-en="Admin dashboard">لوحة المسؤول</a></li>
+            <li><a href="pages/login.html" data-en="Sign in">تسجيل الدخول</a></li>
+            <li><a href="pages/register.html" data-en="Create account">إنشاء حساب</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 data-en="Built with">بُني باستخدام</h4>
+          <ul>
+            <li>
+              <a class="ext-link" href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">
+                Bootstrap 5.3
+              </a>
+            </li>
+            <li>
+              <a class="ext-link" href="https://icons.getbootstrap.com/" target="_blank" rel="noopener noreferrer">
+                Bootstrap Icons
+              </a>
+            </li>
+            <li>
+              <a class="ext-link" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank"
+                rel="noopener noreferrer">
+                MDN HTML <span data-en="documentation">التوثيق</span>
+              </a>
+            </li>
+            <li>
+              <a class="ext-link" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank"
+                rel="noopener noreferrer">
+                WCAG 2.2 <span data-en="guidelines">الإرشادات</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="u-mb-0">
+          &copy; <span data-current-year>2026</span> SupportHub ·
+          <span data-en="Frontend prototype — no backend and no database.">نموذج واجهة أمامية — بلا خادم وبلا قاعدة
+            بيانات.</span>
+        </p>
+        <p class="u-mb-0">
+          <a href="#main" data-en="Back to top">عودة إلى الأعلى</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/validation.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: the contact form
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      SHValidate.attach('contact-form', {
+        successMessage: {
+          ar: 'تم التحقق من رسالتك بنجاح. في نظام حقيقي كانت ستُرسل الآن إلى مكتب الدعم.',
+          en: 'Your message passed every check. In a real system it would now be sent to the support desk.'
+        },
+        onValid: function (form) {
+          var topic = form.querySelector('#contact-topic');
+          var label = topic.options[topic.selectedIndex].textContent;
+
+          SH.toast(
+            SH.getLang() === 'ar'
+              ? 'أُرسلت رسالتك عن: ' + label
+              : 'Message sent about: ' + label,
+            'success'
+          );
+        },
+        resetOnSuccess: true
+      });
+
+      /* Clearing the form also clears the banner and the field states. */
+      document.getElementById('contact-reset').addEventListener('click', function () {
+        var form = document.getElementById('contact-form');
+        SHValidate.hideSummary(form);
+
+        var fields = form.querySelectorAll('.field');
+        for (var i = 0; i < fields.length; i++) {
+          fields[i].classList.remove('is-valid', 'has-error');
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

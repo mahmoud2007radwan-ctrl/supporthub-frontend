@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="لوحة تحكم المستخدم في SupportHub: ملخص التذاكر وآخر النشاطات. The SupportHub user dashboard: ticket summary and recent activity.">
+  <title>لوحة التحكم — SupportHub</title>
+
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+  <script>
+    (function () {
+      var lang = 'ar';
+      try { lang = localStorage.getItem('sh-lang') || 'ar'; } catch (e) { lang = 'ar'; }
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      var file = (lang === 'ar') ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css';
+      document.write('<link rel="stylesheet" href="../vendor/bootstrap/css/' + file + '">');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to main content">تجاوز إلى المحتوى الرئيسي</a>
+
+  <div class="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside id="app-sidebar">
+      <div class="sidebar__head">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../images/logo.svg" alt="شعار SupportHub" width="38" height="38">
+          <span>SupportHub</span>
+        </a>
+      </div>
+
+      <ul class="sidebar__nav">
+        <li class="sidebar__section" data-en="My workspace">مساحتي</li>
+        <li><a class="sidebar__link" href="dashboard.html"><i class="bi bi-speedometer2" aria-hidden="true"></i><span
+              data-en="Dashboard">لوحة التحكم</span></a></li>
+        <li><a class="sidebar__link" href="create-ticket.html"><i class="bi bi-plus-circle" aria-hidden="true"></i><span
+              data-en="New ticket">تذكرة جديدة</span></a></li>
+        <li><a class="sidebar__link" href="my-tickets.html"><i class="bi bi-ticket-detailed"
+              aria-hidden="true"></i><span data-en="My tickets">تذاكري</span><span class="count"
+              data-stat="total">12</span></a></li>
+        <li><a class="sidebar__link" href="profile.html"><i class="bi bi-person" aria-hidden="true"></i><span
+              data-en="Profile">الملف الشخصي</span></a></li>
+
+        <li class="sidebar__section" data-en="Support team">فريق الدعم</li>
+        <li><a class="sidebar__link" href="agent-dashboard.html"><i class="bi bi-headset" aria-hidden="true"></i><span
+              data-en="Agent dashboard">لوحة الموظف</span></a></li>
+        <li><a class="sidebar__link" href="admin-dashboard.html"><i class="bi bi-shield-check"
+              aria-hidden="true"></i><span data-en="Admin dashboard">لوحة المسؤول</span></a></li>
+
+        <li class="sidebar__section" data-en="Site">الموقع</li>
+        <li><a class="sidebar__link" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i><span
+              data-en="Home page">الصفحة الرئيسية</span></a></li>
+      </ul>
+
+      <div class="sidebar__foot">
+        <div class="sidebar__user">
+          <img src="../images/avatar-user.svg" alt="">
+          <span>
+            <strong>محمود رضوان</strong>
+            <span data-en="User">مستخدم</span>
+          </span>
+        </div>
+        <a class="btn btn-ghost btn-sm btn-block" href="login.html">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span data-en="Sign out">تسجيل الخروج</span>
+        </a>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop"></div>
+
+    <!-- ============ MAIN COLUMN ============ -->
+    <div class="app__main">
+
+      <header id="app-topbar">
+        <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="app-sidebar"
+          aria-label="إظهار القائمة الجانبية" data-en-aria="Show the sidebar menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <h1 class="topbar__title">
+          <span data-en="Dashboard">لوحة التحكم</span>
+          <small data-en="A summary of your support requests">ملخص طلبات الدعم الخاصة بك</small>
+        </h1>
+
+        <div class="topbar__actions">
+          <button type="button" class="lang-btn lang-btn--dark" data-lang-toggle>
+            <i class="bi bi-translate" aria-hidden="true"></i>
+            <span data-lang-label>English</span>
+          </button>
+          <a class="btn btn-sm" href="create-ticket.html">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            <span data-en="New ticket">تذكرة جديدة</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main" class="app__content">
+
+        <ol class="breadcrumb-sh">
+          <li><a href="../index.html" data-en="Home">الرئيسية</a></li>
+          <li><span data-en="Dashboard">لوحة التحكم</span></li>
+        </ol>
+
+        <!-- ---- greeting ---- -->
+        <div class="card-panel" style="background-image:linear-gradient(135deg,#172554,#1e3a8a);border:0">
+          <div class="u-flex-between">
+            <div>
+              <h2 style="color:#fff;margin-bottom:.25rem" data-en="Good morning, Mahmoud">صباح الخير يا محمود</h2>
+              <p style="color:rgba(255,255,255,.75);margin-bottom:0"
+                data-en="You have 3 tickets that are still open or in progress.">
+                لديك 3 تذاكر ما زالت مفتوحة أو قيد التنفيذ.
+              </p>
+            </div>
+            <a class="btn btn-white" href="my-tickets.html">
+              <i class="bi bi-list-ul" aria-hidden="true"></i>
+              <span data-en="View all tickets">عرض كل التذاكر</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ---- statistics ---- -->
+        <h2 class="h4" data-en="Your tickets at a glance">تذاكرك في لمحة</h2>
+
+        <div class="stat-grid">
+          <article class="stat stat--open">
+            <p class="stat__label">
+              <i class="bi bi-inbox" aria-hidden="true"></i>
+              <span data-en="Open">مفتوحة</span>
+            </p>
+            <p class="stat__value" data-stat="open">0</p>
+            <p class="stat__meta" data-en="Waiting for an agent">بانتظار موظف دعم</p>
+          </article>
+
+          <article class="stat stat--progress">
+            <p class="stat__label">
+              <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+              <span data-en="In progress">قيد التنفيذ</span>
+            </p>
+            <p class="stat__value" data-stat="progress">0</p>
+            <p class="stat__meta" data-en="Being worked on now">يجري العمل عليها الآن</p>
+          </article>
+
+          <article class="stat stat--resolved">
+            <p class="stat__label">
+              <i class="bi bi-check2-circle" aria-hidden="true"></i>
+              <span data-en="Resolved">محلولة</span>
+            </p>
+            <p class="stat__value" data-stat="resolved">0</p>
+            <p class="stat__meta" data-en="Waiting for your confirmation">بانتظار تأكيدك</p>
+          </article>
+
+          <article class="stat stat--closed">
+            <p class="stat__label">
+              <i class="bi bi-archive" aria-hidden="true"></i>
+              <span data-en="Closed">مغلقة</span>
+            </p>
+            <p class="stat__value" data-stat="closed">0</p>
+            <p class="stat__meta" data-en="Finished and archived">انتهت وأُرشفت</p>
+          </article>
+        </div>
+
+        <div class="row g-4">
+          <!-- ---- recent tickets ---- -->
+          <div class="col-xl-8">
+            <section class="card-panel">
+              <div class="card-panel__head">
+                <h2 class="h5 u-mb-0" data-en="Most recent tickets">أحدث التذاكر</h2>
+                <a href="my-tickets.html" class="btn btn-outline btn-sm" data-en="See all">عرض الكل</a>
+              </div>
+
+              <div class="table-wrap">
+                <table class="sh-table">
+                  <caption data-en="The five most recently created tickets on your account.">
+                    أحدث خمس تذاكر أُنشئت على حسابك.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-en="Number">الرقم</th>
+                      <th scope="col" data-en="Subject">الموضوع</th>
+                      <th scope="col" data-en="Category">التصنيف</th>
+                      <th scope="col" data-en="Priority">الأولوية</th>
+                      <th scope="col" data-en="Status">الحالة</th>
+                      <th scope="col" data-en="Created">تاريخ الإنشاء</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-tickets-body">
+                    <!-- filled by js/tickets.js -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- ---- side column ---- -->
+          <div class="col-xl-4">
+            <section class="card-panel">
+              <h2 class="h5" data-en="Quick actions">إجراءات سريعة</h2>
+              <div class="u-stack-sm">
+                <a class="btn btn-block" href="create-ticket.html">
+                  <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                  <span data-en="Report a new problem">أبلغ عن مشكلة جديدة</span>
+                </a>
+                <a class="btn btn-outline btn-block" href="my-tickets.html?status=open">
+                  <i class="bi bi-inbox" aria-hidden="true"></i>
+                  <span data-en="Review open tickets">راجع التذاكر المفتوحة</span>
+                </a>
+                <a class="btn btn-outline btn-block" href="profile.html">
+                  <i class="bi bi-person-gear" aria-hidden="true"></i>
+                  <span data-en="Update my details">حدّث بياناتي</span>
+                </a>
+              </div>
+            </section>
+
+            <section class="card-panel">
+              <h2 class="h5" data-en="Latest activity">آخر النشاطات</h2>
+              <ul class="timeline" id="activity-timeline">
+                <!-- filled by the page script -->
+              </ul>
+            </section>
+
+            <section class="card-panel">
+              <h2 class="h5" data-en="A tip before you write">نصيحة قبل الكتابة</h2>
+              <p class="text-muted-sh"
+                data-en="A ticket that names the exact error message and the time the problem started is usually resolved in half the time.">
+                التذكرة التي تذكر نص رسالة الخطأ بدقة ووقت بداية المشكلة تُحلّ عادةً في نصف الوقت.
+              </p>
+              <a href="../index.html#status-guide" class="btn btn-outline btn-sm" data-en="Read the status guide">اقرأ
+                دليل الحالات</a>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/tickets.js"></script>
+  <script>
+    /* ------------------------------------------------------
+       Page script: fill the dashboard from the ticket data
+       ------------------------------------------------------ */
+    (function () {
+      'use strict';
+
+      /** Draws the five newest tickets and the activity list. */
+      function render() {
+        var list = SHTickets.all();
+
+        /* The five most recent — slice is enough, the data is already sorted. */
+        SHTickets.renderInto('recent-tickets-body', list.slice(0, 5), {});
+        SHTickets.renderStats();
+
+        renderActivity(list);
+      }
+
+      /** Builds a short timeline from the newest message on each ticket. */
+      function renderActivity(list) {
+        var holder = document.getElementById('activity-timeline');
+        var html = '';
+        var shown = 0;
+        var lang = SH.getLang();
+
+        for (var i = 0; i < list.length && shown < 4; i++) {
+          var ticket = list[i];
+          var messages = ticket.messages || [];
+
+          if (messages.length === 0) {
+            continue;
+          }
+
+          var last = messages[messages.length - 1];
+
+          html += '<li>' +
+            '<strong>' + SH.escapeHtml(ticket.id) + '</strong> · ' +
+            SH.escapeHtml(SH.pick(last.author)) +
+            '<br>' + SH.escapeHtml(SH.pick(last.text)) +
+            '<time datetime="' + SH.escapeHtml(last.date) + '">' +
+            SH.formatDate(last.date) +
+            '</time>' +
+            '</li>';
+          shown = shown + 1;
+        }
+
+        if (html === '') {
+          html = '<li>' + (lang === 'ar' ? 'لا يوجد نشاط بعد.' : 'No activity yet.') + '</li>';
+        }
+
+        holder.innerHTML = html;
+      }
+
+      document.addEventListener('DOMContentLoaded', render);
+      document.addEventListener('sh:langchange', render);
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+# ---------------------------------------------
+# SupportHub — files that do not belong in git
+# ---------------------------------------------
+
+# Operating system
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+npm-debug.log*
+
+# Dependency folders (this project has no build step — vendor/ is
+# committed on purpose so the site works without an internet connection)
+node_modules/
+
+# Local Claude Code settings
+.claude/settings.local.json

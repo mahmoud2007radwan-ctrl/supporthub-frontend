@@ -1,0 +1,259 @@
+/* ============================================================
+   SupportHub — Responsive Stylesheet
+   Loaded after style.css. Mobile-first breakpoints:
+     <= 1199px  small desktop / large tablet
+     <=  991px  tablet  (sidebar collapses into a drawer)
+     <=  767px  large phone
+     <=  575px  small phone
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Large tablet / small desktop
+   ------------------------------------------------------------ */
+@media (max-width: 1199px) {
+  :root {
+    --sidebar-w: 232px;
+  }
+
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+/* ------------------------------------------------------------
+   Tablet — the sidebar becomes an off-canvas drawer
+   ------------------------------------------------------------ */
+@media (max-width: 991px) {
+
+  /* The sidebar becomes a fixed drawer. It is never parked outside the
+     viewport: an off-screen panel widens the scrollable area (to the right
+     in RTL), which would give the whole page a horizontal scrollbar. It is
+     hidden in place instead, and slides a short way inwards. */
+  #app-sidebar {
+    position: fixed;
+    top: 0;
+    inset-inline-start: 0;
+    height: 100vh;
+    width: 280px;
+    flex-basis: 280px;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.24s var(--ease),
+      transform 0.24s var(--ease),
+      visibility 0.24s var(--ease);
+    box-shadow: var(--shadow-lg);
+  }
+
+  html[dir="rtl"] #app-sidebar {
+    transform: translateX(-20px);
+  }
+
+  #app-sidebar.is-open,
+  html[dir="rtl"] #app-sidebar.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* The hamburger only exists at this size */
+  #sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app__content {
+    padding: var(--sp-4);
+  }
+
+  /* Ticket details stacks: main content first, meta below */
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Auth pages: drop the decorative panel, keep the form */
+  .auth {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .auth__aside {
+    flex: 0 0 auto;
+    padding: var(--sp-5) var(--sp-4);
+  }
+
+  .auth__aside .auth__aside-extra {
+    display: none;
+  }
+
+  .auth__main {
+    flex: 1 1 auto;
+    padding: var(--sp-5) var(--sp-4);
+  }
+
+  #hero {
+    padding: var(--sp-7) 0;
+    text-align: center;
+  }
+
+  #hero .hero__lead {
+    margin-inline: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__art {
+    max-width: 380px;
+    margin: var(--sp-6) auto 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   Large phone
+   ------------------------------------------------------------ */
+@media (max-width: 767px) {
+  body {
+    font-size: 0.97rem;
+  }
+
+  .section {
+    padding: var(--sp-6) 0;
+  }
+
+  .card-panel {
+    padding: var(--sp-4);
+    border-radius: var(--r-md);
+  }
+
+  .card-panel__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Stats go two-up instead of auto-fit */
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat {
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .stat__value {
+    font-size: 1.7rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar .field {
+    flex: 1 1 auto;
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #app-topbar {
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .topbar__title {
+    font-size: 1rem;
+  }
+
+  .topbar__title small {
+    display: none;
+  }
+
+  .hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: start;
+  }
+
+  .profile-head {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--sp-4);
+  }
+
+  #site-footer .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cta-band {
+    padding: var(--sp-6) var(--sp-4);
+  }
+}
+
+/* ------------------------------------------------------------
+   Small phone
+   ------------------------------------------------------------ */
+@media (max-width: 575px) {
+
+  .stat-grid,
+  .hero__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .auth__card {
+    padding: var(--sp-5) var(--sp-4);
+    border-radius: var(--r-md);
+  }
+
+  .auth__card h1 {
+    font-size: 1.45rem;
+  }
+
+  .btn {
+    padding: 0.6rem 1.1rem;
+  }
+
+  .hero__actions .btn,
+  .cta-band .btn {
+    width: 100%;
+  }
+
+  .msg img {
+    display: none;
+    /* keep the message text as wide as possible */
+  }
+
+  .meta-list li {
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .meta-list .meta-val {
+    text-align: start;
+  }
+
+  .brand {
+    font-size: 1.05rem;
+  }
+
+  .brand__mark {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+}
+
+/* ------------------------------------------------------------
+   Very wide screens — stop the content from stretching
+   ------------------------------------------------------------ */
+@media (min-width: 1600px) {
+  .app__content {
+    padding: var(--sp-6) var(--sp-7);
+  }
+
+  .app__content>* {
+    max-width: 1520px;
+  }
+}
